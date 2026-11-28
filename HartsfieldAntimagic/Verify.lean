@@ -1,0 +1,626 @@
+module
+
+import HartsfieldAntimagic
+
+/-!
+# Pure-Kernel Axiom & Signature Verification Audit for `HartsfieldAntimagic`
+
+Audits 100% of public declarations (300 declarations) across all four modules
+of `HartsfieldAntimagic` (`Basic`, `BSAShellLifting`, `NullstellensatzObstructions`,
+`RegularDeletion`).
+Every declaration must depend solely on standard Lean 4 kernel axioms
+`{propext, Classical.choice, Quot.sound}` — zero `sorryAx`, zero custom axioms,
+and zero `Lean.ofReduceBool` / `Lean.trustCompiler` (`native_decide`).
+-/
+
+/-! ## Module `HartsfieldAntimagic.Basic` (33 declarations) -/
+#check @HartsfieldAntimagic.EdgeLabeling
+#check @HartsfieldAntimagic.IsBijectiveEdgeLabeling
+#check @HartsfieldAntimagic.vertexSum
+#check @HartsfieldAntimagic.IsAntimagicLabeling
+#check @HartsfieldAntimagic.IsAntimagic
+#check @HartsfieldAntimagic.IsModAntimagicLabeling
+#check @HartsfieldAntimagic.antimagicCount
+#check @HartsfieldAntimagic.IsModAntimagicLabeling.isAntimagicLabeling
+#check @HartsfieldAntimagic.isBijectiveEdgeLabeling_iff_mapsTo_and_injective
+#check @HartsfieldAntimagic.vertexSum_eq_sum_incidenceFinset
+#check @HartsfieldAntimagic.vertexSum_const_one
+#check @HartsfieldAntimagic.vertexSum_eq_sum_neighborFinset
+#check @HartsfieldAntimagic.bijectiveLabelingEquivPerm
+#check @HartsfieldAntimagic.finite_bijectiveEdgeLabeling
+#check @HartsfieldAntimagic.finite_antimagicLabeling
+#check @HartsfieldAntimagic.antimagicLabelingEquivPerm
+#check @HartsfieldAntimagic.card_bijectiveEdgeLabeling
+#check @HartsfieldAntimagic.antimagicCount_le_factorial
+#check @HartsfieldAntimagic.antimagicCount_pos_iff
+#check @HartsfieldAntimagic.Iso.edgeEquiv
+#check @HartsfieldAntimagic.antimagicCount_congr
+#check @HartsfieldAntimagic.signedShell
+#check @HartsfieldAntimagic.signedInterval
+#check @HartsfieldAntimagic.card_signedInterval
+#check @HartsfieldAntimagic.card_signedShell
+#check @HartsfieldAntimagic.mem_signedShell
+#check @HartsfieldAntimagic.mem_signedInterval
+#check @HartsfieldAntimagic.SignedEdgeLabeling
+#check @HartsfieldAntimagic.signedVertexSum
+#check @HartsfieldAntimagic.IsBSALabeling
+#check @HartsfieldAntimagic.IsBSACore
+#check @HartsfieldAntimagic.bijOn_finset_of_mapsTo_and_injective
+#check @HartsfieldAntimagic.signedVertexSum_eq_sum_neighborFinset
+
+#print axioms HartsfieldAntimagic.EdgeLabeling
+#print axioms HartsfieldAntimagic.IsBijectiveEdgeLabeling
+#print axioms HartsfieldAntimagic.vertexSum
+#print axioms HartsfieldAntimagic.IsAntimagicLabeling
+#print axioms HartsfieldAntimagic.IsAntimagic
+#print axioms HartsfieldAntimagic.IsModAntimagicLabeling
+#print axioms HartsfieldAntimagic.antimagicCount
+#print axioms HartsfieldAntimagic.IsModAntimagicLabeling.isAntimagicLabeling
+#print axioms HartsfieldAntimagic.isBijectiveEdgeLabeling_iff_mapsTo_and_injective
+#print axioms HartsfieldAntimagic.vertexSum_eq_sum_incidenceFinset
+#print axioms HartsfieldAntimagic.vertexSum_const_one
+#print axioms HartsfieldAntimagic.vertexSum_eq_sum_neighborFinset
+#print axioms HartsfieldAntimagic.bijectiveLabelingEquivPerm
+#print axioms HartsfieldAntimagic.finite_bijectiveEdgeLabeling
+#print axioms HartsfieldAntimagic.finite_antimagicLabeling
+#print axioms HartsfieldAntimagic.antimagicLabelingEquivPerm
+#print axioms HartsfieldAntimagic.card_bijectiveEdgeLabeling
+#print axioms HartsfieldAntimagic.antimagicCount_le_factorial
+#print axioms HartsfieldAntimagic.antimagicCount_pos_iff
+#print axioms HartsfieldAntimagic.Iso.edgeEquiv
+#print axioms HartsfieldAntimagic.antimagicCount_congr
+#print axioms HartsfieldAntimagic.signedShell
+#print axioms HartsfieldAntimagic.signedInterval
+#print axioms HartsfieldAntimagic.card_signedInterval
+#print axioms HartsfieldAntimagic.card_signedShell
+#print axioms HartsfieldAntimagic.mem_signedShell
+#print axioms HartsfieldAntimagic.mem_signedInterval
+#print axioms HartsfieldAntimagic.SignedEdgeLabeling
+#print axioms HartsfieldAntimagic.signedVertexSum
+#print axioms HartsfieldAntimagic.IsBSALabeling
+#print axioms HartsfieldAntimagic.IsBSACore
+#print axioms HartsfieldAntimagic.bijOn_finset_of_mapsTo_and_injective
+#print axioms HartsfieldAntimagic.signedVertexSum_eq_sum_neighborFinset
+
+/-! ## Module `HartsfieldAntimagic.BSAShellLifting` (65 declarations) -/
+#check @HartsfieldAntimagic.IsEvenChildrenGrafting
+#check @HartsfieldAntimagic.graftedGraph
+#check @HartsfieldAntimagic.graftedGraph_isEvenChildrenGrafting
+#check @HartsfieldAntimagic.IsEvenChildrenGrafting.edgeEquiv
+#check @HartsfieldAntimagic.IsEvenChildrenGrafting.card_edgeFinset
+#check @HartsfieldAntimagic.IsEvenChildrenGrafting.isTree_of_depth
+#check @HartsfieldAntimagic.bsaShellLiftLabeling
+#check @HartsfieldAntimagic.bsa_modular_shell_lifting
+#check @HartsfieldAntimagic.bsa_grafted_isAntimagic
+#check @HartsfieldAntimagic.bsa_core_isModAntimagic
+#check @HartsfieldAntimagic.bsa_core_isAntimagic
+#check @HartsfieldAntimagic.leafExtendGraph
+#check @HartsfieldAntimagic.leafExtendEdgeEquiv
+#check @HartsfieldAntimagic.leafExtendGraph_isTree
+#check @HartsfieldAntimagic.even_order_zero_mod_leaf_extension
+#check @HartsfieldAntimagic.pathGraph
+#check @HartsfieldAntimagic.instDecidableRelPathGraph
+#check @HartsfieldAntimagic.pathGraphEdgeEquiv
+#check @HartsfieldAntimagic.pathGraph_edgeFinset_card
+#check @HartsfieldAntimagic.pathGraph_connected
+#check @HartsfieldAntimagic.pathGraph_isTree
+#check @HartsfieldAntimagic.pathHalfLabel
+#check @HartsfieldAntimagic.pathEdgeVal
+#check @HartsfieldAntimagic.pathBSALabeling
+#check @HartsfieldAntimagic.pathHalfLabel_add_succ
+#check @HartsfieldAntimagic.pathBSALabeling_vertexSum
+#check @HartsfieldAntimagic.path_isBSALabeling
+#check @HartsfieldAntimagic.path_isBSACore
+#check @HartsfieldAntimagic.path_isAntimagic
+#check @HartsfieldAntimagic.SubdivStarVert
+#check @HartsfieldAntimagic.subdivStar
+#check @HartsfieldAntimagic.instDecidableRelSubdivStar
+#check @HartsfieldAntimagic.subdivStarEdgeEquiv
+#check @HartsfieldAntimagic.subdivStar_edgeFinset_card
+#check @HartsfieldAntimagic.subdivStar_isTree
+#check @HartsfieldAntimagic.subdivStarEdgeVal
+#check @HartsfieldAntimagic.subdivStarBSALabeling
+#check @HartsfieldAntimagic.subdivStar_sum_center
+#check @HartsfieldAntimagic.subdivStar_sum_mid
+#check @HartsfieldAntimagic.subdivStar_sum_leaf
+#check @HartsfieldAntimagic.subdivStar_isBSALabeling
+#check @HartsfieldAntimagic.subdivStar_isBSACore
+#check @HartsfieldAntimagic.subdivStar_isAntimagic
+#check @HartsfieldAntimagic.HoleJumpVert
+#check @HartsfieldAntimagic.holeJumpStar
+#check @HartsfieldAntimagic.instDecidableRelHoleJumpStar
+#check @HartsfieldAntimagic.holeJumpEdgeEquiv
+#check @HartsfieldAntimagic.holeJumpStar_edgeFinset_card
+#check @HartsfieldAntimagic.holeJumpStar_isTree
+#check @HartsfieldAntimagic.holeJumpM
+#check @HartsfieldAntimagic.holeJumpZ
+#check @HartsfieldAntimagic.holeJumpLeg0Val
+#check @HartsfieldAntimagic.holeJumpEdgeVal
+#check @HartsfieldAntimagic.holeJumpBSALabeling
+#check @HartsfieldAntimagic.holeJumpZ_add_succ
+#check @HartsfieldAntimagic.holeJump_sum_leg0
+#check @HartsfieldAntimagic.holeJump_sum_short
+#check @HartsfieldAntimagic.holeJumpStar_isBSALabeling
+#check @HartsfieldAntimagic.holeJumpStar_isBSACore
+#check @HartsfieldAntimagic.holeJumpStar_isAntimagic
+#check @HartsfieldAntimagic.graftedHoleJumpParent
+#check @HartsfieldAntimagic.graftedHoleJumpDepth
+#check @HartsfieldAntimagic.graftedHoleJumpDepth_lt
+#check @HartsfieldAntimagic.graftedHoleJumpTree
+#check @HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic
+
+#print axioms HartsfieldAntimagic.IsEvenChildrenGrafting
+#print axioms HartsfieldAntimagic.graftedGraph
+#print axioms HartsfieldAntimagic.graftedGraph_isEvenChildrenGrafting
+#print axioms HartsfieldAntimagic.IsEvenChildrenGrafting.edgeEquiv
+#print axioms HartsfieldAntimagic.IsEvenChildrenGrafting.card_edgeFinset
+#print axioms HartsfieldAntimagic.IsEvenChildrenGrafting.isTree_of_depth
+#print axioms HartsfieldAntimagic.bsaShellLiftLabeling
+#print axioms HartsfieldAntimagic.bsa_modular_shell_lifting
+#print axioms HartsfieldAntimagic.bsa_grafted_isAntimagic
+#print axioms HartsfieldAntimagic.bsa_core_isModAntimagic
+#print axioms HartsfieldAntimagic.bsa_core_isAntimagic
+#print axioms HartsfieldAntimagic.leafExtendGraph
+#print axioms HartsfieldAntimagic.leafExtendEdgeEquiv
+#print axioms HartsfieldAntimagic.leafExtendGraph_isTree
+#print axioms HartsfieldAntimagic.even_order_zero_mod_leaf_extension
+#print axioms HartsfieldAntimagic.pathGraph
+#print axioms HartsfieldAntimagic.instDecidableRelPathGraph
+#print axioms HartsfieldAntimagic.pathGraphEdgeEquiv
+#print axioms HartsfieldAntimagic.pathGraph_edgeFinset_card
+#print axioms HartsfieldAntimagic.pathGraph_connected
+#print axioms HartsfieldAntimagic.pathGraph_isTree
+#print axioms HartsfieldAntimagic.pathHalfLabel
+#print axioms HartsfieldAntimagic.pathEdgeVal
+#print axioms HartsfieldAntimagic.pathBSALabeling
+#print axioms HartsfieldAntimagic.pathHalfLabel_add_succ
+#print axioms HartsfieldAntimagic.pathBSALabeling_vertexSum
+#print axioms HartsfieldAntimagic.path_isBSALabeling
+#print axioms HartsfieldAntimagic.path_isBSACore
+#print axioms HartsfieldAntimagic.path_isAntimagic
+#print axioms HartsfieldAntimagic.SubdivStarVert
+#print axioms HartsfieldAntimagic.subdivStar
+#print axioms HartsfieldAntimagic.instDecidableRelSubdivStar
+#print axioms HartsfieldAntimagic.subdivStarEdgeEquiv
+#print axioms HartsfieldAntimagic.subdivStar_edgeFinset_card
+#print axioms HartsfieldAntimagic.subdivStar_isTree
+#print axioms HartsfieldAntimagic.subdivStarEdgeVal
+#print axioms HartsfieldAntimagic.subdivStarBSALabeling
+#print axioms HartsfieldAntimagic.subdivStar_sum_center
+#print axioms HartsfieldAntimagic.subdivStar_sum_mid
+#print axioms HartsfieldAntimagic.subdivStar_sum_leaf
+#print axioms HartsfieldAntimagic.subdivStar_isBSALabeling
+#print axioms HartsfieldAntimagic.subdivStar_isBSACore
+#print axioms HartsfieldAntimagic.subdivStar_isAntimagic
+#print axioms HartsfieldAntimagic.HoleJumpVert
+#print axioms HartsfieldAntimagic.holeJumpStar
+#print axioms HartsfieldAntimagic.instDecidableRelHoleJumpStar
+#print axioms HartsfieldAntimagic.holeJumpEdgeEquiv
+#print axioms HartsfieldAntimagic.holeJumpStar_edgeFinset_card
+#print axioms HartsfieldAntimagic.holeJumpStar_isTree
+#print axioms HartsfieldAntimagic.holeJumpM
+#print axioms HartsfieldAntimagic.holeJumpZ
+#print axioms HartsfieldAntimagic.holeJumpLeg0Val
+#print axioms HartsfieldAntimagic.holeJumpEdgeVal
+#print axioms HartsfieldAntimagic.holeJumpBSALabeling
+#print axioms HartsfieldAntimagic.holeJumpZ_add_succ
+#print axioms HartsfieldAntimagic.holeJump_sum_leg0
+#print axioms HartsfieldAntimagic.holeJump_sum_short
+#print axioms HartsfieldAntimagic.holeJumpStar_isBSALabeling
+#print axioms HartsfieldAntimagic.holeJumpStar_isBSACore
+#print axioms HartsfieldAntimagic.holeJumpStar_isAntimagic
+#print axioms HartsfieldAntimagic.graftedHoleJumpParent
+#print axioms HartsfieldAntimagic.graftedHoleJumpDepth
+#print axioms HartsfieldAntimagic.graftedHoleJumpDepth_lt
+#print axioms HartsfieldAntimagic.graftedHoleJumpTree
+#print axioms HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic
+
+/-! ## Module `HartsfieldAntimagic.NullstellensatzObstructions` (143 declarations) -/
+#check @HartsfieldAntimagic.vertexSumPoly
+#check @HartsfieldAntimagic.vertexDiffPoly
+#check @HartsfieldAntimagic.edgeVandermondePoly
+#check @HartsfieldAntimagic.hefetzPoly
+#check @HartsfieldAntimagic.boxMonomial
+#check @HartsfieldAntimagic.staircaseMonomial
+#check @HartsfieldAntimagic.rawStaircaseCoeff
+#check @HartsfieldAntimagic.hefetzBoxCoeff
+#check @HartsfieldAntimagic.boxMonomial_apply
+#check @HartsfieldAntimagic.staircaseMonomial_apply
+#check @HartsfieldAntimagic.eval_edgeVandermondePoly
+#check @HartsfieldAntimagic.edgeVandermondePoly_eq_det_vandermonde
+#check @HartsfieldAntimagic.rename_edgeVandermondePoly
+#check @HartsfieldAntimagic.card_pairs_lt
+#check @HartsfieldAntimagic.edgeVandermondePoly_isHomogeneous
+#check @HartsfieldAntimagic.totalDegree_edgeVandermondePoly_le
+#check @HartsfieldAntimagic.vertexSumPoly_isHomogeneous
+#check @HartsfieldAntimagic.vertexDiffPoly_isHomogeneous
+#check @HartsfieldAntimagic.totalDegree_hefetzPoly_le
+#check @HartsfieldAntimagic.degree_boxMonomial
+#check @HartsfieldAntimagic.degree_staircaseMonomial
+#check @HartsfieldAntimagic.eval_vertexSumPoly_nat
+#check @HartsfieldAntimagic.hefetzDegreeGap
+#check @HartsfieldAntimagic.two_mul_choose_two
+#check @HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff
+#check @HartsfieldAntimagic.hefetzDegreeGap_eq_zero_iff
+#check @HartsfieldAntimagic.hefetzDegreeGap_tree
+#check @HartsfieldAntimagic.hefetzDegreeGap_isTree
+#check @HartsfieldAntimagic.box_capacity_le
+#check @HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos
+#check @HartsfieldAntimagic.starGraph
+#check @HartsfieldAntimagic.instDecidableRelStarGraph
+#check @HartsfieldAntimagic.starEdgeEquiv
+#check @HartsfieldAntimagic.starGraph_edgeFinset_card
+#check @HartsfieldAntimagic.starReducedPoly
+#check @HartsfieldAntimagic.eval_ones_starReducedPoly
+#check @HartsfieldAntimagic.rename_starReducedPoly
+#check @HartsfieldAntimagic.starReducedPoly_isHomogeneous
+#check @HartsfieldAntimagic.edgeVandermonde_mul_starReducedPoly
+#check @HartsfieldAntimagic.star_alternating_pigeonhole_vanishing
+#check @HartsfieldAntimagic.edgeVandermondePoly_eq_sum_perm
+#check @HartsfieldAntimagic.sign_fin_revPerm
+#check @HartsfieldAntimagic.staircaseMonomial_add_rev
+#check @HartsfieldAntimagic.vandermonde_antisymmetrization
+#check @HartsfieldAntimagic.isAntimagic_of_hefetzBoxCoeff_ne_zero
+#check @HartsfieldAntimagic.seqAvoidCounterexample
+#check @HartsfieldAntimagic.seqAvoidCounterexample_isHomogeneous
+#check @HartsfieldAntimagic.seqAvoidCounterexample_rawStaircaseCoeff
+#check @HartsfieldAntimagic.seqAvoidCounterexample_eval_perm
+#check @HartsfieldAntimagic.seqAvoidCounterexample_hefetzBoxCoeff
+#check @HartsfieldAntimagic.rename_vertexDiffPoly_of_aut
+#check @HartsfieldAntimagic.hefetzBoxCoeff_eq_zero_of_signReversingAut
+#check @HartsfieldAntimagic.cycleGraph
+#check @HartsfieldAntimagic.instDecidableRelCycleGraph
+#check @HartsfieldAntimagic.cycleEdgeEquiv
+#check @HartsfieldAntimagic.cycleGraph_edgeFinset_card
+#check @HartsfieldAntimagic.sign_cyclicShift
+#check @HartsfieldAntimagic.sign_evenCycle_reflV
+#check @HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero
+#check @HartsfieldAntimagic.graphOfEdges
+#check @HartsfieldAntimagic.instDecidableRelGraphOfEdges
+#check @HartsfieldAntimagic.edgeEquivOfEdges
+#check @HartsfieldAntimagic.edgeEquivOfEdges_val
+#check @HartsfieldAntimagic.c3Edges
+#check @HartsfieldAntimagic.c4Edges
+#check @HartsfieldAntimagic.pawEdges
+#check @HartsfieldAntimagic.c5Edges
+#check @HartsfieldAntimagic.bannerEdges
+#check @HartsfieldAntimagic.tadpole32Edges
+#check @HartsfieldAntimagic.bullEdges
+#check @HartsfieldAntimagic.cricketEdges
+#check @HartsfieldAntimagic.c3Graph
+#check @HartsfieldAntimagic.c4Graph
+#check @HartsfieldAntimagic.pawGraph
+#check @HartsfieldAntimagic.c5Graph
+#check @HartsfieldAntimagic.bannerGraph
+#check @HartsfieldAntimagic.tadpole32Graph
+#check @HartsfieldAntimagic.bullGraph
+#check @HartsfieldAntimagic.cricketGraph
+#check @HartsfieldAntimagic.c3EdgeEquiv
+#check @HartsfieldAntimagic.c4EdgeEquiv
+#check @HartsfieldAntimagic.pawEdgeEquiv
+#check @HartsfieldAntimagic.c5EdgeEquiv
+#check @HartsfieldAntimagic.bannerEdgeEquiv
+#check @HartsfieldAntimagic.tadpole32EdgeEquiv
+#check @HartsfieldAntimagic.bullEdgeEquiv
+#check @HartsfieldAntimagic.cricketEdgeEquiv
+#check @HartsfieldAntimagic.banner_hefetzBoxCoeff_eq_zero
+#check @HartsfieldAntimagic.paw_vertexDiffPoly_factorization
+#check @HartsfieldAntimagic.paw_matchingSwap_invariant
+#check @HartsfieldAntimagic.paw_hefetzBoxCoeff_eq_zero
+#check @HartsfieldAntimagic.paw_all_aut_sign_preserving
+#check @HartsfieldAntimagic.IsBoxEquiv
+#check @HartsfieldAntimagic.IsBoxEquiv.refl
+#check @HartsfieldAntimagic.IsBoxEquiv.symm
+#check @HartsfieldAntimagic.IsBoxEquiv.trans
+#check @HartsfieldAntimagic.IsBoxEquiv.add
+#check @HartsfieldAntimagic.IsBoxEquiv.mul
+#check @HartsfieldAntimagic.decodeExp16
+#check @HartsfieldAntimagic.decodeExp16_apply
+#check @HartsfieldAntimagic.encodeExp16
+#check @HartsfieldAntimagic.encodeExp16_eq_sum
+#check @HartsfieldAntimagic.decodeExp16_add_pow
+#check @HartsfieldAntimagic.decodeExp16_encodeExp16
+#check @HartsfieldAntimagic.sparseToMvPoly
+#check @HartsfieldAntimagic.sparseToMvPoly_nil
+#check @HartsfieldAntimagic.sparseToMvPoly_cons
+#check @HartsfieldAntimagic.mergeAddStep
+#check @HartsfieldAntimagic.mergeAdd
+#check @HartsfieldAntimagic.sparseToMvPoly_mergeAddStep
+#check @HartsfieldAntimagic.sparseToMvPoly_mergeAdd
+#check @HartsfieldAntimagic.shiftScaleTrunc
+#check @HartsfieldAntimagic.isBoxEquiv_shiftScaleTrunc
+#check @HartsfieldAntimagic.mulLinearTrunc
+#check @HartsfieldAntimagic.linearToMvPoly
+#check @HartsfieldAntimagic.isBoxEquiv_mulLinearTrunc
+#check @HartsfieldAntimagic.prodLinearTrunc
+#check @HartsfieldAntimagic.isBoxEquiv_prodLinearTrunc
+#check @HartsfieldAntimagic.lookupCodeSum
+#check @HartsfieldAntimagic.allCodesLt
+#check @HartsfieldAntimagic.decodeExp16_inj
+#check @HartsfieldAntimagic.coeff_sparseToMvPoly
+#check @HartsfieldAntimagic.vDiffFactors
+#check @HartsfieldAntimagic.hefetzFactors
+#check @HartsfieldAntimagic.boxCode
+#check @HartsfieldAntimagic.boxCode_lt
+#check @HartsfieldAntimagic.decodeExp16_boxCode
+#check @HartsfieldAntimagic.prod_vDiffFactors_eq_vertexDiffPoly
+#check @HartsfieldAntimagic.prod_hefetzFactors_eq_hefetzPoly
+#check @HartsfieldAntimagic.hefetzBoxCoeff_eq_compute
+#check @HartsfieldAntimagic.rawStaircaseCoeff_eq_compute
+#check @HartsfieldAntimagic.c3_hefetzBoxCoeff
+#check @HartsfieldAntimagic.c3_isAntimagic_via_CN
+#check @HartsfieldAntimagic.c4_hefetzBoxCoeff
+#check @HartsfieldAntimagic.paw_rawStaircaseCoeff_swap01
+#check @HartsfieldAntimagic.c5_hefetzBoxCoeff
+#check @HartsfieldAntimagic.c5_isAntimagic_via_CN
+#check @HartsfieldAntimagic.tadpole32_hefetzBoxCoeff
+#check @HartsfieldAntimagic.tadpole32_isAntimagic_via_CN
+#check @HartsfieldAntimagic.bull_hefetzBoxCoeff
+#check @HartsfieldAntimagic.bull_isAntimagic_via_CN
+#check @HartsfieldAntimagic.cricket_hefetzBoxCoeff
+#check @HartsfieldAntimagic.cricket_isAntimagic_via_CN
+
+#print axioms HartsfieldAntimagic.vertexSumPoly
+#print axioms HartsfieldAntimagic.vertexDiffPoly
+#print axioms HartsfieldAntimagic.edgeVandermondePoly
+#print axioms HartsfieldAntimagic.hefetzPoly
+#print axioms HartsfieldAntimagic.boxMonomial
+#print axioms HartsfieldAntimagic.staircaseMonomial
+#print axioms HartsfieldAntimagic.rawStaircaseCoeff
+#print axioms HartsfieldAntimagic.hefetzBoxCoeff
+#print axioms HartsfieldAntimagic.boxMonomial_apply
+#print axioms HartsfieldAntimagic.staircaseMonomial_apply
+#print axioms HartsfieldAntimagic.eval_edgeVandermondePoly
+#print axioms HartsfieldAntimagic.edgeVandermondePoly_eq_det_vandermonde
+#print axioms HartsfieldAntimagic.rename_edgeVandermondePoly
+#print axioms HartsfieldAntimagic.card_pairs_lt
+#print axioms HartsfieldAntimagic.edgeVandermondePoly_isHomogeneous
+#print axioms HartsfieldAntimagic.totalDegree_edgeVandermondePoly_le
+#print axioms HartsfieldAntimagic.vertexSumPoly_isHomogeneous
+#print axioms HartsfieldAntimagic.vertexDiffPoly_isHomogeneous
+#print axioms HartsfieldAntimagic.totalDegree_hefetzPoly_le
+#print axioms HartsfieldAntimagic.degree_boxMonomial
+#print axioms HartsfieldAntimagic.degree_staircaseMonomial
+#print axioms HartsfieldAntimagic.eval_vertexSumPoly_nat
+#print axioms HartsfieldAntimagic.hefetzDegreeGap
+#print axioms HartsfieldAntimagic.two_mul_choose_two
+#print axioms HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff
+#print axioms HartsfieldAntimagic.hefetzDegreeGap_eq_zero_iff
+#print axioms HartsfieldAntimagic.hefetzDegreeGap_tree
+#print axioms HartsfieldAntimagic.hefetzDegreeGap_isTree
+#print axioms HartsfieldAntimagic.box_capacity_le
+#print axioms HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos
+#print axioms HartsfieldAntimagic.starGraph
+#print axioms HartsfieldAntimagic.instDecidableRelStarGraph
+#print axioms HartsfieldAntimagic.starEdgeEquiv
+#print axioms HartsfieldAntimagic.starGraph_edgeFinset_card
+#print axioms HartsfieldAntimagic.starReducedPoly
+#print axioms HartsfieldAntimagic.eval_ones_starReducedPoly
+#print axioms HartsfieldAntimagic.rename_starReducedPoly
+#print axioms HartsfieldAntimagic.starReducedPoly_isHomogeneous
+#print axioms HartsfieldAntimagic.edgeVandermonde_mul_starReducedPoly
+#print axioms HartsfieldAntimagic.star_alternating_pigeonhole_vanishing
+#print axioms HartsfieldAntimagic.edgeVandermondePoly_eq_sum_perm
+#print axioms HartsfieldAntimagic.sign_fin_revPerm
+#print axioms HartsfieldAntimagic.staircaseMonomial_add_rev
+#print axioms HartsfieldAntimagic.vandermonde_antisymmetrization
+#print axioms HartsfieldAntimagic.isAntimagic_of_hefetzBoxCoeff_ne_zero
+#print axioms HartsfieldAntimagic.seqAvoidCounterexample
+#print axioms HartsfieldAntimagic.seqAvoidCounterexample_isHomogeneous
+#print axioms HartsfieldAntimagic.seqAvoidCounterexample_rawStaircaseCoeff
+#print axioms HartsfieldAntimagic.seqAvoidCounterexample_eval_perm
+#print axioms HartsfieldAntimagic.seqAvoidCounterexample_hefetzBoxCoeff
+#print axioms HartsfieldAntimagic.rename_vertexDiffPoly_of_aut
+#print axioms HartsfieldAntimagic.hefetzBoxCoeff_eq_zero_of_signReversingAut
+#print axioms HartsfieldAntimagic.cycleGraph
+#print axioms HartsfieldAntimagic.instDecidableRelCycleGraph
+#print axioms HartsfieldAntimagic.cycleEdgeEquiv
+#print axioms HartsfieldAntimagic.cycleGraph_edgeFinset_card
+#print axioms HartsfieldAntimagic.sign_cyclicShift
+#print axioms HartsfieldAntimagic.sign_evenCycle_reflV
+#print axioms HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero
+#print axioms HartsfieldAntimagic.graphOfEdges
+#print axioms HartsfieldAntimagic.instDecidableRelGraphOfEdges
+#print axioms HartsfieldAntimagic.edgeEquivOfEdges
+#print axioms HartsfieldAntimagic.edgeEquivOfEdges_val
+#print axioms HartsfieldAntimagic.c3Edges
+#print axioms HartsfieldAntimagic.c4Edges
+#print axioms HartsfieldAntimagic.pawEdges
+#print axioms HartsfieldAntimagic.c5Edges
+#print axioms HartsfieldAntimagic.bannerEdges
+#print axioms HartsfieldAntimagic.tadpole32Edges
+#print axioms HartsfieldAntimagic.bullEdges
+#print axioms HartsfieldAntimagic.cricketEdges
+#print axioms HartsfieldAntimagic.c3Graph
+#print axioms HartsfieldAntimagic.c4Graph
+#print axioms HartsfieldAntimagic.pawGraph
+#print axioms HartsfieldAntimagic.c5Graph
+#print axioms HartsfieldAntimagic.bannerGraph
+#print axioms HartsfieldAntimagic.tadpole32Graph
+#print axioms HartsfieldAntimagic.bullGraph
+#print axioms HartsfieldAntimagic.cricketGraph
+#print axioms HartsfieldAntimagic.c3EdgeEquiv
+#print axioms HartsfieldAntimagic.c4EdgeEquiv
+#print axioms HartsfieldAntimagic.pawEdgeEquiv
+#print axioms HartsfieldAntimagic.c5EdgeEquiv
+#print axioms HartsfieldAntimagic.bannerEdgeEquiv
+#print axioms HartsfieldAntimagic.tadpole32EdgeEquiv
+#print axioms HartsfieldAntimagic.bullEdgeEquiv
+#print axioms HartsfieldAntimagic.cricketEdgeEquiv
+#print axioms HartsfieldAntimagic.banner_hefetzBoxCoeff_eq_zero
+#print axioms HartsfieldAntimagic.paw_vertexDiffPoly_factorization
+#print axioms HartsfieldAntimagic.paw_matchingSwap_invariant
+#print axioms HartsfieldAntimagic.paw_hefetzBoxCoeff_eq_zero
+#print axioms HartsfieldAntimagic.paw_all_aut_sign_preserving
+#print axioms HartsfieldAntimagic.IsBoxEquiv
+#print axioms HartsfieldAntimagic.IsBoxEquiv.refl
+#print axioms HartsfieldAntimagic.IsBoxEquiv.symm
+#print axioms HartsfieldAntimagic.IsBoxEquiv.trans
+#print axioms HartsfieldAntimagic.IsBoxEquiv.add
+#print axioms HartsfieldAntimagic.IsBoxEquiv.mul
+#print axioms HartsfieldAntimagic.decodeExp16
+#print axioms HartsfieldAntimagic.decodeExp16_apply
+#print axioms HartsfieldAntimagic.encodeExp16
+#print axioms HartsfieldAntimagic.encodeExp16_eq_sum
+#print axioms HartsfieldAntimagic.decodeExp16_add_pow
+#print axioms HartsfieldAntimagic.decodeExp16_encodeExp16
+#print axioms HartsfieldAntimagic.sparseToMvPoly
+#print axioms HartsfieldAntimagic.sparseToMvPoly_nil
+#print axioms HartsfieldAntimagic.sparseToMvPoly_cons
+#print axioms HartsfieldAntimagic.mergeAddStep
+#print axioms HartsfieldAntimagic.mergeAdd
+#print axioms HartsfieldAntimagic.sparseToMvPoly_mergeAddStep
+#print axioms HartsfieldAntimagic.sparseToMvPoly_mergeAdd
+#print axioms HartsfieldAntimagic.shiftScaleTrunc
+#print axioms HartsfieldAntimagic.isBoxEquiv_shiftScaleTrunc
+#print axioms HartsfieldAntimagic.mulLinearTrunc
+#print axioms HartsfieldAntimagic.linearToMvPoly
+#print axioms HartsfieldAntimagic.isBoxEquiv_mulLinearTrunc
+#print axioms HartsfieldAntimagic.prodLinearTrunc
+#print axioms HartsfieldAntimagic.isBoxEquiv_prodLinearTrunc
+#print axioms HartsfieldAntimagic.lookupCodeSum
+#print axioms HartsfieldAntimagic.allCodesLt
+#print axioms HartsfieldAntimagic.decodeExp16_inj
+#print axioms HartsfieldAntimagic.coeff_sparseToMvPoly
+#print axioms HartsfieldAntimagic.vDiffFactors
+#print axioms HartsfieldAntimagic.hefetzFactors
+#print axioms HartsfieldAntimagic.boxCode
+#print axioms HartsfieldAntimagic.boxCode_lt
+#print axioms HartsfieldAntimagic.decodeExp16_boxCode
+#print axioms HartsfieldAntimagic.prod_vDiffFactors_eq_vertexDiffPoly
+#print axioms HartsfieldAntimagic.prod_hefetzFactors_eq_hefetzPoly
+#print axioms HartsfieldAntimagic.hefetzBoxCoeff_eq_compute
+#print axioms HartsfieldAntimagic.rawStaircaseCoeff_eq_compute
+#print axioms HartsfieldAntimagic.c3_hefetzBoxCoeff
+#print axioms HartsfieldAntimagic.c3_isAntimagic_via_CN
+#print axioms HartsfieldAntimagic.c4_hefetzBoxCoeff
+#print axioms HartsfieldAntimagic.paw_rawStaircaseCoeff_swap01
+#print axioms HartsfieldAntimagic.c5_hefetzBoxCoeff
+#print axioms HartsfieldAntimagic.c5_isAntimagic_via_CN
+#print axioms HartsfieldAntimagic.tadpole32_hefetzBoxCoeff
+#print axioms HartsfieldAntimagic.tadpole32_isAntimagic_via_CN
+#print axioms HartsfieldAntimagic.bull_hefetzBoxCoeff
+#print axioms HartsfieldAntimagic.bull_isAntimagic_via_CN
+#print axioms HartsfieldAntimagic.cricket_hefetzBoxCoeff
+#print axioms HartsfieldAntimagic.cricket_isAntimagic_via_CN
+
+/-! ## Module `HartsfieldAntimagic.RegularDeletion` (59 declarations) -/
+#check @HartsfieldAntimagic.decidableRel_deleteEdges_singleton
+#check @HartsfieldAntimagic.antimagicCount_fintype_congr
+#check @HartsfieldAntimagic.deleteEdge_edgeFinset
+#check @HartsfieldAntimagic.deleteEdge_edgeFinset_card
+#check @HartsfieldAntimagic.mem_edgeSet_deleteEdge
+#check @HartsfieldAntimagic.vertexSum_deleteEdge_shift_add_degree
+#check @HartsfieldAntimagic.regular_zero_shift_equiv
+#check @HartsfieldAntimagic.regular_zero_shift_deletion
+#check @HartsfieldAntimagic.regular_zero_shift_deletion_finset
+#check @HartsfieldAntimagic.IsEdgeTransitive
+#check @HartsfieldAntimagic.Iso.deleteEdge
+#check @HartsfieldAntimagic.regular_edgeTransitive_deletion
+#check @HartsfieldAntimagic.normalizedAntimagicDensity
+#check @HartsfieldAntimagic.regular_edgeTransitive_density
+#check @HartsfieldAntimagic.cycleGraph_isRegularOfDegree
+#check @HartsfieldAntimagic.cycleGraph_isEdgeTransitive
+#check @HartsfieldAntimagic.cycleGraph_deleteEdge_iso_pathGraph
+#check @HartsfieldAntimagic.antimagicCount_cycleGraph
+#check @HartsfieldAntimagic.normalizedAntimagicDensity_cycleGraph
+#check @HartsfieldAntimagic.completeGraph_isRegularOfDegree
+#check @HartsfieldAntimagic.completeGraph_edgeFinset_card
+#check @HartsfieldAntimagic.completeGraph_isEdgeTransitive
+#check @HartsfieldAntimagic.antimagicCount_completeGraph
+#check @HartsfieldAntimagic.normalizedAntimagicDensity_completeGraph
+#check @HartsfieldAntimagic.antimagicCount_starGraph
+#check @HartsfieldAntimagic.normalizedAntimagicDensity_starGraph
+#check @HartsfieldAntimagic.insertEverywhere
+#check @HartsfieldAntimagic.permsOf
+#check @HartsfieldAntimagic.mem_insertEverywhere_iff
+#check @HartsfieldAntimagic.insertEverywhere_nodup
+#check @HartsfieldAntimagic.insertEverywhere_disjoint
+#check @HartsfieldAntimagic.mem_permsOf_iff
+#check @HartsfieldAntimagic.nodup_permsOf
+#check @HartsfieldAntimagic.vertexSumList
+#check @HartsfieldAntimagic.listNodupBool
+#check @HartsfieldAntimagic.listNodupBool_eq_true_iff
+#check @HartsfieldAntimagic.isAntimagicList
+#check @HartsfieldAntimagic.countAntimagicEdges
+#check @HartsfieldAntimagic.antimagicCount_graphOfEdges_eq
+#check @HartsfieldAntimagic.pathEdges
+#check @HartsfieldAntimagic.k4MinusEEdges
+#check @HartsfieldAntimagic.pathGraphIsoGraphOfEdges
+#check @HartsfieldAntimagic.k4MinusEIsoGraphOfEdges
+#check @HartsfieldAntimagic.antimagicCount_pathGraph_3
+#check @HartsfieldAntimagic.antimagicCount_cycleGraph_3
+#check @HartsfieldAntimagic.antimagicCount_pathGraph_4
+#check @HartsfieldAntimagic.antimagicCount_cycleGraph_4
+#check @HartsfieldAntimagic.antimagicCount_starGraph_3
+#check @HartsfieldAntimagic.antimagicCount_pawGraph
+#check @HartsfieldAntimagic.antimagicCount_pathGraph_5
+#check @HartsfieldAntimagic.antimagicCount_cycleGraph_5
+#check @HartsfieldAntimagic.antimagicCount_starGraph_4
+#check @HartsfieldAntimagic.antimagicCount_tadpole32Graph
+#check @HartsfieldAntimagic.antimagicCount_bannerGraph
+#check @HartsfieldAntimagic.antimagicCount_K4_minus_e
+#check @HartsfieldAntimagic.antimagicCount_K4
+#check @HartsfieldAntimagic.antimagicCount_pathGraph_6
+#check @HartsfieldAntimagic.antimagicCount_cycleGraph_6
+#check @HartsfieldAntimagic.normalizedDensity_trichotomy_witnesses
+
+#print axioms HartsfieldAntimagic.decidableRel_deleteEdges_singleton
+#print axioms HartsfieldAntimagic.antimagicCount_fintype_congr
+#print axioms HartsfieldAntimagic.deleteEdge_edgeFinset
+#print axioms HartsfieldAntimagic.deleteEdge_edgeFinset_card
+#print axioms HartsfieldAntimagic.mem_edgeSet_deleteEdge
+#print axioms HartsfieldAntimagic.vertexSum_deleteEdge_shift_add_degree
+#print axioms HartsfieldAntimagic.regular_zero_shift_equiv
+#print axioms HartsfieldAntimagic.regular_zero_shift_deletion
+#print axioms HartsfieldAntimagic.regular_zero_shift_deletion_finset
+#print axioms HartsfieldAntimagic.IsEdgeTransitive
+#print axioms HartsfieldAntimagic.Iso.deleteEdge
+#print axioms HartsfieldAntimagic.regular_edgeTransitive_deletion
+#print axioms HartsfieldAntimagic.normalizedAntimagicDensity
+#print axioms HartsfieldAntimagic.regular_edgeTransitive_density
+#print axioms HartsfieldAntimagic.cycleGraph_isRegularOfDegree
+#print axioms HartsfieldAntimagic.cycleGraph_isEdgeTransitive
+#print axioms HartsfieldAntimagic.cycleGraph_deleteEdge_iso_pathGraph
+#print axioms HartsfieldAntimagic.antimagicCount_cycleGraph
+#print axioms HartsfieldAntimagic.normalizedAntimagicDensity_cycleGraph
+#print axioms HartsfieldAntimagic.completeGraph_isRegularOfDegree
+#print axioms HartsfieldAntimagic.completeGraph_edgeFinset_card
+#print axioms HartsfieldAntimagic.completeGraph_isEdgeTransitive
+#print axioms HartsfieldAntimagic.antimagicCount_completeGraph
+#print axioms HartsfieldAntimagic.normalizedAntimagicDensity_completeGraph
+#print axioms HartsfieldAntimagic.antimagicCount_starGraph
+#print axioms HartsfieldAntimagic.normalizedAntimagicDensity_starGraph
+#print axioms HartsfieldAntimagic.insertEverywhere
+#print axioms HartsfieldAntimagic.permsOf
+#print axioms HartsfieldAntimagic.mem_insertEverywhere_iff
+#print axioms HartsfieldAntimagic.insertEverywhere_nodup
+#print axioms HartsfieldAntimagic.insertEverywhere_disjoint
+#print axioms HartsfieldAntimagic.mem_permsOf_iff
+#print axioms HartsfieldAntimagic.nodup_permsOf
+#print axioms HartsfieldAntimagic.vertexSumList
+#print axioms HartsfieldAntimagic.listNodupBool
+#print axioms HartsfieldAntimagic.listNodupBool_eq_true_iff
+#print axioms HartsfieldAntimagic.isAntimagicList
+#print axioms HartsfieldAntimagic.countAntimagicEdges
+#print axioms HartsfieldAntimagic.antimagicCount_graphOfEdges_eq
+#print axioms HartsfieldAntimagic.pathEdges
+#print axioms HartsfieldAntimagic.k4MinusEEdges
+#print axioms HartsfieldAntimagic.pathGraphIsoGraphOfEdges
+#print axioms HartsfieldAntimagic.k4MinusEIsoGraphOfEdges
+#print axioms HartsfieldAntimagic.antimagicCount_pathGraph_3
+#print axioms HartsfieldAntimagic.antimagicCount_cycleGraph_3
+#print axioms HartsfieldAntimagic.antimagicCount_pathGraph_4
+#print axioms HartsfieldAntimagic.antimagicCount_cycleGraph_4
+#print axioms HartsfieldAntimagic.antimagicCount_starGraph_3
+#print axioms HartsfieldAntimagic.antimagicCount_pawGraph
+#print axioms HartsfieldAntimagic.antimagicCount_pathGraph_5
+#print axioms HartsfieldAntimagic.antimagicCount_cycleGraph_5
+#print axioms HartsfieldAntimagic.antimagicCount_starGraph_4
+#print axioms HartsfieldAntimagic.antimagicCount_tadpole32Graph
+#print axioms HartsfieldAntimagic.antimagicCount_bannerGraph
+#print axioms HartsfieldAntimagic.antimagicCount_K4_minus_e
+#print axioms HartsfieldAntimagic.antimagicCount_K4
+#print axioms HartsfieldAntimagic.antimagicCount_pathGraph_6
+#print axioms HartsfieldAntimagic.antimagicCount_cycleGraph_6
+#print axioms HartsfieldAntimagic.normalizedDensity_trichotomy_witnesses

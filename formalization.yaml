@@ -1,0 +1,290 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
+  description: >-
+    Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results,
+    all 6 of 6 abstract claims, and all 24 of 24 numbered paper statements (1,420 axiom-audited
+    public declarations in HartsfieldAntimagic.VerifyDraft2, 25 headline theorems compared in
+    Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms propext,
+    Classical.choice, and Quot.sound only): proves the regular-graph antimagic deletion identity
+    A(G) = sum_{e in E(G)} A(G - e) and cycle corollary A(C_n) = n A(P_n); proves unconditionally
+    across all finite trees on 4 <= n <= 10 vertices that the path P_n uniquely minimizes A(T)
+    and the star K_{1, n-1} uniquely attains (n - 1)!; proves exact path counts A(P_4)..A(P_10)
+    and A(G) >= 2 for every connected graph on 3 <= n <= 6 vertices; proves the BSA / super
+    edge-graceful grafting framework, infinite families T_k (order 6k + 15) and T_k' (order
+    6k + 16, leaf at x_{3k}), structural invariants and exclusion from all 10 listed prior tree
+    classes; and proves the Combinatorial Nullstellensatz degree-gap and box-coefficient criteria.
+    The general Hartsfield-Ringel antimagic conjecture (even for all trees) remains open.
+    AI research agents built and directed by Tyler B. Hughes generated and checked this work.
+    No human mathematician has yet refereed the proof.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C78", "05C05", "05A15", "68V20"]
+
+sources:
+  - title: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/hartsfield-ringel-antimagic"
+    type: paper
+    location: "https://mathdiscoveries.org/results/hartsfield-ringel-antimagic"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion Draft 2 preprint. All 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24
+      numbered claims are proved unconditionally in pure-kernel Lean 4.35 + Mathlib (1,420 audited
+      declarations, 25 headline theorems compared in Challenge.lean / Solution.lean). The general
+      Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI research
+      agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+  - title: "On edge-graceful and super-edge-graceful graphs"
+    authors:
+      - "John Mitchem"
+      - "Andrew Simoson"
+    id: "https://mathscinet.ams.org/mathscinet-getitem?mr=1282552"
+    type: paper
+    location: "Ars Combinatoria 37 (1994), 97-111"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Read in full. Introduces super edge-graceful labelings, pair grafting, and path/regular-spider cores."
+  - title: "Balanced strands for asymmetric, edge-graceful spiders"
+    authors:
+      - "Jonathan Keene"
+      - "Andrew Simoson"
+    id: "https://mathscinet.ams.org/mathscinet-getitem?mr=1387886"
+    type: paper
+    location: "Ars Combinatoria 42 (1996), 49-64"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full. Establishes edge-gracefulness of odd-order three-legged spiders via super edge-graceful labelings."
+  - title: "Trees whose even-degree vertices induce a path are antimagic"
+    authors:
+      - "Antolin Lozano"
+      - "Merce Mora"
+      - "Carlos Seara"
+      - "Joaquin Tey"
+    id: "https://arxiv.org/abs/1905.06595"
+    type: paper
+    location: "Discussiones Mathematicae Graph Theory 42 (2022), 959-966 (arXiv:1905.06595)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1905.06595). Zero-sum mod (m+1) tree labeling class excluded for T_k and T_k'."
+  - title: "On zero-sum partitions and anti-magic trees"
+    authors:
+      - "Gil Kaplan"
+      - "Arieh Lev"
+      - "Yehuda Roditty"
+    id: "https://mathscinet.ams.org/mathscinet-getitem?mr=2510327"
+    type: paper
+    location: "Discrete Mathematics 309 (2009), 2010-2014"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Cited in BSAShellLifting.lean for odd-to-even leaf-extension context on zero-sum partitions."
+  - title: "Anti-magic labeling of trees"
+    authors:
+      - "Yu-Chang Liang"
+      - "Tsai-Lien Wong"
+      - "Xuding Zhu"
+    id: "https://mathscinet.ams.org/mathscinet-getitem?mr=3229119"
+    type: paper
+    location: "Discrete Mathematics 331 (2014), 9-14"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Cited in BSAShellLifting.lean and excluded as a prior antimagic tree class for T_k and T_k'."
+  - title: "Anti-magic graphs via the combinatorial Nullstellensatz"
+    authors:
+      - "Dan Hefetz"
+    id: "https://mathscinet.ams.org/mathscinet-getitem?mr=2174979"
+    type: paper
+    location: "Journal of Graph Theory 50 (2005), 263-272"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Cited in NullstellensatzObstructions.lean for the Combinatorial Nullstellensatz box-coefficient criterion (docstring cites Theorem 2.1 [to check]; primary PDF unread)."
+  - title: "Inside-out polytopes"
+    authors:
+      - "Matthias Beck"
+      - "Thomas Zaslavsky"
+    id: "https://doi.org/10.1016/j.aim.2005.07.006"
+    type: paper
+    location: "Advances in Mathematics 205 (2006), 134-162"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Cited in RegularDeletion.lean for geometric context on antimagic labeling counts."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 25 compared theorems in comparator.json and all 1,420 public declarations in
+    HartsfieldAntimagic.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
+    zero sorry, zero native_decide, zero external certificates, and only standard axioms
+    [propext, Classical.choice, Quot.sound]. sorry_count does not count the sorry bodies of the
+    statements in Challenge.lean, which Solution.lean proves. The general Hartsfield-Ringel
+    antimagic conjecture (including for arbitrary trees) remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 24 numbered paper statements; blind cross-family statement-fidelity audits graded 22 statements exact and 2 strictly stronger (prop:small (b) proves A(G) >= 2 for all 141 connected graphs on 3 <= n <= 6 vertices; cor:outside refutes relaxed predicates implied by all 10 listed prior tree classes). The general Hartsfield-Ringel conjecture stays open."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 24 numbered paper statements passed independent cross-family statement-fidelity audits
+    and axiom verification in HartsfieldAntimagic/VerifyDraft2.lean (1,420/1,420 declarations).
+    No human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "HartsfieldAntimagic"
+  statements:
+    - source: "Theorem 1 (Regular-graph deletion identity A(G) = sum_e A(G - e))"
+      lean: "HartsfieldAntimagic.regular_zero_shift_deletion"
+      module: "Solution"
+      status: proved
+      note: "Main Result 1."
+    - source: "Corollary (Edge-transitive regular graphs A(G) = m A(G - e_0))"
+      lean: "HartsfieldAntimagic.regular_edgeTransitive_deletion"
+      module: "Solution"
+      status: proved
+      note: "Corollary cor:edgetrans."
+    - source: "Corollary (Cycle-path identity A(C_n) = n A(P_n) for n >= 3)"
+      lean: "HartsfieldAntimagic.antimagicCount_cycleGraph"
+      module: "Solution"
+      status: proved
+      note: "Corollary cor:cycle."
+    - source: "Corollary (Complete graph identity A(K_n) = C(n, 2) A(K_n - e_0))"
+      lean: "HartsfieldAntimagic.antimagicCount_completeGraph"
+      module: "Solution"
+      status: proved
+      note: "Corollary cor:complete."
+    - source: "Proposition (Star count A(K_{1, m}) = m! for m >= 2)"
+      lean: "HartsfieldAntimagic.antimagicCount_starGraph"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:starcount."
+    - source: "Main Result 2a (Path P_n uniquely minimizes A(T) among trees on 4 <= n <= 10)"
+      lean: "HartsfieldAntimagic.prop_census_a_path_unique_min"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:census (a)."
+    - source: "Main Result 2b (Star K_{1, n-1} uniquely attains (n-1)! among trees on 4 <= n <= 10)"
+      lean: "HartsfieldAntimagic.star_unique_all_antimagic_le_10"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:census (b)."
+    - source: "Main Result 2 (Full extremal trees theorem on 4 <= n <= 10)"
+      lean: "HartsfieldAntimagic.prop_census_extremal_trees"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:census combined."
+    - source: "Proposition (Exact path counts A(P_4)..A(P_10))"
+      lean: "HartsfieldAntimagic.prop_small_a_path_counts"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:small (a)."
+    - source: "Proposition (Every connected graph on 3 <= n <= 6 is antimagic with A(G) >= 2)"
+      lean: "HartsfieldAntimagic.prop_small_b_connected_le_6"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:small (b), stronger all-141 form."
+    - source: "Proposition (Combined paths and small connected graphs)"
+      lean: "HartsfieldAntimagic.prop_small_paths_and_graphs"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:small combined."
+    - source: "Corollary (Even-children grafting of any BSA core is antimagic)"
+      lean: "HartsfieldAntimagic.bsa_grafted_isAntimagic"
+      module: "Solution"
+      status: proved
+      note: "Corollary cor:grafted."
+    - source: "Corollary (Zero-modulus leaf extension preserves antimagicness)"
+      lean: "HartsfieldAntimagic.even_order_zero_mod_leaf_extension"
+      module: "Solution"
+      status: proved
+      note: "Corollary cor:leaf."
+    - source: "Proposition (Odd paths P_{2t+1} are BSA cores)"
+      lean: "HartsfieldAntimagic.path_isBSACore"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:path."
+    - source: "Proposition (Subdivided stars S(2^{2s+1}) are BSA cores)"
+      lean: "HartsfieldAntimagic.subdivStar_isBSACore"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:star."
+    - source: "Proposition (Spiders S(6k, 2, 2) are BSA cores with parameter 3k + 2)"
+      lean: "HartsfieldAntimagic.holeJumpStar_isBSACore"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:hole."
+    - source: "Main Result 3 (Trees T_k of order 6k + 15 and one-leaf extensions of order 6k + 16 are antimagic)"
+      lean: "HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic"
+      module: "Solution"
+      status: proved
+      note: "Theorem thm:family."
+    - source: "Proposition (Explicit leaf extension T_k' at x_{3k} is an antimagic tree of order 6k + 16)"
+      lean: "HartsfieldAntimagic.graftedHoleJumpExtTree_isAntimagic"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:zero (part 2)."
+    - source: "Proposition (Structural invariants of T_k and T_k' for all k >= 1)"
+      lean: "HartsfieldAntimagic.graftedHoleJump_invariants_all"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:outside."
+    - source: "Corollary (T_k and T_k' lie outside all 10 listed prior antimagic tree classes)"
+      lean: "HartsfieldAntimagic.graftedHoleJump_outside_all_classes_all"
+      module: "Solution"
+      status: proved
+      note: "Corollary cor:outside."
+    - source: "Proposition (Hefetz degree gap Gamma(n, m) <= 0 iff n <= m)"
+      lean: "HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:gapiff."
+    - source: "Proposition (No box-bounded monomial when Gamma(n, m) > 0)"
+      lean: "HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:nobox."
+    - source: "Corollary (Every tree on n >= 2 vertices has Gamma(n, n - 1) = n - 1 > 0)"
+      lean: "HartsfieldAntimagic.hefetzDegreeGap_isTree"
+      module: "Solution"
+      status: proved
+      note: "Corollary cor:treegap."
+    - source: "Proposition (Nonzero unicyclic box coefficient implies antimagic)"
+      lean: "HartsfieldAntimagic.isAntimagic_of_hefetzBoxCoeff_ne_zero"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:cn."
+    - source: "Corollary (Even cycles C_{2k} have vanishing box coefficient)"
+      lean: "HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero"
+      module: "Solution"
+      status: proved
+      note: "Corollary cor:even."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

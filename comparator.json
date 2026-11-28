@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HartsfieldAntimagic.regular_zero_shift_deletion",
+    "HartsfieldAntimagic.regular_edgeTransitive_deletion",
+    "HartsfieldAntimagic.antimagicCount_cycleGraph",
+    "HartsfieldAntimagic.antimagicCount_completeGraph",
+    "HartsfieldAntimagic.antimagicCount_starGraph",
+    "HartsfieldAntimagic.prop_census_a_path_unique_min",
+    "HartsfieldAntimagic.star_unique_all_antimagic_le_10",
+    "HartsfieldAntimagic.prop_census_extremal_trees",
+    "HartsfieldAntimagic.prop_small_a_path_counts",
+    "HartsfieldAntimagic.prop_small_b_connected_le_6",
+    "HartsfieldAntimagic.prop_small_paths_and_graphs",
+    "HartsfieldAntimagic.bsa_grafted_isAntimagic",
+    "HartsfieldAntimagic.even_order_zero_mod_leaf_extension",
+    "HartsfieldAntimagic.path_isBSACore",
+    "HartsfieldAntimagic.subdivStar_isBSACore",
+    "HartsfieldAntimagic.holeJumpStar_isBSACore",
+    "HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic",
+    "HartsfieldAntimagic.graftedHoleJumpExtTree_isAntimagic",
+    "HartsfieldAntimagic.graftedHoleJump_invariants_all",
+    "HartsfieldAntimagic.graftedHoleJump_outside_all_classes_all",
+    "HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff",
+    "HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos",
+    "HartsfieldAntimagic.hefetzDegreeGap_isTree",
+    "HartsfieldAntimagic.isAntimagic_of_hefetzBoxCoeff_ne_zero",
+    "HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
