@@ -17,6 +17,8 @@ project:
     6k + 16, leaf at x_{3k}), structural invariants and exclusion from all 10 listed prior tree
     classes; and proves the Combinatorial Nullstellensatz degree-gap and box-coefficient criteria.
     The general Hartsfield-Ringel antimagic conjecture (even for all trees) remains open.
+    Preprint, interactive proof blueprint, and verification archive:
+    https://mathdiscoveries.org/results/hartsfield-ringel-antimagic .
     AI research agents built and directed by Tyler B. Hughes generated and checked this work.
     No human mathematician has yet refereed the proof.
   authors:

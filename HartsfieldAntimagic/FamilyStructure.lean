@@ -14,6 +14,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Tauto
+import HartsfieldAntimagic.RegularDeletion
 
 /-!
 # Structural Invariants, Zero-Modulus Identification, and Prior-Class Exclusion for `{T_k}` and `{T_k'}`

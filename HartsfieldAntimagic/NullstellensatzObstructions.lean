@@ -13,6 +13,7 @@ public import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
+import HartsfieldAntimagic.BSAShellLifting
 
 /-!
 # Hefetz Combinatorial Nullstellensatz Obstructions, Unicyclic Vandermonde Antisymmetrization, and Audit Witnesses

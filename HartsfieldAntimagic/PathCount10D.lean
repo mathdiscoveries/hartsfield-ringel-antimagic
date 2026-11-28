@@ -5,6 +5,7 @@ Authors: Tyler B. Hughes
 module
 
 public import HartsfieldAntimagic.PathCountsCore
+import HartsfieldAntimagic.PathCount10C
 
 /-!
 # `P_10` Antimagic Count — Chunk D (Endpoint Pairs 28..36 of 36)

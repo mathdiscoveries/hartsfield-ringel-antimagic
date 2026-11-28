@@ -3,6 +3,7 @@ Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Authors: Tyler B. Hughes
 -/
 module
+import HartsfieldAntimagic.TreeCatalog
 
 /-!
 # Pure-Kernel Witness-Trie Evaluator for Tree Antimagic Lower Bounds (`4 ≤ n ≤ 10`)
