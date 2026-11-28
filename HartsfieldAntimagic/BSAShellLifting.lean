@@ -690,35 +690,27 @@ variable {V : Type*}
 
 theorem leafExtendGraph_symm (G : SimpleGraph V) (v0 : V) :
     ∀ x y : Option V,
-      (match x, y with
-      | some u, some v => G.Adj u v
-      | some u, none => u = v0
-      | none, some v => v = v0
-      | none, none => False) →
-      (match y, x with
-      | some u, some v => G.Adj u v
-      | some u, none => u = v0
-      | none, some v => v = v0
-      | none, none => False) := by
+      Option.casesOn x
+        (Option.casesOn y False (fun v => v = v0))
+        (fun u => Option.casesOn y (u = v0) (fun v => G.Adj u v)) →
+      Option.casesOn y
+        (Option.casesOn x False (fun v => v = v0))
+        (fun u => Option.casesOn x (u = v0) (fun v => G.Adj u v)) := by
   intro x y h; cases x <;> cases y <;> simp_all [SimpleGraph.adj_comm]
 
 theorem leafExtendGraph_loopless (G : SimpleGraph V) (v0 : V) :
     ∀ x : Option V,
-      ¬(match x, x with
-      | some u, some v => G.Adj u v
-      | some u, none => u = v0
-      | none, some v => v = v0
-      | none, none => False) := by
+      ¬Option.casesOn x
+        (Option.casesOn x False (fun v => v = v0))
+        (fun u => Option.casesOn x (u = v0) (fun v => G.Adj u v)) := by
   intro x h; cases x <;> simp_all
 
 /-- Graph `G'` on `Option V` obtained by attaching a single new pendant leaf `none` to `some v0`. -/
 def leafExtendGraph (G : SimpleGraph V) (v0 : V) : SimpleGraph (Option V) where
   Adj x y :=
-    match x, y with
-    | some u, some v => G.Adj u v
-    | some u, none => u = v0
-    | none, some v => v = v0
-    | none, none => False
+    Option.casesOn x
+      (Option.casesOn y False (fun v => v = v0))
+      (fun u => Option.casesOn y (u = v0) (fun v => G.Adj u v))
   symm := ⟨leafExtendGraph_symm G v0⟩
   loopless := ⟨leafExtendGraph_loopless G v0⟩
 
@@ -1204,18 +1196,20 @@ abbrev SubdivStarVert (s : ℕ) := Option (Fin (2 * s + 1) × Bool)
 /-- The `1`-subdivided star `S(2^{2s+1})` with `2s + 1` legs of length `2` (`q = 2s + 1`). -/
 theorem subdivStar_symm (s : ℕ) :
     ∀ x y : SubdivStarVert s,
-      (match x, y with
-      | none, some (_, false) => True
-      | some (_, false), none => True
-      | some (j₁, false), some (j₂, true) => j₁ = j₂
-      | some (j₁, true), some (j₂, false) => j₁ = j₂
-      | _, _ => False) →
-      (match y, x with
-      | none, some (_, false) => True
-      | some (_, false), none => True
-      | some (j₁, false), some (j₂, true) => j₁ = j₂
-      | some (j₁, true), some (j₂, false) => j₁ = j₂
-      | _, _ => False) := by
+      Option.casesOn x
+        (Option.casesOn y False (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 True False))
+        (fun p => Prod.casesOn p fun p1 p2 => Option.casesOn y
+          (Bool.casesOn p2 True False)
+          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+            (Bool.casesOn q2 False (p1 = q1))
+            (Bool.casesOn q2 (p1 = q1) False))) →
+      Option.casesOn y
+        (Option.casesOn x False (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 True False))
+        (fun p => Prod.casesOn p fun p1 p2 => Option.casesOn x
+          (Bool.casesOn p2 True False)
+          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+            (Bool.casesOn q2 False (p1 = q1))
+            (Bool.casesOn q2 (p1 = q1) False))) := by
   intro x y h
   cases x with
   | none => cases y with | none => exact h | some p => rcases p with ⟨j, b⟩; cases b <;> exact h
@@ -1227,12 +1221,13 @@ theorem subdivStar_symm (s : ℕ) :
 
 theorem subdivStar_loopless (s : ℕ) :
     ∀ x : SubdivStarVert s,
-      ¬(match x, x with
-      | none, some (_, false) => True
-      | some (_, false), none => True
-      | some (j₁, false), some (j₂, true) => j₁ = j₂
-      | some (j₁, true), some (j₂, false) => j₁ = j₂
-      | _, _ => False) := by
+      ¬Option.casesOn x
+        (Option.casesOn x False (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 True False))
+        (fun p => Prod.casesOn p fun p1 p2 => Option.casesOn x
+          (Bool.casesOn p2 True False)
+          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+            (Bool.casesOn q2 False (p1 = q1))
+            (Bool.casesOn q2 (p1 = q1) False))) := by
   intro x h
   cases x with
   | none => exact h
@@ -1240,27 +1235,26 @@ theorem subdivStar_loopless (s : ℕ) :
 
 def subdivStar (s : ℕ) : SimpleGraph (SubdivStarVert s) where
   Adj x y :=
-    match x, y with
-    | none, some (_, false) => True
-    | some (_, false), none => True
-    | some (j₁, false), some (j₂, true) => j₁ = j₂
-    | some (j₁, true), some (j₂, false) => j₁ = j₂
-    | _, _ => False
+    Option.casesOn x
+      (Option.casesOn y False (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 True False))
+      (fun p => Prod.casesOn p fun p1 p2 => Option.casesOn y
+        (Bool.casesOn p2 True False)
+        (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+          (Bool.casesOn q2 False (p1 = q1))
+          (Bool.casesOn q2 (p1 = q1) False)))
   symm := ⟨subdivStar_symm s⟩
   loopless := ⟨subdivStar_loopless s⟩
 
 instance instDecidableRelSubdivStar (s : ℕ) : DecidableRel (subdivStar s).Adj :=
   fun x y =>
-    match x, y with
-    | none, none => isFalse id
-    | none, some (_, false) => isTrue trivial
-    | none, some (_, true) => isFalse id
-    | some (_, false), none => isTrue trivial
-    | some (_, true), none => isFalse id
-    | some (_, false), some (_, false) => isFalse id
-    | some (j₁, false), some (j₂, true) => inferInstanceAs (Decidable (j₁ = j₂))
-    | some (j₁, true), some (j₂, false) => inferInstanceAs (Decidable (j₁ = j₂))
-    | some (_, true), some (_, true) => isFalse id
+    Option.casesOn x
+      (Option.casesOn y (isFalse id)
+        (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (isTrue trivial) (isFalse id)))
+      (fun p => Prod.casesOn p fun p1 p2 => Option.casesOn y
+        (Bool.casesOn p2 (isTrue trivial) (isFalse id))
+        (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+          (Bool.casesOn q2 (isFalse id) (inferInstanceAs (Decidable (p1 = q1))))
+          (Bool.casesOn q2 (inferInstanceAs (Decidable (p1 = q1))) (isFalse id))))
 
 /-- Edge equivalence `Fin (2 * s + 1) × Bool ≃ (subdivStar s).edgeSet`, where `(j, false)` is
 the inner edge `{c, u_j}` and `(j, true)` is the outer edge `{u_j, w_j}`. -/
@@ -1571,20 +1565,24 @@ abbrev HoleJumpVert (k : ℕ) := Fin (6 * k + 1) ⊕ (Fin 2 × Bool)
 /-- The non-uniform subdivided star `S(6k, 2, 2)` with `6k + 4` edges (`q = 3k + 2`). -/
 theorem holeJumpStar_symm (k : ℕ) :
     ∀ x y : HoleJumpVert k,
-      (match x, y with
-      | Sum.inl i, Sum.inl j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1
-      | Sum.inl i, Sum.inr (_, false) => i.1 = 0
-      | Sum.inr (_, false), Sum.inl j => j.1 = 0
-      | Sum.inr (b₁, false), Sum.inr (b₂, true) => b₁ = b₂
-      | Sum.inr (b₁, true), Sum.inr (b₂, false) => b₁ = b₂
-      | _, _ => False) →
-      (match y, x with
-      | Sum.inl i, Sum.inl j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1
-      | Sum.inl i, Sum.inr (_, false) => i.1 = 0
-      | Sum.inr (_, false), Sum.inl j => j.1 = 0
-      | Sum.inr (b₁, false), Sum.inr (b₂, true) => b₁ = b₂
-      | Sum.inr (b₁, true), Sum.inr (b₂, false) => b₁ = b₂
-      | _, _ => False) := by
+      Sum.casesOn x
+        (fun i => Sum.casesOn y
+          (fun j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)
+          (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (i.1 = 0) False))
+        (fun p => Prod.casesOn p fun p1 p2 => Sum.casesOn y
+          (fun j => Bool.casesOn p2 (j.1 = 0) False)
+          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+            (Bool.casesOn q2 False (p1 = q1))
+            (Bool.casesOn q2 (p1 = q1) False))) →
+      Sum.casesOn y
+        (fun i => Sum.casesOn x
+          (fun j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)
+          (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (i.1 = 0) False))
+        (fun p => Prod.casesOn p fun p1 p2 => Sum.casesOn x
+          (fun j => Bool.casesOn p2 (j.1 = 0) False)
+          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+            (Bool.casesOn q2 False (p1 = q1))
+            (Bool.casesOn q2 (p1 = q1) False))) := by
   intro x y h
   cases x with
   | inl i =>
@@ -1599,13 +1597,15 @@ theorem holeJumpStar_symm (k : ℕ) :
 
 theorem holeJumpStar_loopless (k : ℕ) :
     ∀ x : HoleJumpVert k,
-      ¬(match x, x with
-      | Sum.inl i, Sum.inl j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1
-      | Sum.inl i, Sum.inr (_, false) => i.1 = 0
-      | Sum.inr (_, false), Sum.inl j => j.1 = 0
-      | Sum.inr (b₁, false), Sum.inr (b₂, true) => b₁ = b₂
-      | Sum.inr (b₁, true), Sum.inr (b₂, false) => b₁ = b₂
-      | _, _ => False) := by
+      ¬Sum.casesOn x
+        (fun i => Sum.casesOn x
+          (fun j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)
+          (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (i.1 = 0) False))
+        (fun p => Prod.casesOn p fun p1 p2 => Sum.casesOn x
+          (fun j => Bool.casesOn p2 (j.1 = 0) False)
+          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+            (Bool.casesOn q2 False (p1 = q1))
+            (Bool.casesOn q2 (p1 = q1) False))) := by
   intro x h
   cases x with
   | inl i => omega
@@ -1613,28 +1613,29 @@ theorem holeJumpStar_loopless (k : ℕ) :
 
 def holeJumpStar (k : ℕ) : SimpleGraph (HoleJumpVert k) where
   Adj x y :=
-    match x, y with
-    | Sum.inl i, Sum.inl j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1
-    | Sum.inl i, Sum.inr (_, false) => i.1 = 0
-    | Sum.inr (_, false), Sum.inl j => j.1 = 0
-    | Sum.inr (b₁, false), Sum.inr (b₂, true) => b₁ = b₂
-    | Sum.inr (b₁, true), Sum.inr (b₂, false) => b₁ = b₂
-    | _, _ => False
+    Sum.casesOn x
+      (fun i => Sum.casesOn y
+        (fun j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)
+        (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (i.1 = 0) False))
+      (fun p => Prod.casesOn p fun p1 p2 => Sum.casesOn y
+        (fun j => Bool.casesOn p2 (j.1 = 0) False)
+        (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+          (Bool.casesOn q2 False (p1 = q1))
+          (Bool.casesOn q2 (p1 = q1) False)))
   symm := ⟨holeJumpStar_symm k⟩
   loopless := ⟨holeJumpStar_loopless k⟩
 
 instance instDecidableRelHoleJumpStar (k : ℕ) : DecidableRel (holeJumpStar k).Adj :=
   fun x y =>
-    match x, y with
-    | Sum.inl i, Sum.inl j => inferInstanceAs (Decidable (i.1 + 1 = j.1 ∨ j.1 + 1 = i.1))
-    | Sum.inl i, Sum.inr (_, false) => inferInstanceAs (Decidable (i.1 = 0))
-    | Sum.inl _, Sum.inr (_, true) => isFalse id
-    | Sum.inr (_, false), Sum.inl j => inferInstanceAs (Decidable (j.1 = 0))
-    | Sum.inr (_, true), Sum.inl _ => isFalse id
-    | Sum.inr (_, false), Sum.inr (_, false) => isFalse id
-    | Sum.inr (b₁, false), Sum.inr (b₂, true) => inferInstanceAs (Decidable (b₁ = b₂))
-    | Sum.inr (b₁, true), Sum.inr (b₂, false) => inferInstanceAs (Decidable (b₁ = b₂))
-    | Sum.inr (_, true), Sum.inr (_, true) => isFalse id
+    Sum.casesOn x
+      (fun i => Sum.casesOn y
+        (fun j => inferInstanceAs (Decidable (i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)))
+        (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (inferInstanceAs (Decidable (i.1 = 0))) (isFalse id)))
+      (fun p => Prod.casesOn p fun p1 p2 => Sum.casesOn y
+        (fun j => Bool.casesOn p2 (inferInstanceAs (Decidable (j.1 = 0))) (isFalse id))
+        (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
+          (Bool.casesOn q2 (isFalse id) (inferInstanceAs (Decidable (p1 = q1))))
+          (Bool.casesOn q2 (inferInstanceAs (Decidable (p1 = q1))) (isFalse id))))
 
 /-- Edge equivalence `Fin (6 * k) ⊕ (Fin 2 × Bool) ≃ (holeJumpStar k).edgeSet`:
 - `Sum.inl j`: Leg 0 edge `{j, j + 1}` (`0 ≤ j < 6k`),
@@ -2067,12 +2068,12 @@ theorem holeJumpStar_isAntimagic (k : ℕ) (hk : 1 ≤ k) : IsAntimagic (holeJum
 - pair `2`: cherry attached at `(0, true)` (level 2),
 - pair `3`: cherry attached at Leg 1 tip `w_1 = Sum.inr (0, true)` (level 1),
 - pair `4`: cherry attached at Leg 2 tip `w_2 = Sum.inr (1, true)` (level 1). -/
-def graftedHoleJumpParent (k : ℕ) : Fin 5 → HoleJumpVert k ⊕ (Fin 5 × Bool)
-  | ⟨0, _⟩ => Sum.inl (Sum.inl ⟨6 * k, Nat.lt_succ_self (6 * k)⟩)
-  | ⟨1, _⟩ => Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, false)
-  | ⟨2, _⟩ => Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, true)
-  | ⟨3, _⟩ => Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
-  | ⟨4, _⟩ => Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))
+def graftedHoleJumpParent (k : ℕ) (i : Fin 5) : HoleJumpVert k ⊕ (Fin 5 × Bool) :=
+  if i.1 = 0 then Sum.inl (Sum.inl ⟨6 * k, Nat.lt_succ_self (6 * k)⟩)
+  else if i.1 = 1 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, false)
+  else if i.1 = 2 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, true)
+  else if i.1 = 3 then Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
+  else Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))
 
 /-- Depth function proving acyclicity and tree structure of the 2-level grafting `T_k`. -/
 def graftedHoleJumpDepth (k : ℕ) : HoleJumpVert k ⊕ (Fin 5 × Bool) → ℕ

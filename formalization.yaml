@@ -4,23 +4,17 @@ version: "v0.4"
 project:
   name: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
   description: >-
-    Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results,
-    all 6 of 6 abstract claims, and all 24 of 24 numbered paper statements (1,420 axiom-audited
-    public declarations in HartsfieldAntimagic.VerifyDraft2, 25 headline theorems compared in
-    Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms propext,
-    Classical.choice, and Quot.sound only): proves the regular-graph antimagic deletion identity
-    A(G) = sum_{e in E(G)} A(G - e) and cycle corollary A(C_n) = n A(P_n); proves unconditionally
-    across all finite trees on 4 <= n <= 10 vertices that the path P_n uniquely minimizes A(T)
-    and the star K_{1, n-1} uniquely attains (n - 1)!; proves exact path counts A(P_4)..A(P_10)
-    and A(G) >= 2 for every connected graph on 3 <= n <= 6 vertices; proves the BSA / super
-    edge-graceful grafting framework, infinite families T_k (order 6k + 15) and T_k' (order
-    6k + 16, leaf at x_{3k}), structural invariants and exclusion from all 10 listed prior tree
-    classes; and proves the Combinatorial Nullstellensatz degree-gap and box-coefficient criteria.
-    The general Hartsfield-Ringel antimagic conjecture (even for all trees) remains open.
-    Preprint, interactive proof blueprint, and verification archive:
-    https://mathdiscoveries.org/results/hartsfield-ringel-antimagic .
-    AI research agents built and directed by Tyler B. Hughes generated and checked this work.
-    No human mathematician has yet refereed the proof.
+    Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, all 6
+    of 6 abstract claims, and all 24 of 24 numbered preprint claims (1,420 audited declarations,
+    25 compared theorems, zero sorry, zero native_decide, standard axioms only). Proves the
+    regular-graph antimagic deletion identity A(G) = sum A(G - e) and cycle corollary
+    A(C_n) = n A(P_n); proves across all finite trees of order 4 <= n <= 10 that P_n uniquely
+    minimizes A(T) and K_{1, n-1} uniquely attains (n - 1)!; proves exact path counts A(P_4)..A(P_10)
+    and A(G) >= 2 for connected graphs of order 3..6; proves the grafted-tree infinite families T_k
+    and T_k' outside 10 prior tree classes; and proves the Combinatorial Nullstellensatz criteria.
+    The general Hartsfield-Ringel conjecture stays open. Unrefereed AI-assisted work directed by
+    Tyler B. Hughes. Companion paper and verification archive:
+    https://mathdiscoveries.org/results/hartsfield-ringel-antimagic.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"

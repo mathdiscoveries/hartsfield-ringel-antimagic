@@ -51,7 +51,10 @@ variable {V : Type*}
 /-- Computable `DecidableRel` instance for single-edge deletion `G.deleteEdges {e}`. -/
 instance decidableRel_deleteEdges_singleton [DecidableEq V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (e : Sym2 V) : DecidableRel (G.deleteEdges {e}).Adj := fun u v =>
-  decidable_of_iff (G.Adj u v ∧ s(u, v) ≠ e) (by simp [SimpleGraph.deleteEdges_adj])
+  decidable_of_iff (G.Adj u v ∧ s(u, v) ≠ e)
+    ⟨fun ⟨h1, h2⟩ => SimpleGraph.deleteEdges_adj.mpr ⟨h1, fun hm => h2 (Set.mem_singleton_iff.mp hm)⟩,
+     fun h => let ⟨h1, h2⟩ := SimpleGraph.deleteEdges_adj.mp h
+       ⟨h1, fun heq => h2 (Set.mem_singleton_iff.mpr heq)⟩⟩
 
 /-- `antimagicCount` is independent of the `Fintype G.edgeSet` instance. -/
 theorem antimagicCount_fintype_congr [DecidableEq V] (G : SimpleGraph V)

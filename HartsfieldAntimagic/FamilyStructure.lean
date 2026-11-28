@@ -246,35 +246,27 @@ end ZeroModIdentification
 section DegreesAndCounts
 
 instance instDecidableRelLeafExtendGraph {V : Type*} [DecidableEq V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] (v0 : V) : DecidableRel (leafExtendGraph G v0).Adj := by
-  intro x y
-  cases x with
-  | none =>
-    cases y with
-    | none => exact isFalse id
-    | some v => exact inferInstanceAs (Decidable (v = v0))
-  | some u =>
-    cases y with
-    | none => exact inferInstanceAs (Decidable (u = v0))
-    | some v => exact inferInstanceAs (Decidable (G.Adj u v))
+    [DecidableRel G.Adj] (v0 : V) : DecidableRel (leafExtendGraph G v0).Adj :=
+  fun x y =>
+    Option.casesOn x
+      (Option.casesOn y (isFalse id) (fun v => inferInstanceAs (Decidable (v = v0))))
+      (fun u => Option.casesOn y
+        (inferInstanceAs (Decidable (u = v0)))
+        (fun v => inferInstanceAs (Decidable (G.Adj u v))))
 
 instance instDecidableRelGraftedHoleJumpTree (k : ℕ) :
-    DecidableRel (graftedHoleJumpTree k).Adj := by
-  intro x y
-  unfold graftedHoleJumpTree graftedGraph
-  dsimp only
-  haveI : Decidable (∃ u v : HoleJumpVert k, x = Sum.inl u ∧ y = Sum.inl v ∧
-      (holeJumpStar k).Adj u v) := by
-    cases x with
-    | inr _ => exact isFalse (by rintro ⟨_, _, h, _, _⟩; cases h)
-    | inl u =>
-      cases y with
-      | inr _ => exact isFalse (by rintro ⟨_, _, _, h, _⟩; cases h)
-      | inl v =>
-        exact decidable_of_iff ((holeJumpStar k).Adj u v)
-          ⟨fun h => ⟨u, v, rfl, rfl, h⟩,
-           fun ⟨_, _, hu, hv, h⟩ => by cases Sum.inl.inj hu; cases Sum.inl.inj hv; exact h⟩
-  exact inferInstanceAs (Decidable (_ ∨ _))
+    DecidableRel (graftedHoleJumpTree k).Adj :=
+  fun x y =>
+    letI : Decidable (∃ u v : HoleJumpVert k, x = Sum.inl u ∧ y = Sum.inl v ∧
+        (holeJumpStar k).Adj u v) :=
+      Sum.casesOn x
+        (fun u => Sum.casesOn y
+          (fun v => decidable_of_iff ((holeJumpStar k).Adj u v)
+            ⟨fun h => ⟨u, v, rfl, rfl, h⟩,
+             fun ⟨_, _, hu, hv, h⟩ => Sum.inl.inj hu ▸ Sum.inl.inj hv ▸ h⟩)
+          (fun _ => isFalse (fun ⟨_, _, _, h, _⟩ => nomatch h)))
+        (fun _ => isFalse (fun ⟨_, _, h, _, _⟩ => nomatch h))
+    inferInstanceAs (Decidable (_ ∨ _))
 
 /-- General neighbor finset of `leafExtendGraph G v0` at `none`. -/
 theorem leafExtendGraph_neighborFinset_none {V : Type*} [Fintype V] [DecidableEq V]
@@ -1868,45 +1860,39 @@ def ClassMoraTeyPendant (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
 `Sum.inr w0` (Muthukkumar–Rajendran 2025). -/
 theorem twoCopiesJoined_symm {W : Type*} (H : SimpleGraph W) (w0 : W) :
     ∀ x y : W ⊕ W,
-      (match x, y with
-      | Sum.inl u, Sum.inl v => H.Adj u v
-      | Sum.inr u, Sum.inr v => H.Adj u v
-      | Sum.inl u, Sum.inr v => u = w0 ∧ v = w0
-      | Sum.inr u, Sum.inl v => u = w0 ∧ v = w0) →
-      (match y, x with
-      | Sum.inl u, Sum.inl v => H.Adj u v
-      | Sum.inr u, Sum.inr v => H.Adj u v
-      | Sum.inl u, Sum.inr v => u = w0 ∧ v = w0
-      | Sum.inr u, Sum.inl v => u = w0 ∧ v = w0) := by
+      Sum.casesOn x
+        (fun u => Sum.casesOn y (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
+        (fun u => Sum.casesOn y (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v)) →
+      Sum.casesOn y
+        (fun u => Sum.casesOn x (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
+        (fun u => Sum.casesOn x (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v)) := by
   intro x y h; cases x <;> cases y <;> simp_all [SimpleGraph.adj_comm]
 
 theorem twoCopiesJoined_loopless {W : Type*} (H : SimpleGraph W) (w0 : W) :
     ∀ x : W ⊕ W,
-      ¬(match x, x with
-      | Sum.inl u, Sum.inl v => H.Adj u v
-      | Sum.inr u, Sum.inr v => H.Adj u v
-      | Sum.inl u, Sum.inr v => u = w0 ∧ v = w0
-      | Sum.inr u, Sum.inl v => u = w0 ∧ v = w0) := by
+      ¬Sum.casesOn x
+        (fun u => Sum.casesOn x (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
+        (fun u => Sum.casesOn x (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v)) := by
   intro x h; cases x <;> exact H.loopless.irrefl _ h
 
 def twoCopiesJoined {W : Type*} (H : SimpleGraph W) (w0 : W) : SimpleGraph (W ⊕ W) where
   Adj x y :=
-    match x, y with
-    | Sum.inl u, Sum.inl v => H.Adj u v
-    | Sum.inr u, Sum.inr v => H.Adj u v
-    | Sum.inl u, Sum.inr v => u = w0 ∧ v = w0
-    | Sum.inr u, Sum.inl v => u = w0 ∧ v = w0
+    Sum.casesOn x
+      (fun u => Sum.casesOn y (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
+      (fun u => Sum.casesOn y (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v))
   symm := ⟨twoCopiesJoined_symm H w0⟩
   loopless := ⟨twoCopiesJoined_loopless H w0⟩
 
 instance instDecidableRelTwoCopiesJoined {W : Type*} [DecidableEq W] (H : SimpleGraph W)
-    [DecidableRel H.Adj] (w0 : W) : DecidableRel (twoCopiesJoined H w0).Adj := by
-  intro x y
-  cases x <;> cases y
-  · exact inferInstanceAs (Decidable (H.Adj _ _))
-  · exact inferInstanceAs (Decidable (_ ∧ _))
-  · exact inferInstanceAs (Decidable (_ ∧ _))
-  · exact inferInstanceAs (Decidable (H.Adj _ _))
+    [DecidableRel H.Adj] (w0 : W) : DecidableRel (twoCopiesJoined H w0).Adj :=
+  fun x y =>
+    Sum.casesOn x
+      (fun u => Sum.casesOn y
+        (fun v => inferInstanceAs (Decidable (H.Adj u v)))
+        (fun v => inferInstanceAs (Decidable (u = w0 ∧ v = w0))))
+      (fun u => Sum.casesOn y
+        (fun v => inferInstanceAs (Decidable (u = w0 ∧ v = w0)))
+        (fun v => inferInstanceAs (Decidable (H.Adj u v))))
 
 theorem twoCopiesJoined_degree_inl {W : Type*} [Fintype W] [DecidableEq W] (H : SimpleGraph W)
     [DecidableRel H.Adj] (w0 u : W) :
