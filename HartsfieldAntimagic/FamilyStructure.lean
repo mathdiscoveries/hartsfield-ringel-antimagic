@@ -94,10 +94,10 @@ noncomputable def graftedHoleJumpLiftLabeling (k : ℕ) :
     (holeJumpBSALabeling k)
 
 /-- The midpoint vertex `x_{3k}` along the long leg of `S(6k, 2, 2)` inside `T_k`. -/
-theorem zero_lt_six_k_add_one (k : ℕ) : 3 * k < 6 * k + 1 := by omega
-
 def graftedHoleJumpZeroVertex (k : ℕ) : GraftedHoleJumpVert k :=
-  Sum.inl (Sum.inl ⟨3 * k, zero_lt_six_k_add_one k⟩)
+  Sum.inl (Sum.inl ⟨3 * k,
+    Nat.lt_succ_of_le (Nat.mul_le_mul_right k
+      (Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_refl 3)))))⟩)
 
 /-- The explicit even-order tree `T_k'` of order `6k + 16`: `T_k` with one pendant leaf
 attached at `x_{3k}`. -/
@@ -263,9 +263,12 @@ instance instDecidableRelGraftedHoleJumpTree (k : ℕ) :
         (fun u => Sum.casesOn y
           (fun v => decidable_of_iff ((holeJumpStar k).Adj u v)
             ⟨fun h => ⟨u, v, rfl, rfl, h⟩,
-             fun ⟨_, _, hu, hv, h⟩ => Sum.inl.inj hu ▸ Sum.inl.inj hv ▸ h⟩)
-          (fun _ => isFalse (fun ⟨_, _, _, h, _⟩ => nomatch h)))
-        (fun _ => isFalse (fun ⟨_, _, h, _, _⟩ => nomatch h))
+             fun h => Exists.elim h fun _ h => Exists.elim h fun _ h =>
+               Sum.inl.inj h.1 ▸ Sum.inl.inj h.2.1 ▸ h.2.2⟩)
+          (fun _ => isFalse (fun h => Exists.elim h fun _ h => Exists.elim h fun _ h =>
+            Eq.mp (congrArg (fun s => Sum.casesOn (motive := fun _ => Prop) s (fun _ => False) (fun _ => True)) h.2.1) True.intro)))
+        (fun _ => isFalse (fun h => Exists.elim h fun _ h => Exists.elim h fun _ h =>
+          Eq.mp (congrArg (fun s => Sum.casesOn (motive := fun _ => Prop) s (fun _ => False) (fun _ => True)) h.1) True.intro))
     inferInstanceAs (Decidable (_ ∨ _))
 
 /-- General neighbor finset of `leafExtendGraph G v0` at `none`. -/
@@ -1858,30 +1861,17 @@ def ClassMoraTeyPendant (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
 
 /-- Two disjoint copies of a graph `H` joined by a single edge between `Sum.inl w0` and
 `Sum.inr w0` (Muthukkumar–Rajendran 2025). -/
-theorem twoCopiesJoined_symm {W : Type*} (H : SimpleGraph W) (w0 : W) :
-    ∀ x y : W ⊕ W,
-      Sum.casesOn x
-        (fun u => Sum.casesOn y (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
-        (fun u => Sum.casesOn y (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v)) →
-      Sum.casesOn y
-        (fun u => Sum.casesOn x (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
-        (fun u => Sum.casesOn x (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v)) := by
-  intro x y h; cases x <;> cases y <;> simp_all [SimpleGraph.adj_comm]
-
-theorem twoCopiesJoined_loopless {W : Type*} (H : SimpleGraph W) (w0 : W) :
-    ∀ x : W ⊕ W,
-      ¬Sum.casesOn x
-        (fun u => Sum.casesOn x (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
-        (fun u => Sum.casesOn x (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v)) := by
-  intro x h; cases x <;> exact H.loopless.irrefl _ h
-
 def twoCopiesJoined {W : Type*} (H : SimpleGraph W) (w0 : W) : SimpleGraph (W ⊕ W) where
   Adj x y :=
     Sum.casesOn x
       (fun u => Sum.casesOn y (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
       (fun u => Sum.casesOn y (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v))
-  symm := ⟨twoCopiesJoined_symm H w0⟩
-  loopless := ⟨twoCopiesJoined_loopless H w0⟩
+  symm := ⟨fun x y =>
+    Sum.casesOn x
+      (fun _ => Sum.casesOn y (fun _ h => H.symm.symm _ _ h) (fun _ h => ⟨h.2, h.1⟩))
+      (fun _ => Sum.casesOn y (fun _ h => ⟨h.2, h.1⟩) (fun _ h => H.symm.symm _ _ h))⟩
+  loopless := ⟨fun x =>
+    Sum.casesOn x (fun u => H.loopless.irrefl u) (fun u => H.loopless.irrefl u)⟩
 
 instance instDecidableRelTwoCopiesJoined {W : Type*} [DecidableEq W] (H : SimpleGraph W)
     [DecidableRel H.Adj] (w0 : W) : DecidableRel (twoCopiesJoined H w0).Adj :=

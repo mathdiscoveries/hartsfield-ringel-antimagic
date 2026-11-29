@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import HartsfieldAntimagic.Basic
@@ -348,15 +352,11 @@ theorem no_box_monomial_of_degreeGap_pos {n m : ℕ} (hgap : 0 < hefetzDegreeGap
   unfold hefetzDegreeGap at hgap
   omega
 
-theorem starGraph_loopless (m : ℕ) :
-    ∀ u : Fin (m + 1), ¬((u.1 = 0 ∧ u.1 ≠ 0) ∨ (u.1 = 0 ∧ u.1 ≠ 0)) := by
-  intro u h; rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> exact h2 h1
-
 /-- The star graph `K_{1, m}` on `Fin (m + 1)` with center `0` and leaves `1, ..., m`. -/
 def starGraph (m : ℕ) : SimpleGraph (Fin (m + 1)) where
   Adj u v := (u.1 = 0 ∧ v.1 ≠ 0) ∨ (v.1 = 0 ∧ u.1 ≠ 0)
   symm := ⟨fun _ _ h => h.symm⟩
-  loopless := ⟨starGraph_loopless m⟩
+  loopless := ⟨fun u h => Or.elim h (fun h1 => h1.2 h1.1) (fun h1 => h1.2 h1.1)⟩
 
 instance instDecidableRelStarGraph (m : ℕ) : DecidableRel (starGraph m).Adj :=
   fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
@@ -1078,8 +1078,8 @@ theorem hefetzBoxCoeff_eq_zero_of_signReversingAut {n : ℕ} (G : SimpleGraph (F
 `(i + 1) % n = j` or `(j + 1) % n = i`. -/
 def cycleGraph (n : ℕ) : SimpleGraph (Fin n) where
   Adj i j := ((i.1 + 1) % n = j.1 ∨ (j.1 + 1) % n = i.1) ∧ i ≠ j
-  symm := ⟨fun _ _ ⟨h1, h2⟩ => ⟨h1.symm, h2.symm⟩⟩
-  loopless := ⟨fun _ ⟨_, h2⟩ => h2 rfl⟩
+  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
+  loopless := ⟨fun _ h => h.2 rfl⟩
 
 instance instDecidableRelCycleGraph (n : ℕ) : DecidableRel (cycleGraph n).Adj :=
   fun _ _ => inferInstanceAs (Decidable (_ ∧ _))

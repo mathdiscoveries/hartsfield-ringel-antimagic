@@ -118,7 +118,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    All 25 compared theorems in comparator.json and all 1,420 public declarations in
+    All 26 compared theorems in comparator.json and all 1,420 public declarations in
     HartsfieldAntimagic.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
     zero sorry, zero native_decide, zero external certificates, and only standard axioms
     [propext, Classical.choice, Quot.sound]. sorry_count does not count the sorry bodies of the
@@ -237,6 +237,11 @@ alignment:
       module: "Solution"
       status: proved
       note: "Proposition prop:hole."
+    - source: "Lemma (Parent map for grafted tree T_k avoids self-loops)"
+      lean: "HartsfieldAntimagic.graftedHoleJumpParent_loopless"
+      module: "Solution"
+      status: proved
+      note: "Looplessness guard for graftedHoleJumpTree."
     - source: "Main Result 3 (Trees T_k of order 6k + 15 and one-leaf extensions of order 6k + 16 are antimagic)"
       lean: "HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic"
       module: "Solution"

@@ -18,6 +18,7 @@
     "HartsfieldAntimagic.path_isBSACore",
     "HartsfieldAntimagic.subdivStar_isBSACore",
     "HartsfieldAntimagic.holeJumpStar_isBSACore",
+    "HartsfieldAntimagic.graftedHoleJumpParent_loopless",
     "HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic",
     "HartsfieldAntimagic.graftedHoleJumpExtTree_isAntimagic",
     "HartsfieldAntimagic.graftedHoleJump_invariants_all",

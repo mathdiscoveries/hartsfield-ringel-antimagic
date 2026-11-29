@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import HartsfieldAntimagic.Basic
@@ -62,37 +66,6 @@ structure IsEvenChildrenGrafting (T1 : SimpleGraph V1) (T : SimpleGraph (V1 ⊕ 
         (x = parent p.1 ∧ y = Sum.inr (child p)) ∨
         (y = parent p.1 ∧ x = Sum.inr (child p)))
 
-theorem graftedGraph_symm (T1 : SimpleGraph V1) {r : ℕ}
-    (parent : Fin r → V1 ⊕ V2) (child : Fin r × Bool ≃ V2) :
-    ∀ x y : V1 ⊕ V2,
-      ((∃ u v : V1, x = Sum.inl u ∧ y = Sum.inl v ∧ T1.Adj u v) ∨
-      (∃ p : Fin r × Bool,
-        (x = parent p.1 ∧ y = Sum.inr (child p)) ∨
-        (y = parent p.1 ∧ x = Sum.inr (child p)))) →
-      ((∃ u v : V1, y = Sum.inl u ∧ x = Sum.inl v ∧ T1.Adj u v) ∨
-      (∃ p : Fin r × Bool,
-        (y = parent p.1 ∧ x = Sum.inr (child p)) ∨
-        (x = parent p.1 ∧ y = Sum.inr (child p)))) := by
-  intro x y h
-  rcases h with ⟨u, v, rfl, rfl, huv⟩ | ⟨p, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
-  · exact Or.inl ⟨v, u, rfl, rfl, (T1.adj_comm _ _).mp huv⟩
-  · exact Or.inr ⟨p, Or.inr ⟨h1, h2⟩⟩
-  · exact Or.inr ⟨p, Or.inl ⟨h1, h2⟩⟩
-
-theorem graftedGraph_loopless (T1 : SimpleGraph V1) {r : ℕ}
-    (parent : Fin r → V1 ⊕ V2) (child : Fin r × Bool ≃ V2)
-    (hloop : ∀ (i : Fin r) (b : Bool), parent i ≠ Sum.inr (child (i, b))) :
-    ∀ x : V1 ⊕ V2,
-      ¬((∃ u v : V1, x = Sum.inl u ∧ x = Sum.inl v ∧ T1.Adj u v) ∨
-      (∃ p : Fin r × Bool,
-        (x = parent p.1 ∧ x = Sum.inr (child p)) ∨
-        (x = parent p.1 ∧ x = Sum.inr (child p)))) := by
-  intro x h
-  rcases h with ⟨u, v, hx1, hx2, huv⟩ | ⟨p, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
-  · cases hx1.symm.trans hx2; exact T1.loopless.irrefl u huv
-  · exact hloop p.1 p.2 (h1.symm.trans h2)
-  · exact hloop p.1 p.2 (h1.symm.trans h2)
-
 /-- A graph obtained by grafting sibling pairs onto `T1` via `parent` and `child`. -/
 def graftedGraph (T1 : SimpleGraph V1) {r : ℕ}
     (parent : Fin r → V1 ⊕ V2) (child : Fin r × Bool ≃ V2)
@@ -103,8 +76,19 @@ def graftedGraph (T1 : SimpleGraph V1) {r : ℕ}
     (∃ p : Fin r × Bool,
       (x = parent p.1 ∧ y = Sum.inr (child p)) ∨
       (y = parent p.1 ∧ x = Sum.inr (child p)))
-  symm := ⟨graftedGraph_symm T1 parent child⟩
-  loopless := ⟨graftedGraph_loopless T1 parent child hloop⟩
+  symm := ⟨fun _ _ h =>
+    Or.elim h
+      (fun h1 => Exists.elim h1 fun u h1 => Exists.elim h1 fun v h1 =>
+        Or.inl ⟨v, u, h1.2.1, h1.1, T1.symm.symm _ _ h1.2.2⟩)
+      (fun h2 => Exists.elim h2 fun p hp => Or.inr ⟨p, Or.symm hp⟩)⟩
+  loopless := ⟨fun _ h =>
+    Or.elim h
+      (fun h1 => Exists.elim h1 fun u h1 => Exists.elim h1 fun _ h1 =>
+        T1.loopless.irrefl u (Sum.inl.inj (h1.1.symm.trans h1.2.1) ▸ h1.2.2))
+      (fun h2 => Exists.elim h2 fun p hp =>
+        Or.elim hp
+          (fun h => hloop p.1 p.2 (h.1.symm.trans h.2))
+          (fun h => hloop p.1 p.2 (h.1.symm.trans h.2)))⟩
 
 /-- `graftedGraph` satisfies `IsEvenChildrenGrafting` whenever `parent` is depth-decreasing
 (no 2-cycle between grafted vertices). -/
@@ -688,31 +672,18 @@ section LeafExtension
 
 variable {V : Type*}
 
-theorem leafExtendGraph_symm (G : SimpleGraph V) (v0 : V) :
-    ∀ x y : Option V,
-      Option.casesOn x
-        (Option.casesOn y False (fun v => v = v0))
-        (fun u => Option.casesOn y (u = v0) (fun v => G.Adj u v)) →
-      Option.casesOn y
-        (Option.casesOn x False (fun v => v = v0))
-        (fun u => Option.casesOn x (u = v0) (fun v => G.Adj u v)) := by
-  intro x y h; cases x <;> cases y <;> simp_all [SimpleGraph.adj_comm]
-
-theorem leafExtendGraph_loopless (G : SimpleGraph V) (v0 : V) :
-    ∀ x : Option V,
-      ¬Option.casesOn x
-        (Option.casesOn x False (fun v => v = v0))
-        (fun u => Option.casesOn x (u = v0) (fun v => G.Adj u v)) := by
-  intro x h; cases x <;> simp_all
-
 /-- Graph `G'` on `Option V` obtained by attaching a single new pendant leaf `none` to `some v0`. -/
 def leafExtendGraph (G : SimpleGraph V) (v0 : V) : SimpleGraph (Option V) where
   Adj x y :=
     Option.casesOn x
       (Option.casesOn y False (fun v => v = v0))
       (fun u => Option.casesOn y (u = v0) (fun v => G.Adj u v))
-  symm := ⟨leafExtendGraph_symm G v0⟩
-  loopless := ⟨leafExtendGraph_loopless G v0⟩
+  symm := ⟨fun x y =>
+    Option.casesOn x
+      (Option.casesOn y (fun h => h) (fun _ h => h))
+      (fun _ => Option.casesOn y (fun h => h) (fun _ h => G.symm.symm _ _ h))⟩
+  loopless := ⟨fun x =>
+    Option.casesOn x (fun h => h) (fun u => G.loopless.irrefl u)⟩
 
 /-- Canonical edge equivalence `Option G.edgeSet ≃ (leafExtendGraph G v0).edgeSet`, where `none`
 corresponds to the newly attached leaf edge `s(some v0, none)`. -/
@@ -959,14 +930,11 @@ end LeafExtension
 
 section PathBSA
 
-theorem pathGraph_loopless (n : ℕ) : ∀ i : Fin n, ¬(i.1 + 1 = i.1 ∨ i.1 + 1 = i.1) := by
-  intro i h; omega
-
 /-- The path graph `P_n` on vertex set `Fin n` with edges `{i, i + 1}`. -/
 def pathGraph (n : ℕ) : SimpleGraph (Fin n) where
   Adj i j := i.1 + 1 = j.1 ∨ j.1 + 1 = i.1
   symm := ⟨fun _ _ h => h.symm⟩
-  loopless := ⟨pathGraph_loopless n⟩
+  loopless := ⟨fun i h => Or.elim h (fun h1 => Nat.succ_ne_self i.1 h1) (fun h1 => Nat.succ_ne_self i.1 h1)⟩
 
 instance instDecidableRelPathGraph (n : ℕ) : DecidableRel (pathGraph n).Adj :=
   fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
@@ -1194,45 +1162,6 @@ section SubdivStarBSA
 abbrev SubdivStarVert (s : ℕ) := Option (Fin (2 * s + 1) × Bool)
 
 /-- The `1`-subdivided star `S(2^{2s+1})` with `2s + 1` legs of length `2` (`q = 2s + 1`). -/
-theorem subdivStar_symm (s : ℕ) :
-    ∀ x y : SubdivStarVert s,
-      Option.casesOn x
-        (Option.casesOn y False (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 True False))
-        (fun p => Prod.casesOn p fun p1 p2 => Option.casesOn y
-          (Bool.casesOn p2 True False)
-          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
-            (Bool.casesOn q2 False (p1 = q1))
-            (Bool.casesOn q2 (p1 = q1) False))) →
-      Option.casesOn y
-        (Option.casesOn x False (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 True False))
-        (fun p => Prod.casesOn p fun p1 p2 => Option.casesOn x
-          (Bool.casesOn p2 True False)
-          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
-            (Bool.casesOn q2 False (p1 = q1))
-            (Bool.casesOn q2 (p1 = q1) False))) := by
-  intro x y h
-  cases x with
-  | none => cases y with | none => exact h | some p => rcases p with ⟨j, b⟩; cases b <;> exact h
-  | some p =>
-    rcases p with ⟨j₁, b₁⟩
-    cases y with
-    | none => cases b₁ <;> exact h
-    | some q => rcases q with ⟨j₂, b₂⟩; cases b₁ <;> cases b₂ <;> simp_all
-
-theorem subdivStar_loopless (s : ℕ) :
-    ∀ x : SubdivStarVert s,
-      ¬Option.casesOn x
-        (Option.casesOn x False (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 True False))
-        (fun p => Prod.casesOn p fun p1 p2 => Option.casesOn x
-          (Bool.casesOn p2 True False)
-          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
-            (Bool.casesOn q2 False (p1 = q1))
-            (Bool.casesOn q2 (p1 = q1) False))) := by
-  intro x h
-  cases x with
-  | none => exact h
-  | some p => rcases p with ⟨j, b⟩; cases b <;> exact h
-
 def subdivStar (s : ℕ) : SimpleGraph (SubdivStarVert s) where
   Adj x y :=
     Option.casesOn x
@@ -1242,8 +1171,17 @@ def subdivStar (s : ℕ) : SimpleGraph (SubdivStarVert s) where
         (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
           (Bool.casesOn q2 False (p1 = q1))
           (Bool.casesOn q2 (p1 = q1) False)))
-  symm := ⟨subdivStar_symm s⟩
-  loopless := ⟨subdivStar_loopless s⟩
+  symm := ⟨fun x y =>
+    Option.casesOn x
+      (Option.casesOn y (fun h => h) (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (fun h => h) (fun h => h)))
+      (fun p => Prod.casesOn p fun _ p2 => Option.casesOn y
+        (Bool.casesOn p2 (fun h => h) (fun h => h))
+        (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn p2
+          (Bool.casesOn q2 (fun h => h) (fun h => h.symm))
+          (Bool.casesOn q2 (fun h => h.symm) (fun h => h))))⟩
+  loopless := ⟨fun x =>
+    Option.casesOn x (fun h => h)
+      (fun p => Prod.casesOn p fun _ p2 => Bool.casesOn p2 (fun h => h) (fun h => h))⟩
 
 instance instDecidableRelSubdivStar (s : ℕ) : DecidableRel (subdivStar s).Adj :=
   fun x y =>
@@ -1563,54 +1501,6 @@ section HoleJumpBSA
 abbrev HoleJumpVert (k : ℕ) := Fin (6 * k + 1) ⊕ (Fin 2 × Bool)
 
 /-- The non-uniform subdivided star `S(6k, 2, 2)` with `6k + 4` edges (`q = 3k + 2`). -/
-theorem holeJumpStar_symm (k : ℕ) :
-    ∀ x y : HoleJumpVert k,
-      Sum.casesOn x
-        (fun i => Sum.casesOn y
-          (fun j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)
-          (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (i.1 = 0) False))
-        (fun p => Prod.casesOn p fun p1 p2 => Sum.casesOn y
-          (fun j => Bool.casesOn p2 (j.1 = 0) False)
-          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
-            (Bool.casesOn q2 False (p1 = q1))
-            (Bool.casesOn q2 (p1 = q1) False))) →
-      Sum.casesOn y
-        (fun i => Sum.casesOn x
-          (fun j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)
-          (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (i.1 = 0) False))
-        (fun p => Prod.casesOn p fun p1 p2 => Sum.casesOn x
-          (fun j => Bool.casesOn p2 (j.1 = 0) False)
-          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
-            (Bool.casesOn q2 False (p1 = q1))
-            (Bool.casesOn q2 (p1 = q1) False))) := by
-  intro x y h
-  cases x with
-  | inl i =>
-    cases y with
-    | inl j => exact h.symm
-    | inr q => rcases q with ⟨b, f⟩; cases f <;> exact h
-  | inr p =>
-    rcases p with ⟨b₁, f₁⟩
-    cases y with
-    | inl j => cases f₁ <;> exact h
-    | inr q => rcases q with ⟨b₂, f₂⟩; cases f₁ <;> cases f₂ <;> simp_all
-
-theorem holeJumpStar_loopless (k : ℕ) :
-    ∀ x : HoleJumpVert k,
-      ¬Sum.casesOn x
-        (fun i => Sum.casesOn x
-          (fun j => i.1 + 1 = j.1 ∨ j.1 + 1 = i.1)
-          (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (i.1 = 0) False))
-        (fun p => Prod.casesOn p fun p1 p2 => Sum.casesOn x
-          (fun j => Bool.casesOn p2 (j.1 = 0) False)
-          (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
-            (Bool.casesOn q2 False (p1 = q1))
-            (Bool.casesOn q2 (p1 = q1) False))) := by
-  intro x h
-  cases x with
-  | inl i => omega
-  | inr p => rcases p with ⟨b, f⟩; cases f <;> exact h
-
 def holeJumpStar (k : ℕ) : SimpleGraph (HoleJumpVert k) where
   Adj x y :=
     Sum.casesOn x
@@ -1622,8 +1512,20 @@ def holeJumpStar (k : ℕ) : SimpleGraph (HoleJumpVert k) where
         (fun q => Prod.casesOn q fun q1 q2 => Bool.casesOn p2
           (Bool.casesOn q2 False (p1 = q1))
           (Bool.casesOn q2 (p1 = q1) False)))
-  symm := ⟨holeJumpStar_symm k⟩
-  loopless := ⟨holeJumpStar_loopless k⟩
+  symm := ⟨fun x y =>
+    Sum.casesOn x
+      (fun _ => Sum.casesOn y
+        (fun _ h => h.symm)
+        (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn q2 (fun h => h) (fun h => h)))
+      (fun p => Prod.casesOn p fun _ p2 => Sum.casesOn y
+        (fun _ => Bool.casesOn p2 (fun h => h) (fun h => h))
+        (fun q => Prod.casesOn q fun _ q2 => Bool.casesOn p2
+          (Bool.casesOn q2 (fun h => h) (fun h => h.symm))
+          (Bool.casesOn q2 (fun h => h.symm) (fun h => h))))⟩
+  loopless := ⟨fun x =>
+    Sum.casesOn x
+      (fun i h => Or.elim h (fun h1 => Nat.succ_ne_self i.1 h1) (fun h1 => Nat.succ_ne_self i.1 h1))
+      (fun p => Prod.casesOn p fun _ p2 => Bool.casesOn p2 (fun h => h) (fun h => h))⟩
 
 instance instDecidableRelHoleJumpStar (k : ℕ) : DecidableRel (holeJumpStar k).Adj :=
   fun x y =>
