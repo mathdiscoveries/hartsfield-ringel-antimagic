@@ -25,6 +25,16 @@ lake build
 lake env lean HartsfieldAntimagic/VerifyDraft2.lean
 ```
 
+## Prior Work and Antecedents
+
+- **John Mitchem and Andrew Simoson**, *"On edge-graceful and super-edge-graceful graphs"* (`https://mathscinet.ams.org/mathscinet-getitem?mr=1282552`) — Read in full. Introduces super edge-graceful labelings, pair grafting, and path/regular-spider cores.
+- **Jonathan Keene and Andrew Simoson**, *"Balanced strands for asymmetric, edge-graceful spiders"* (`https://mathscinet.ams.org/mathscinet-getitem?mr=1387886`) — Read in full. Establishes edge-gracefulness of odd-order three-legged spiders via super edge-graceful labelings.
+- **Antolin Lozano, Merce Mora, Carlos Seara, and Joaquin Tey**, *"Trees whose even-degree vertices induce a path are antimagic"* (`https://arxiv.org/abs/1905.06595`) — Read in full (arXiv:1905.06595). Zero-sum mod (m+1) tree labeling class excluded for T_k and T_k'.
+- **Gil Kaplan, Arieh Lev, and Yehuda Roditty**, *"On zero-sum partitions and anti-magic trees"* (`https://mathscinet.ams.org/mathscinet-getitem?mr=2510327`) — Cited in BSAShellLifting.lean for odd-to-even leaf-extension context on zero-sum partitions.
+- **Yu-Chang Liang, Tsai-Lien Wong, and Xuding Zhu**, *"Anti-magic labeling of trees"* (`https://mathscinet.ams.org/mathscinet-getitem?mr=3229119`) — Cited in BSAShellLifting.lean and excluded as a prior antimagic tree class for T_k and T_k'.
+- **Dan Hefetz**, *"Anti-magic graphs via the combinatorial Nullstellensatz"* (`https://mathscinet.ams.org/mathscinet-getitem?mr=2174979`) — Cited in NullstellensatzObstructions.lean for the Combinatorial Nullstellensatz box-coefficient criterion (docstring cites Theorem 2.1 [to check]; primary PDF unread).
+- **Matthias Beck and Thomas Zaslavsky**, *"Inside-out polytopes"* (`https://doi.org/10.1016/j.aim.2005.07.006`) — Cited in RegularDeletion.lean for geometric context on antimagic labeling counts.
+
 ## Provenance and Review Status
 
 AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.
