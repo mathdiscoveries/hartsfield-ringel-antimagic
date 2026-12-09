@@ -6,7 +6,6 @@ module
 
 public import HartsfieldAntimagic.TreeCatalogData
 public import HartsfieldAntimagic.TreeMinEval
-import HartsfieldAntimagic.TreeMinCore
 
 
 /-!

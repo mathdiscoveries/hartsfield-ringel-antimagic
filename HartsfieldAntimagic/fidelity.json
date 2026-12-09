@@ -1,0 +1,443 @@
+{
+  "schema_version": 2,
+  "target": "HartsfieldAntimagic",
+  "spec_module": "Challenge",
+  "sources_sha256": "1fccbddc8f410e82a4aa25aa04495936742a1db7b4a78c5dce57c0b326f33c9c",
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "thm_deletion",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For any finite decidable type `V`, any `r`-regular simple graph `G : SimpleGraph V` (`[DecidableRel G.Adj]`) with at least one edge (`1 ≤ G.edgeFinset.card`), `antimagicCount G = ∑ e : G.edgeSet, antimagicCount (G.deleteEdges {e.1})`.",
+      "lean_theorem": "HartsfieldAntimagic.regular_zero_shift_deletion",
+      "lean_statement_sha256": "623c4982dc45e5fcb9996e7fce79a4498e8f39a6e9daf309f04777a3133ef4fc",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.regular_zero_shift_deletion_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "prop_census",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite decidable type `V` with `4 ≤ Fintype.card V ≤ 10` and every tree `T : SimpleGraph V` (`[DecidableRel T.Adj]`): (a) `antimagicCount (pathGraph (Fintype.card V)) ≤ antimagicCount T`, with equality iff `T` is isomorphic to `pathGraph (Fintype.card V)`; and (b) `antimagicCount T ≤ (Fintype.card V - 1)!`, with equality iff `T` is isomorphic to `starGraph (Fintype.card V - 1)` (where `Fintype.card V - 1` is positive since `4 ≤ Fintype.card V`).",
+      "lean_theorem": "HartsfieldAntimagic.prop_census_extremal_trees",
+      "lean_statement_sha256": "21d81bab18634054527549868f10d136ac7ecc79dc026229c943f9ca55447606",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.prop_census_extremal_trees_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "thm_family",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every natural number `k ≥ 1` (and any `[Fintype (graftedHoleJumpTree k).edgeSet]`): `graftedHoleJumpTree k` is a tree on `6 * k + 15` vertices and is antimagic; and there exists a vertex `v0` of `graftedHoleJumpTree k` such that for any `[Fintype (leafExtendGraph (graftedHoleJumpTree k) v0).edgeSet]`, `leafExtendGraph (graftedHoleJumpTree k) v0` is a tree on `6 * k + 16` vertices and is antimagic.",
+      "lean_theorem": "HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic",
+      "lean_statement_sha256": "6ebc426a8f7b79dbec19a9494b663e68cdd4d3e779d17e3f853e3740f35bd885",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.graftedHoleJump_odd_and_even_antimagic_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "regular_edgeTransitive_deletion",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any finite decidable `V`, any `r`-regular, edge-transitive simple graph `G : SimpleGraph V` (`[DecidableRel G.Adj]`), and any edge `e0 : G.edgeSet`, `antimagicCount G = G.edgeFinset.card * antimagicCount (G.deleteEdges {e0.1})`.",
+      "lean_theorem": "HartsfieldAntimagic.regular_edgeTransitive_deletion",
+      "lean_statement_sha256": "8c9670074aa9a4bfd92943c5159896e72354e63948d8571772facd971a80a4c9",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.regular_edgeTransitive_deletion_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "antimagicCount_cycleGraph",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `n ≥ 3`, `antimagicCount (cycleGraph n) = n * antimagicCount (pathGraph n)`.",
+      "lean_theorem": "HartsfieldAntimagic.antimagicCount_cycleGraph",
+      "lean_statement_sha256": "e061c77fbce358a3d0ab47bcdd2f02757bf722838f04e35c50e1d20bdf44981a",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.antimagicCount_cycleGraph_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "antimagicCount_completeGraph",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `n` and every edge `e0` of the complete graph `⊤ : SimpleGraph (Fin n)`, `antimagicCount ⊤ = Nat.choose n 2 * antimagicCount (⊤.deleteEdges {e0.1})`.",
+      "lean_theorem": "HartsfieldAntimagic.antimagicCount_completeGraph",
+      "lean_statement_sha256": "0d9e6799db765181bc41b486dbf4b6b0e4b12c58fb73964284929b234660b151",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.antimagicCount_completeGraph_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "antimagicCount_starGraph",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `m ≥ 2`, `antimagicCount (starGraph m) = Nat.factorial m`.",
+      "lean_theorem": "HartsfieldAntimagic.antimagicCount_starGraph",
+      "lean_statement_sha256": "f55e5aea05ed035658e897e5cc9d7c3ebb10eb8eaf6eb635e9e2dcbb3520cac6",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.antimagicCount_starGraph_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "prop_census_a_path_unique_min",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every finite decidable `V` with `4 ≤ Fintype.card V ≤ 10` and every tree `T : SimpleGraph V` (`[DecidableRel T.Adj]`), `antimagicCount (pathGraph (Fintype.card V)) ≤ antimagicCount T`, with equality iff `T` is isomorphic to `pathGraph (Fintype.card V)`.",
+      "lean_theorem": "HartsfieldAntimagic.prop_census_a_path_unique_min",
+      "lean_statement_sha256": "ac87b0703c7506aed44a8b62deca4a9f002531aed281133b9c8b9eec0b4d4f00",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.prop_census_a_path_unique_min_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "star_unique_all_antimagic_le_10",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every finite decidable `V` with `4 ≤ Fintype.card V ≤ 10` and every tree `T : SimpleGraph V` (`[DecidableRel T.Adj]`), `antimagicCount T = Nat.factorial (Fintype.card V - 1)` iff `T` is isomorphic to `starGraph (Fintype.card V - 1)`.",
+      "lean_theorem": "HartsfieldAntimagic.star_unique_all_antimagic_le_10",
+      "lean_statement_sha256": "5c41326896cad30017c53b7c27789ed20d7688896198f87db953655512130be6",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.star_unique_all_antimagic_le_10_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "prop_small_a_path_counts",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The exact antimagic counts of paths `P_4` through `P_10` are `2`, `6`, `16`, `92`, `352`, `1910`, and `10892` respectively.",
+      "lean_theorem": "HartsfieldAntimagic.prop_small_a_path_counts",
+      "lean_statement_sha256": "7b51936c33699633c1a5c17caa2823dcf9a068369123c03504794ebb87271911",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "prop_small_b_connected_le_6",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every connected simple graph `G` on a finite decidable vertex type `V` with `3 ≤ Fintype.card V ≤ 6` (`[DecidableRel G.Adj]`) satisfies `IsAntimagic G ∧ 2 ≤ antimagicCount G`.",
+      "lean_theorem": "HartsfieldAntimagic.prop_small_b_connected_le_6",
+      "lean_statement_sha256": "73c3fc8df1061fe27ddc318729dc9b7c3a1755829a06b67eb06322223438dade",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.prop_small_b_connected_le_6_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "prop_small_paths_and_graphs",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Conjunction of the exact path counts `A(P_4)..A(P_10)` (`2, 6, 16, 92, 352, 1910, 10892`) and the statement that every connected simple graph `G` on a finite decidable vertex type `V : Type u` with `3 ≤ Fintype.card V ≤ 6` satisfies `IsAntimagic G ∧ 2 ≤ antimagicCount G`.",
+      "lean_theorem": "HartsfieldAntimagic.prop_small_paths_and_graphs",
+      "lean_statement_sha256": "3815f7ede525348d780766523fce54b3b93e90a4a72108a2d13b097704cedc97",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "bsa_modular_shell_lifting",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For finite decidable types `V1, V2`, if `T1 : SimpleGraph V1` has a BSA labeling `ψ` with parameter `q` (`IsBSALabeling T1 q ψ`) and `T : SimpleGraph (V1 ⊕ V2)` is an even-children grafting of `T1` with `r` pairs (`hg : IsEvenChildrenGrafting T1 T r parent child`), then the explicit lifted edge labeling `bsaShellLiftLabeling (q := q) hg ψ` is a `ZMod (T.edgeFinset.card + 1)`-antimagic labeling (`IsModAntimagicLabeling T (bsaShellLiftLabeling (q := q) hg ψ)`).",
+      "lean_theorem": "HartsfieldAntimagic.bsa_modular_shell_lifting",
+      "lean_statement_sha256": "b4a129bbdcd917e5f27f1ecc1c3671f71c9122613b277cabe94bdd76c0ad3cff",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.bsa_modular_shell_lifting_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "bsa_grafted_isAntimagic",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For finite decidable types `V1, V2`, if `T1 : SimpleGraph V1` is a BSA core with parameter `q` and `T : SimpleGraph (V1 ⊕ V2)` is an even-children grafting of `T1` (`IsEvenChildrenGrafting T1 T r parent child`), then `T` is antimagic.",
+      "lean_theorem": "HartsfieldAntimagic.bsa_grafted_isAntimagic",
+      "lean_statement_sha256": "df66cd73189af3a911bec5a5b198c896745b34bce5231dc27aa1b6c6e62ac724",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.bsa_grafted_isAntimagic_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "even_order_zero_mod_leaf_extension",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any decidable type `V`, any connected simple graph `G : SimpleGraph V` with finite edge set of cardinality at least `2`, and any `ZMod (G.edgeFinset.card + 1)`-antimagic labeling `f` of `G`, there exists a vertex `v0 : V` with `(vertexSum G f v0 : ZMod (G.edgeFinset.card + 1)) = 0` such that `leafExtendGraph G v0` is antimagic (for any `[Fintype (leafExtendGraph G v0).edgeSet]`).",
+      "lean_theorem": "HartsfieldAntimagic.even_order_zero_mod_leaf_extension",
+      "lean_statement_sha256": "0c89363092a36ca96a18ecc645fe5fe69a6f5aa82bd7450cf14f41dec4a7ed00",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.even_order_zero_mod_leaf_extension_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "path_isBSACore",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `t ≥ 1`, `pathGraph (2 * t + 1)` is a BSA core with parameter `t`.",
+      "lean_theorem": "HartsfieldAntimagic.path_isBSACore",
+      "lean_statement_sha256": "7124220a1faa2468eadeaa3fde6c5d789b5464adb615c087ebaa0e084e936ae8",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.path_isBSACore_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "subdivStar_isBSACore",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `s ≥ 1`, `subdivStar s` is a BSA core with parameter `2 * s + 1`.",
+      "lean_theorem": "HartsfieldAntimagic.subdivStar_isBSACore",
+      "lean_statement_sha256": "245618f94c5900ee93b21fcdf9b7032b4e9947fa58088bcb79670893bfa26534",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.subdivStar_isBSACore_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "holeJump_sum_leg0",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k ≥ 1` and every long-leg vertex `v : Fin (6 * k + 1)` of `S(6k, 2, 2)`, the signed vertex sum `signedVertexSum (holeJumpStar k) (holeJumpBSALabeling k) (Sum.inl v)` equals `3k + 1` if `v = 0`; `3k + 1 - v` if `1 ≤ v < 2k`; `3k - v` if `2k ≤ v < 3k`; `0` if `v = 3k`; `-(v - 3k)` if `3k < v ≤ 4k`; `-(v + 1 - 3k)` if `4k < v < 6k`; and `-(3k + 1)` if `v = 6k`.",
+      "lean_theorem": "HartsfieldAntimagic.holeJump_sum_leg0",
+      "lean_statement_sha256": "45614b8d0c2e8a72a7298e661f1003ee5c8a9a2a98c80bc18f505a1001af50d1",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.holeJump_sum_leg0_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "holeJump_sum_short",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k` and every short-leg vertex `p : Fin 2 × Bool` of `S(6k, 2, 2)`, `signedVertexSum (holeJumpStar k) (holeJumpBSALabeling k) (Sum.inr p)` equals `k + 1` at `(0, false)`, `3k + 2` at `(0, true)`, `-(k + 1)` at `(1, false)`, and `-(3k + 2)` at `(1, true)`.",
+      "lean_theorem": "HartsfieldAntimagic.holeJump_sum_short",
+      "lean_statement_sha256": "60c9985bc57e0fc6ef0b314a8f0a5e2b1e919d17fc482a4f317b47e7af338b65",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.holeJump_sum_short_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "holeJumpStar_isBSALabeling",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k ≥ 1`, the explicit signed labeling `holeJumpBSALabeling k` is a BSA labeling of `holeJumpStar k` with parameter `3 * k + 2`.",
+      "lean_theorem": "HartsfieldAntimagic.holeJumpStar_isBSALabeling",
+      "lean_statement_sha256": "929c56527712f1828a252d6e81f7b287ce0d7444ce8edaac1dcbe962b78c212a",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.holeJumpStar_isBSALabeling_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "holeJumpStar_isBSACore",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k ≥ 1`, `holeJumpStar k` is a BSA core with parameter `3 * k + 2`.",
+      "lean_theorem": "HartsfieldAntimagic.holeJumpStar_isBSACore",
+      "lean_statement_sha256": "b98bad8b6db545e6ce6eebeeb9041d5b4106a458bc000c8ab04b85b48b75a189",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.holeJumpStar_isBSACore_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "graftedHoleJump_zero_mod_unique",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k ≥ 1` (with `[Fintype (graftedHoleJumpTree k).edgeSet]`) and every vertex `v : GraftedHoleJumpVert k`, `(6 * k + 15)` divides `vertexSum (graftedHoleJumpTree k) (graftedHoleJumpLiftLabeling k) v` if and only if `v = graftedHoleJumpZeroVertex k` (`x_{3k}`).",
+      "lean_theorem": "HartsfieldAntimagic.graftedHoleJump_zero_mod_unique",
+      "lean_statement_sha256": "516b6e68d899af8bf9f475f568aeeea05d9f28c85c3218114c09bcbf95e0b6de",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.graftedHoleJump_zero_mod_unique_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "graftedHoleJumpExtTree_isAntimagic",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k ≥ 1` (with finite edge sets on `graftedHoleJumpTree k` and `graftedHoleJumpExtTree k`), `graftedHoleJumpExtTree k` is a tree on `6 * k + 16` vertices and is antimagic.",
+      "lean_theorem": "HartsfieldAntimagic.graftedHoleJumpExtTree_isAntimagic",
+      "lean_statement_sha256": "50941528054e37d68994a0aff59ce382777e2f2efedf756ce12ccf047f5bab55",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.graftedHoleJumpExtTree_isAntimagic_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "graftedHoleJump_invariants_all",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k ≥ 1` (polymorphic in `[DecidableRel]` instances): (1) `graftedHoleJumpTree k` has maximum degree `≤ 3`, at least one vertex of degree `3`, `6k + 1` vertices of degree `2`, `6` vertices of degree `3`, `8` leaves, an adjacent pair of degree-2 vertices, an adjacent pair of degree-3 vertices, an acyclic even-degree induced subgraph with at least `3` distinct connected components, vertex `x_0` of degree `3` with no leaf neighbor, no path containing all degree-3 vertices, and `ediam = 6k + 5` and `diam = 6k + 5`; and (2) `graftedHoleJumpExtTree k` has maximum degree `≤ 3`, at least one vertex of degree `3`, `6k` vertices of degree `2`, `7` vertices of degree `3`, `9` leaves, an adjacent pair of degree-2 vertices, an adjacent pair of degree-3 vertices, an acyclic even-degree induced subgraph with at least `3` distinct connected components, vertex `some x_0` of degree `3` with no leaf neighbor, no path containing all degree-3 vertices, and `ediam = 6k + 5` and `diam = 6k + 5`.",
+      "lean_theorem": "HartsfieldAntimagic.graftedHoleJump_invariants_all",
+      "lean_statement_sha256": "54eb9ffb9377b13d89fb7036c779f82a0307d4ad7517a220a463e2a574cc2796",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.graftedHoleJump_invariants_all_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "graftedHoleJump_outside_all_classes_all",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k ≥ 1` (polymorphic in `[DecidableRel]` instances), neither `graftedHoleJumpTree k` nor `graftedHoleJumpExtTree k` satisfies any of the 11 formalized prior-class predicates (`ClassAtMostOneDeg2`, `ClassRootedMinTwoChildren`, `ClassLiangWongZhu`, `ClassEvenDegInducesPath`, `ClassMengOddAtMostTwoDeg2`, `ClassKuoLiLiuUniformSubdiv`, `ClassBranchOnOnePath`, `ClassMoraTeyPendant`, `ClassMuthukkumarRajendran`, `ClassDiameterFourOrFive`, `ClassCompleteMaryTree`).",
+      "lean_theorem": "HartsfieldAntimagic.graftedHoleJump_outside_all_classes_all",
+      "lean_statement_sha256": "aaa0203ec5840e8cb61dcee2192e454d39e1365f5db7ec133eab8b115ca0f653",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.graftedHoleJump_outside_all_classes_all_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "hefetzDegreeGap_le_zero_iff",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all natural numbers `n, m` with `2 ≤ n`, `hefetzDegreeGap n m ≤ 0 ↔ n ≤ m`.",
+      "lean_theorem": "HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff",
+      "lean_statement_sha256": "c85666d5cda378aedd8b64492de1214deb7ff90f0e298b7a6d1a87a62ae10665",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.hefetzDegreeGap_le_zero_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "no_box_monomial_of_degreeGap_pos",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all natural numbers `n, m` with `0 < hefetzDegreeGap n m` and every exponent vector `d : Fin m →₀ ℕ` satisfying `∀ i : Fin m, d i ≤ m - 1`, `Finsupp.degree d ≠ Nat.choose m 2 + Nat.choose n 2`.",
+      "lean_theorem": "HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos",
+      "lean_statement_sha256": "b348434269b00671f74575523ce0c88f0c1639e3cf44089406b01cef2f833a56",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.no_box_monomial_of_degreeGap_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "hefetzDegreeGap_isTree",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `n ≥ 2` and every tree `T : SimpleGraph (Fin n)` (`[Fintype T.edgeSet]`), `hefetzDegreeGap n T.edgeFinset.card = (n : ℤ) - 1` and `0 < hefetzDegreeGap n T.edgeFinset.card`.",
+      "lean_theorem": "HartsfieldAntimagic.hefetzDegreeGap_isTree",
+      "lean_statement_sha256": "5a396610466e21e5d12f9f517eeaa6ada7fa44f6c40489794729ff4548b0ab4b",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.hefetzDegreeGap_isTree_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "isAntimagic_of_hefetzBoxCoeff_ne_zero",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any natural number `n`, any `G : SimpleGraph (Fin n)` (`[Fintype G.edgeSet]`), and any bijection `e : Fin n ≃ G.edgeSet`, if `hefetzBoxCoeff n (vertexDiffPoly G e) ≠ 0` then `IsAntimagic G`.",
+      "lean_theorem": "HartsfieldAntimagic.isAntimagic_of_hefetzBoxCoeff_ne_zero",
+      "lean_statement_sha256": "28e762426c8f8670dcfd142671b7df11bda2e97cd93dff73bb2a34c373f490b6",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.isAntimagic_of_hefetzBoxCoeff_ne_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "hefetzBoxCoeff_eq_zero_of_signReversingAut",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any natural number `n`, any `G : SimpleGraph (Fin n)`, any edge bijection `e : Fin n ≃ G.edgeSet`, and any graph automorphism `φ : G ≃g G`, if `(Equiv.Perm.sign φ.toEquiv : ℤ) * (Equiv.Perm.sign (e.trans ((Iso.edgeEquiv φ).trans e.symm)) : ℤ) = -1`, then `hefetzBoxCoeff n (vertexDiffPoly G e) = 0`.",
+      "lean_theorem": "HartsfieldAntimagic.hefetzBoxCoeff_eq_zero_of_signReversingAut",
+      "lean_statement_sha256": "c9869484c84558f5f66155fed2d78ff69feabf8b4edd4ef6f6afed8cfbc65404",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.hefetzBoxCoeff_eq_zero_of_signReversingAut_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "evenCycle_hefetzBoxCoeff_eq_zero",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number `k ≥ 2` and every bijection `e : Fin (2 * k) ≃ (cycleGraph (2 * k)).edgeSet`, `hefetzBoxCoeff (2 * k) (vertexDiffPoly (cycleGraph (2 * k)) e) = 0`.",
+      "lean_theorem": "HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero",
+      "lean_statement_sha256": "d8341fc5172a6fcae8d14fffc65c8e9ad39b1e4e84730b5d7b009407387d4319",
+      "nonvacuous_witness": "HartsfieldAntimagic.Sanity.evenCycle_hefetzBoxCoeff_eq_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "HartsfieldAntimagic.antimagicCount",
+      "justification": "Every qualifying function takes its values in the finite interval [1,m] on a finite edge set. Restriction of its codomain embeds the subtype in a finite function space, so Nat.card counts its members even if V is infinite."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.boxMonomial",
+      "justification": "On Fin n with n≥1, n−1 is exact. Fin 0 has only the empty exponent vector, whose monomial is 1. At n=1 the single exponent is zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.bsaShellLiftLabeling",
+      "justification": "For i<r one has i+1≤r. With M=2q+2r+1 the complementary label is at least q+r+1; neither subtraction clips. If r=0 there is no child. On core edges Int.toNat follows the specified total formula; BSA bounds exclude both zero labels and clipping of M+z."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "HartsfieldAntimagic.cycleGraph",
+      "justification": "A vertex of Fin n forces n positive. At n=0 there are no pairs; n=1 excludes the loop by inequality; n=2 has one simple edge. The counting identity assumes n≥3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.edgeVandermondePoly",
+      "justification": "The operands X j and X i lie in MvPolynomial (Fin m) ℤ. Their ring difference has the specified orientation and permits negative coefficients."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.hefetzDegreeGap",
+      "justification": "Both natural binomial coefficients are cast before subtraction. For example the gap at (2,3) equals −2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.hefetzDegreeGap_isTree",
+      "justification": "The displayed right side subtracts 1 in ℤ after casting n. The premise n≥2 also makes the resulting value positive."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.holeJumpBSALabeling",
+      "justification": "The short-leg branches apply unary integer negation after casting a positive natural magnitude. Any inherited long-leg index subtraction is covered by j<6k for an actual long edge."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.holeJumpLeg0Val",
+      "justification": "For k≥1 a long edge has lower index j≤6k−1. In the reflected branch j≥3k, (6k−1)−j is between 0 and 3k−1. At k=0 no long edge exists. Outside the edge domain the helper has exactly the specified total natural subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "HartsfieldAntimagic.holeJumpZ",
+      "justification": "The divisor in j/2 is the constant natural 2. For either j=2h or j=2h+1 the quotient is h, as required by the alternating sequence."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "HartsfieldAntimagic.holeJumpZ",
+      "justification": "The test j%2=0 is parity on all naturals, including zero; its modulus is the fixed positive 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.holeJumpZ",
+      "justification": "The even branch computes natural 3k−⌊j/2⌋. All first-half indices and the reflected indices of actual long edges are <3k, so the difference is exact there. For unrestricted even j with ⌊j/2⌋>3k it gives the specified zero argument."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.holeJump_sum_leg0",
+      "justification": "The two early differences have v<2k or v<3k. The two later differences follow v>3k. Thus all four magnitudes are nonnegative before the casts. Fin (6k+1) makes the last branch exactly v=6k."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "HartsfieldAntimagic.instDecidableRelCycleGraph",
+      "justification": "The decider evaluates the same two successor remainders as the graph. Actual indices force n>0, and distinctness handles n=1; its truth values coincide with adjacency."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos",
+      "justification": "For m≥1 the coordinate cap m−1 is exact. At m=0 there is no coordinate, degree is zero and a positive gap forces choose(n,2)>0, so it still differs from the target."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.prop_census_extremal_trees",
+      "justification": "Both the factorial and the star use n−1 with 4≤n≤10. Thus the actual leaf number ranges from 3 to 9 and neither occurrence truncates."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.star_unique_all_antimagic_le_10",
+      "justification": "The tree's order is at least four. The same positive natural difference occurs in the factorial and the star size, as required by the equality classification."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "HartsfieldAntimagic.vertexDiffPoly",
+      "justification": "Each factor is S_v−S_u in MvPolynomial (Fin m) ℤ for u<v. The result uses ordinary ring subtraction, so no natural underflow is possible."
+    }
+  ],
+  "shipped_source_files": 38
+}

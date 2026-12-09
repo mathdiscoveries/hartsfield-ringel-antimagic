@@ -27,7 +27,7 @@ Every theorem must depend solely on standard Lean 4 kernel axioms
 and zero `Lean.ofReduceBool` / `Lean.trustCompiler` (`native_decide`).
 -/
 
-/-! ## Module `HartsfieldAntimagic.FamilyStructure` (48 theorems) -/
+/-! ## Module `HartsfieldAntimagic.FamilyStructure` (49 theorems) -/
 #print axioms HartsfieldAntimagic.graftedHoleJump_isEvenChildrenGrafting
 #print axioms HartsfieldAntimagic.graftedHoleJumpTree_isTree
 #print axioms HartsfieldAntimagic.graftedHoleJumpVert_card
@@ -73,7 +73,8 @@ and zero `Lean.ofReduceBool` / `Lean.trustCompiler` (`native_decide`).
 #print axioms HartsfieldAntimagic.twoCopiesJoined_degree_inl
 #print axioms HartsfieldAntimagic.twoCopiesJoined_degree_inr
 #print axioms HartsfieldAntimagic.iso_degree_eq
-#print axioms HartsfieldAntimagic.not_classMuthukkumarRajendran_of_maxDeg3_manyDeg3
+#print axioms HartsfieldAntimagic.not_classMuthukkumarRajendran_of_odd_card
+#print axioms HartsfieldAntimagic.graftedHoleJumpExtTree_not_classMuthukkumarRajendran
 #print axioms HartsfieldAntimagic.graftedHoleJumpTree_outside_all_classes
 #print axioms HartsfieldAntimagic.graftedHoleJumpExtTree_outside_all_classes
 

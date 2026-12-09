@@ -8,7 +8,6 @@ public import HartsfieldAntimagic.Basic
 public import HartsfieldAntimagic.RegularDeletion
 
 import Mathlib.Tactic.Linarith
-import HartsfieldAntimagic.StarUniqueness
 
 /-!
 # Pure-Kernel Fast Path Antimagic Counter (`P_7`, `P_8`, `P_9`, and `P_10` infrastructure)

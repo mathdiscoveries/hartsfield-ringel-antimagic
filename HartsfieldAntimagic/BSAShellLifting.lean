@@ -21,11 +21,14 @@ import Mathlib.Tactic.Tauto
 Pure-kernel Lean 4 formalization of Prong 1 (`m1-report.md` §1):
 
 - **Theorem 1.2 (`bsa_modular_shell_lifting`):** Unconditional Modular Shell Lifting and
-  classical STEP II zero-sum $\bmod(m + 1)$ even-children forest grafting (STEP II forest
-  decomposition and complementary sibling-pair labeling due to Kaplan–Lev–Roditty 2009,
-  Liang–Wong–Zhu 2014, and Lozano–Mora–Seara–Tey 2022). Every BSA core tree `T₁` (`2q` edges)
-  grafted with any even-children forest `T₂` (`2r` edges) is both $\mathbb{Z}_{m+1}$-antimagic
-  and Hartsfield–Ringel antimagic (`m = 2q + 2r`).
+  STEP II zero-sum $\bmod(m + 1)$ even-children pair grafting (motivated by the STEP II forest
+  decomposition and complementary sibling-pair labeling of Kaplan–Lev–Roditty 2009,
+  Liang–Wong–Zhu 2014, and Lozano–Mora–Seara–Tey 2022). Every BSA core `T₁` (`2q` edges)
+  extended by any `IsEvenChildrenGrafting` (`2r` edges, forbidding self-loops and reverse
+  parent-child edges without requiring acyclicity) is both $\mathbb{Z}_{m+1}$-antimagic
+  and Hartsfield–Ringel antimagic (`m = 2q + 2r`); tree/forest structure requires an additional
+  depth or acyclicity hypothesis (`IsEvenChildrenGrafting.isTree_of_depth`) and is proved
+  separately for the explicit tree families `{T_k}` and `{T_k'}`.
 - **Corollary 1.3 (`even_order_zero_mod_leaf_extension`):** Classical even-order
   $0 \bmod (m + 1)$ leaf extension (KLR 2009 / LWZ 2014).
 - **Proposition 1.4 (`path_isBSALabeling`, `path_isBSACore`):** Classical alternating
@@ -51,9 +54,13 @@ section ModularShellLifting
 variable {V1 V2 : Type*}
 
 /-- Structural witness that `T : SimpleGraph (V1 ⊕ V2)` is obtained from a core graph
-`T1 : SimpleGraph V1` by attaching an even-children grafted forest `T2` with `2r` edges
-partitioned into `r` sibling pairs `{f_i^+, f_i^-}` (`i : Fin r`) sharing parent `parent i`
-and pointing bijectively to the `2r` non-core vertices `V2` via `child : Fin r × Bool ≃ V2`. -/
+`T1 : SimpleGraph V1` by a broader even-children pair grafting adding `2r` edges partitioned
+into `r` sibling pairs `{f_i^+, f_i^-}` (`i : Fin r`) sharing parent `parent i` and pointing
+bijectively to the `2r` non-core vertices `V2` via `child : Fin r × Bool ≃ V2`, forbidding
+self-loops and 2-cycles (reverse edges). Longer directed parent cycles are not excluded by
+this predicate alone; forest or tree structure requires an additional depth or acyclicity
+condition (see `IsEvenChildrenGrafting.isTree_of_depth`), while antimagicness holds at this
+broader generality and tree structure for `T_k`, `T_k'` is proved separately. -/
 structure IsEvenChildrenGrafting (T1 : SimpleGraph V1) (T : SimpleGraph (V1 ⊕ V2)) (r : ℕ)
     (parent : Fin r → V1 ⊕ V2) (child : Fin r × Bool ≃ V2) : Prop where
   loopless_graft : ∀ (i : Fin r) (b : Bool), parent i ≠ Sum.inr (child (i, b))
@@ -235,13 +242,116 @@ theorem IsEvenChildrenGrafting.isTree_of_depth {T1 : SimpleGraph V1} [Fintype T1
 noncomputable def bsaShellLiftLabeling {T1 : SimpleGraph V1} {T : SimpleGraph (V1 ⊕ V2)}
     {q r : ℕ} {parent : Fin r → V1 ⊕ V2} {child : Fin r × Bool ≃ V2}
     (hg : IsEvenChildrenGrafting T1 T r parent child)
-    (ψ : SignedEdgeLabeling T1) : EdgeLabeling T := fun e =>
+    (ψ : SignedEdgeLabeling T1) : EdgeLabeling T :=
   let M : ℕ := 2 * q + 2 * r + 1
-  match hg.edgeEquiv.symm e with
-  | Sum.inl e1 =>
-      if 0 < ψ e1 then (ψ e1).toNat else ((M : ℤ) + ψ e1).toNat
-  | Sum.inr (i, false) => q + (i.1 + 1)
-  | Sum.inr (i, true) => M - q - (i.1 + 1)
+  let liftCore : ℤ → ℕ := fun z => if 0 < z then z.toNat else ((M : ℤ) + z).toNat
+  let liftGraft : Fin r × Bool → ℕ := fun p =>
+    Bool.casesOn p.2 (q + (p.1.1 + 1)) (M - q - (p.1.1 + 1))
+  let pairVal : V1 ⊕ V2 → V1 ⊕ V2 → ℕ := fun x y =>
+    Sum.casesOn x
+      (fun u => Sum.casesOn y
+        (fun v => @dite _ (T1.Adj u v) (Classical.propDecidable _)
+          (fun h => liftCore (ψ ⟨s(u, v), T1.mem_edgeSet.mpr h⟩))
+          (fun _ => 0))
+        (fun v => liftGraft (child.symm v)))
+      (fun u => Sum.casesOn y
+        (fun _ => liftGraft (child.symm u))
+        (fun v =>
+          @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+            (liftGraft (child.symm v))
+            (@ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+              (liftGraft (child.symm u)) 0)))
+  fun e => Sym2.lift ⟨pairVal, fun x y =>
+    Sum.casesOn x
+      (fun u => Sum.casesOn y
+        (fun v => @dite _ (T1.Adj u v) (Classical.propDecidable _)
+          (fun h =>
+            have h1 : pairVal (Sum.inl u) (Sum.inl v) =
+                liftCore (ψ ⟨s(u, v), T1.mem_edgeSet.mpr h⟩) := dite_eq_left h
+            have h2 : liftCore (ψ ⟨s(u, v), T1.mem_edgeSet.mpr h⟩) =
+                liftCore (ψ ⟨s(v, u), T1.mem_edgeSet.mpr (T1.symm.symm _ _ h)⟩) :=
+              congrArg liftCore (congrArg ψ (Subtype.ext Sym2.eq_swap))
+            have h3 : pairVal (Sum.inl v) (Sum.inl u) =
+                liftCore (ψ ⟨s(v, u), T1.mem_edgeSet.mpr (T1.symm.symm _ _ h)⟩) :=
+              dite_eq_left (T1.symm.symm _ _ h)
+            Eq.trans h1 (Eq.trans h2 h3.symm))
+          (fun h =>
+            have h1 : pairVal (Sum.inl u) (Sum.inl v) = 0 := dite_eq_right h
+            have h2 : pairVal (Sum.inl v) (Sum.inl u) = 0 :=
+              dite_eq_right (fun h' => h (T1.symm.symm _ _ h'))
+            Eq.trans h1 h2.symm))
+        (fun _ => rfl))
+      (fun u => Sum.casesOn y
+        (fun _ => rfl)
+        (fun v =>
+          @dite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+            (fun hP =>
+              have hnotQ : parent (child.symm u).1 ≠ Sum.inr v := fun hQ =>
+                hg.no_reverse_edge (child.symm v) (child.symm u)
+                  ⟨Eq.trans hP (congrArg Sum.inr (child.apply_symm_apply u).symm),
+                   Eq.trans hQ (congrArg Sum.inr (child.apply_symm_apply v).symm)⟩
+              have hL : pairVal (Sum.inr u) (Sum.inr v) = liftGraft (child.symm v) :=
+                ite_eq_left hP
+              have hR1 : pairVal (Sum.inr v) (Sum.inr u) =
+                  @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+                    (liftGraft (child.symm v)) 0 := ite_eq_right hnotQ
+              have hR2 : @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+                  (liftGraft (child.symm v)) 0 = liftGraft (child.symm v) := ite_eq_left hP
+              Eq.trans hL (Eq.trans hR1 hR2).symm)
+            (fun hnotP =>
+              @dite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                (fun hQ =>
+                  have hL1 : pairVal (Sum.inr u) (Sum.inr v) =
+                      @ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                        (liftGraft (child.symm u)) 0 := ite_eq_right hnotP
+                  have hL2 : @ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                      (liftGraft (child.symm u)) 0 = liftGraft (child.symm u) := ite_eq_left hQ
+                  have hR : pairVal (Sum.inr v) (Sum.inr u) = liftGraft (child.symm u) :=
+                    ite_eq_left hQ
+                  Eq.trans (Eq.trans hL1 hL2) hR.symm)
+                (fun hnotQ =>
+                  have hL1 : pairVal (Sum.inr u) (Sum.inr v) =
+                      @ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                        (liftGraft (child.symm u)) 0 := ite_eq_right hnotP
+                  have hL2 : @ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                      (liftGraft (child.symm u)) 0 = 0 := ite_eq_right hnotQ
+                  have hR1 : pairVal (Sum.inr v) (Sum.inr u) =
+                      @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+                        (liftGraft (child.symm v)) 0 := ite_eq_right hnotQ
+                  have hR2 : @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+                      (liftGraft (child.symm v)) 0 = 0 := ite_eq_right hnotP
+                  Eq.trans (Eq.trans hL1 hL2) (Eq.trans hR1 hR2).symm))))⟩ e.1
+
+omit [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2] in
+/-- Evaluation of `bsaShellLiftLabeling` on the canonical edge decomposition `hg.edgeEquiv`. -/
+theorem bsaShellLiftLabeling_apply_edgeEquiv {T1 : SimpleGraph V1}
+    {T : SimpleGraph (V1 ⊕ V2)} {q r : ℕ}
+    {parent : Fin r → V1 ⊕ V2} {child : Fin r × Bool ≃ V2}
+    (hg : IsEvenChildrenGrafting T1 T r parent child)
+    (ψ : SignedEdgeLabeling T1) (x : T1.edgeSet ⊕ (Fin r × Bool)) :
+    bsaShellLiftLabeling (q := q) hg ψ (hg.edgeEquiv x) =
+      let M : ℕ := 2 * q + 2 * r + 1
+      match x with
+      | Sum.inl e1 =>
+          if 0 < ψ e1 then (ψ e1).toNat else ((M : ℤ) + ψ e1).toNat
+      | Sum.inr (i, false) => q + (i.1 + 1)
+      | Sum.inr (i, true) => M - q - (i.1 + 1) := by
+  cases x with
+  | inl e1 =>
+    rcases e1 with ⟨s, hs⟩
+    induction s using Sym2.ind with
+    | _ u v =>
+      have huv : T1.Adj u v := T1.mem_edgeSet.mp hs
+      simp [bsaShellLiftLabeling, IsEvenChildrenGrafting.edgeEquiv, huv]
+  | inr p =>
+    rcases p with ⟨i, b⟩
+    cases hp : parent i with
+    | inl u =>
+      cases b <;>
+        simp [bsaShellLiftLabeling, IsEvenChildrenGrafting.edgeEquiv, hp]
+    | inr u =>
+      cases b <;>
+        simp [bsaShellLiftLabeling, IsEvenChildrenGrafting.edgeEquiv, hp]
 
 /-- Theorem 1.2 (BSA Modular Shell Lifting & Classical STEP II Zero-Sum Grafting;
 STEP II forest decomposition and complementary sibling-pair $\bmod(m+1)$ labeling due to
@@ -274,17 +384,14 @@ theorem bsa_modular_shell_lifting {T1 : SimpleGraph V1} [Fintype T1.edgeSet]
     fun a b hab => hψ.edge_bij.2.1 (Set.mem_univ a) (Set.mem_univ b) hab
   have hφ_core_val : ∀ e1 : T1.edgeSet,
       φ (hg.edgeEquiv (Sum.inl e1)) =
-        if 0 < ψ e1 then (ψ e1).toNat else ((M : ℤ) + ψ e1).toNat := by
-    intro e1
-    simp [φ, bsaShellLiftLabeling, M, m]
+        if 0 < ψ e1 then (ψ e1).toNat else ((M : ℤ) + ψ e1).toNat := fun e1 =>
+    bsaShellLiftLabeling_apply_edgeEquiv (q := q) hg ψ (Sum.inl e1)
   have hφ_graft_false : ∀ i : Fin r,
-      φ (hg.edgeEquiv (Sum.inr (i, false))) = q + (i.1 + 1) := by
-    intro i
-    simp [φ, bsaShellLiftLabeling]
+      φ (hg.edgeEquiv (Sum.inr (i, false))) = q + (i.1 + 1) := fun i =>
+    bsaShellLiftLabeling_apply_edgeEquiv (q := q) hg ψ (Sum.inr (i, false))
   have hφ_graft_true : ∀ i : Fin r,
-      φ (hg.edgeEquiv (Sum.inr (i, true))) = M - q - (i.1 + 1) := by
-    intro i
-    simp [φ, bsaShellLiftLabeling, M, m]
+      φ (hg.edgeEquiv (Sum.inr (i, true))) = M - q - (i.1 + 1) := fun i =>
+    bsaShellLiftLabeling_apply_edgeEquiv (q := q) hg ψ (Sum.inr (i, true))
   -- Step 1: φ is a bijection onto {1, ..., m}
   have hbij_edge : IsBijectiveEdgeLabeling T φ := by
     rw [isBijectiveEdgeLabeling_iff_mapsTo_and_injective, hm_card]
@@ -1693,8 +1800,37 @@ def holeJumpEdgeVal (k : ℕ) : Fin (6 * k) ⊕ (Fin 2 × Bool) → ℤ
   | Sum.inr (⟨1, _⟩, true) => -((3 * k + 2 : ℕ) : ℤ)
 
 /-- Theorem 1.6 signed edge labeling `ψ` on `S(6k, 2, 2)`. -/
-noncomputable def holeJumpBSALabeling (k : ℕ) : SignedEdgeLabeling (holeJumpStar k) :=
-  fun e => holeJumpEdgeVal k ((holeJumpEdgeEquiv k).symm e)
+def holeJumpBSALabeling (k : ℕ) : SignedEdgeLabeling (holeJumpStar k) :=
+  let pairVal : HoleJumpVert k → HoleJumpVert k → ℤ := fun x y =>
+    Sum.casesOn x
+      (fun i => Sum.casesOn y
+        (fun j => holeJumpLeg0Val k (min i.1 j.1))
+        (fun q => if q.1.1 = 0 then -((2 * k + 1 : ℕ) : ℤ) else ((2 * k + 1 : ℕ) : ℤ)))
+      (fun p => Sum.casesOn y
+        (fun _ => if p.1.1 = 0 then -((2 * k + 1 : ℕ) : ℤ) else ((2 * k + 1 : ℕ) : ℤ))
+        (fun q => if p.1.1 = 0 ∧ q.1.1 = 0 then ((3 * k + 2 : ℕ) : ℤ) else -((3 * k + 2 : ℕ) : ℤ)))
+  fun e => Sym2.lift ⟨pairVal, fun x y =>
+    Sum.casesOn x
+      (fun i => Sum.casesOn y
+        (fun j => congrArg (holeJumpLeg0Val k) (Nat.min_comm i.1 j.1))
+        (fun _ => rfl))
+      (fun _ => Sum.casesOn y
+        (fun _ => rfl)
+        (fun _ => if_congr and_comm rfl rfl))⟩ e.1
+
+/-- Evaluation of `holeJumpBSALabeling` on the canonical edge enumeration `holeJumpEdgeEquiv`. -/
+theorem holeJumpBSALabeling_apply_edgeEquiv (k : ℕ) (x : Fin (6 * k) ⊕ (Fin 2 × Bool)) :
+    holeJumpBSALabeling k (holeJumpEdgeEquiv k x) = holeJumpEdgeVal k x := by
+  rcases x with j | ⟨⟨b, hb⟩, f⟩
+  · simp [holeJumpBSALabeling, holeJumpEdgeEquiv, holeJumpEdgeVal]
+  · interval_cases b <;> cases f <;>
+      simp [holeJumpBSALabeling, holeJumpEdgeEquiv, holeJumpEdgeVal]
+
+/-- `holeJumpBSALabeling` agrees pointwise with `holeJumpEdgeVal ∘ (holeJumpEdgeEquiv k).symm`. -/
+theorem holeJumpBSALabeling_eq_edgeVal (k : ℕ) (e : (holeJumpStar k).edgeSet) :
+    holeJumpBSALabeling k e = holeJumpEdgeVal k ((holeJumpEdgeEquiv k).symm e) := by
+  conv_lhs => rw [← (holeJumpEdgeEquiv k).apply_symm_apply e]
+  exact holeJumpBSALabeling_apply_edgeEquiv k _
 
 /-- Exact Phase I + Hole Jump + Phase II consecutive sum identity along Leg 0:
 for `1 ≤ j < 3k`, `z_{j-1} + z_j = 3k + 1 - j` if `j < 2k`, and `3k - j` if `2k ≤ j < 3k`
@@ -1726,7 +1862,7 @@ theorem holeJump_sum_leg0 (k : ℕ) (hk : 1 ≤ k) (v : Fin (6 * k + 1)) :
     (fun x =>
       if Sum.inl v ∈ ((holeJumpEdgeEquiv k x : (holeJumpStar k).edgeSet) : Sym2 (HoleJumpVert k)) then
         holeJumpEdgeVal k x else 0)
-    (fun e => by simp [holeJumpBSALabeling])]
+    (fun e => by simp [holeJumpBSALabeling_eq_edgeVal])]
   rw [Fintype.sum_sum_type]
   -- Short legs contribute (-a) + (+a) = 0 at center v = 0, and 0 everywhere else!
   have hshort0 : (∑ p : Fin 2 × Bool,
@@ -1838,7 +1974,7 @@ theorem holeJump_sum_short (k : ℕ) (p : Fin 2 × Bool) :
     (fun x =>
       if Sum.inr p ∈ ((holeJumpEdgeEquiv k x : (holeJumpStar k).edgeSet) : Sym2 (HoleJumpVert k)) then
         holeJumpEdgeVal k x else 0)
-    (fun e => by simp [holeJumpBSALabeling])]
+    (fun e => by simp [holeJumpBSALabeling_eq_edgeVal])]
   rw [Fintype.sum_sum_type]
   have hleg0 : (∑ j : Fin (6 * k),
       if Sum.inr p ∈ ((holeJumpEdgeEquiv k (Sum.inl j) : (holeJumpStar k).edgeSet) :
@@ -1864,8 +2000,7 @@ theorem holeJumpStar_isBSALabeling (k : ℕ) (hk : 1 ≤ k) :
     refine bijOn_finset_of_mapsTo_and_injective _ _
       (by rw [SimpleGraph.card_edgeSet, holeJumpStar_edgeFinset_card, card_signedShell]) ?_ ?_
     · intro e
-      rw [mem_signedShell]
-      unfold holeJumpBSALabeling
+      rw [mem_signedShell, holeJumpBSALabeling_eq_edgeVal]
       rcases hx : (holeJumpEdgeEquiv k).symm e with j | ⟨⟨b, hb⟩, f⟩
       · have hj := j.2
         simp only [holeJumpEdgeVal]
@@ -1877,27 +2012,27 @@ theorem holeJumpStar_isBSALabeling (k : ℕ) (hk : 1 ≤ k) :
       rcases h₁ : (holeJumpEdgeEquiv k).symm e₁ with j₁ | ⟨⟨b₁, hb₁⟩, f₁⟩ <;>
       rcases h₂ : (holeJumpEdgeEquiv k).symm e₂ with j₂ | ⟨⟨b₂, hb₂⟩, f₂⟩
       · have heq' : holeJumpLeg0Val k j₁.1 = holeJumpLeg0Val k j₂.1 := by
-          simpa [holeJumpBSALabeling, h₁, h₂, holeJumpEdgeVal] using heq
+          simpa [holeJumpBSALabeling_eq_edgeVal, h₁, h₂, holeJumpEdgeVal] using heq
         have hj₁ := j₁.2; have hj₂ := j₂.2
         unfold holeJumpLeg0Val holeJumpZ holeJumpM at heq'
         exact congrArg Sum.inl (Fin.ext (by split_ifs at heq' <;> omega))
       · exfalso
         have heq' : holeJumpLeg0Val k j₁.1 = holeJumpEdgeVal k (Sum.inr (⟨b₂, hb₂⟩, f₂)) := by
-          simpa [holeJumpBSALabeling, h₁, h₂, holeJumpEdgeVal] using heq
+          simpa [holeJumpBSALabeling_eq_edgeVal, h₁, h₂, holeJumpEdgeVal] using heq
         have hj₁ := j₁.2
         interval_cases b₂ <;> cases f₂ <;>
           simp only [holeJumpEdgeVal] at heq' <;>
           (unfold holeJumpLeg0Val holeJumpZ holeJumpM at heq'; split_ifs at heq' <;> omega)
       · exfalso
         have heq' : holeJumpEdgeVal k (Sum.inr (⟨b₁, hb₁⟩, f₁)) = holeJumpLeg0Val k j₂.1 := by
-          simpa [holeJumpBSALabeling, h₁, h₂, holeJumpEdgeVal] using heq
+          simpa [holeJumpBSALabeling_eq_edgeVal, h₁, h₂, holeJumpEdgeVal] using heq
         have hj₂ := j₂.2
         interval_cases b₁ <;> cases f₁ <;>
           simp only [holeJumpEdgeVal] at heq' <;>
           (unfold holeJumpLeg0Val holeJumpZ holeJumpM at heq'; split_ifs at heq' <;> omega)
       · have heq' : holeJumpEdgeVal k (Sum.inr (⟨b₁, hb₁⟩, f₁)) =
             holeJumpEdgeVal k (Sum.inr (⟨b₂, hb₂⟩, f₂)) := by
-          simpa [holeJumpBSALabeling, h₁, h₂] using heq
+          simpa [holeJumpBSALabeling_eq_edgeVal, h₁, h₂] using heq
         interval_cases b₁ <;> cases f₁ <;> interval_cases b₂ <;> cases f₂ <;>
           simp only [holeJumpEdgeVal] at heq' <;> (try rfl) <;> omega
   sum_bij := by
@@ -1992,20 +2127,31 @@ theorem graftedHoleJumpDepth_lt (k : ℕ) (i : Fin 5) (b : Bool) :
       graftedHoleJumpDepth k (Sum.inr (i, b)) := by
   fin_cases i <;> cases b <;> simp [graftedHoleJumpDepth, graftedHoleJumpParent]
 
-/-- The odd-order 2-level grafted tree `T_k` on `6k + 15` vertices (`6k + 14` edges) built on
-the non-uniform core `S(6k, 2, 2)` (`m1-report.md` §1.3). -/
+/-- No grafted edge of `T_k` is a loop: the parent of pair `i` is never its own child. -/
 theorem graftedHoleJumpParent_loopless (k : ℕ) (i : Fin 5) (b : Bool) :
     graftedHoleJumpParent k i ≠ Sum.inr (Equiv.refl _ (i, b)) := by
   fin_cases i <;> cases b <;> simp [graftedHoleJumpParent]
 
+/-- The odd-order 2-level grafted tree `T_k` on `6k + 15` vertices (`6k + 14` edges) built on
+the non-uniform core `S(6k, 2, 2)`. -/
 def graftedHoleJumpTree (k : ℕ) : SimpleGraph (HoleJumpVert k ⊕ (Fin 5 × Bool)) :=
   graftedGraph (holeJumpStar k) (graftedHoleJumpParent k) (Equiv.refl _)
-    (graftedHoleJumpParent_loopless k)
+    (fun i _ h =>
+      match i, h with
+      | ⟨0, _⟩, h => Sum.inl_ne_inr h
+      | ⟨1, _⟩, h => Nat.zero_ne_one (congrArg Fin.val (congrArg Prod.fst (Sum.inr.inj h)))
+      | ⟨2, _⟩, h => Nat.succ_ne_zero 1 (congrArg Fin.val (congrArg Prod.fst (Sum.inr.inj h))).symm
+      | ⟨3, _⟩, h => Sum.inl_ne_inr h
+      | ⟨4, _⟩, h => Sum.inl_ne_inr h
+      | ⟨_ + 5, hn⟩, _ => absurd hn (Nat.not_lt.mpr (Nat.le_add_left 5 _)))
 
-/-- For every `k ≥ 1`, `T_k` is a tree on `6k + 15` vertices that is both
-`ZMod (6k + 15)`-antimagic and Hartsfield–Ringel antimagic, and admits an even-order
-`0 mod (6k + 15)` leaf extension `T_k'` on `6k + 16` vertices that is a Hartsfield–Ringel
-antimagic tree. -/
+/-- For every `k ≥ 1`, `T_k = graftedHoleJumpTree k` is a Hartsfield–Ringel antimagic tree
+on `6k + 15` vertices and admits an antimagic one-leaf tree extension on `6k + 16` vertices
+(the proof constructs an intermediate `ZMod (6k + 15)`-antimagic labeling via
+`bsa_modular_shell_lifting` and applies `even_order_zero_mod_leaf_extension` to obtain an
+existential attachment vertex `v0`; the specifically identified midpoint extension `T_k'` at
+`x_{3k}` is proved antimagic in `FamilyStructure.lean` by
+`graftedHoleJumpExtTree_isAntimagic`). -/
 theorem graftedHoleJump_odd_and_even_antimagic (k : ℕ) (hk : 1 ≤ k)
     [Fintype (graftedHoleJumpTree k).edgeSet] :
     (graftedHoleJumpTree k).IsTree ∧

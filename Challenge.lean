@@ -25,9 +25,15 @@ public import Mathlib.GroupTheory.Perm.Sign
 /-!
 # Hartsfield–Ringel Antimagic Labelings — Palomar Challenge Statements
 
-Standalone, Mathlib-only specification of 25 headline theorems proved unconditionally in
+Standalone, Mathlib-only specification of 31 headline theorems proved unconditionally in
 pure-kernel Lean 4 + Mathlib in `HartsfieldAntimagic` (`Solution.lean`), covering all 3 of 3
-main results, all 6 of 6 abstract claims, and 24 of 24 numbered paper statements.
+main results, all 6 of 6 abstract claims, and all 24 of 24 numbered paper statements in full
+(every numbered theorem, proposition, lemma, and corollary in the companion preprint, including
+the explicit modular shell-lifting theorem `thm:lift`, the explicit labeling `ψ_k` of `prop:hole`,
+the long-leg sum formula `lem:leg`, both parts of `prop:zero`, and the sign-reversing
+automorphism vanishing proposition `prop:aut`; auxiliary unnumbered proof internals such as the
+Vandermonde antisymmetrization identity, Example `ex:F`, and the concrete unicyclic table entries
+are additionally proved in the full library).
 
 Every definition is a pure expression (zero `by` tactic blocks in any `def`).
 -/
@@ -94,6 +100,29 @@ def IsBSACore {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
 def IsEdgeTransitive {V : Type*} (G : SimpleGraph V) : Prop :=
   ∀ e₁ e₂ : G.edgeSet, ∃ φ : G ≃g G, Sym2.map φ e₁.1 = e₂.1
 
+def Iso.edgeEquiv {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} (φ : G ≃g H) :
+    G.edgeSet ≃ H.edgeSet where
+  toFun := fun e => ⟨Sym2.map φ e.1,
+    @Sym2.ind V (fun s => s ∈ G.edgeSet → Sym2.map φ s ∈ H.edgeSet)
+      (fun _ _ h => H.mem_edgeSet.mpr (φ.map_rel_iff.mpr (G.mem_edgeSet.mp h)))
+      e.1 e.2⟩
+  invFun := fun e => ⟨Sym2.map φ.symm e.1,
+    @Sym2.ind W (fun s => s ∈ H.edgeSet → Sym2.map φ.symm s ∈ G.edgeSet)
+      (fun _ _ h => G.mem_edgeSet.mpr (φ.symm.map_rel_iff.mpr (H.mem_edgeSet.mp h)))
+      e.1 e.2⟩
+  left_inv := fun e => Subtype.ext (
+    @Sym2.ind V (fun s => Sym2.map φ.symm (Sym2.map φ s) = s)
+      (fun u v => Eq.trans
+        (congrArg (fun a => s(a, φ.symm (φ v))) (φ.symm_apply_apply u))
+        (congrArg (fun b => s(u, b)) (φ.symm_apply_apply v)))
+      e.1)
+  right_inv := fun e => Subtype.ext (
+    @Sym2.ind W (fun s => Sym2.map φ (Sym2.map φ.symm s) = s)
+      (fun u v => Eq.trans
+        (congrArg (fun a => s(a, φ (φ.symm v))) (φ.apply_symm_apply u))
+        (congrArg (fun b => s(u, b)) (φ.apply_symm_apply v)))
+      e.1)
+
 /-! ## Grafting, Leaf Extensions, and Named Graphs -/
 
 structure IsEvenChildrenGrafting {V1 V2 : Type*} (T1 : SimpleGraph V1)
@@ -131,6 +160,90 @@ def graftedGraph {V1 V2 : Type*} (T1 : SimpleGraph V1) {r : ℕ}
         Or.elim hp
           (fun h => hloop p.1 p.2 (h.1.symm.trans h.2))
           (fun h => hloop p.1 p.2 (h.1.symm.trans h.2)))⟩
+
+noncomputable def bsaShellLiftLabeling {V1 V2 : Type*} {T1 : SimpleGraph V1}
+    {T : SimpleGraph (V1 ⊕ V2)} {q r : ℕ}
+    {parent : Fin r → V1 ⊕ V2} {child : Fin r × Bool ≃ V2}
+    (hg : IsEvenChildrenGrafting T1 T r parent child)
+    (ψ : SignedEdgeLabeling T1) : EdgeLabeling T :=
+  let M : ℕ := 2 * q + 2 * r + 1
+  let liftCore : ℤ → ℕ := fun z => if 0 < z then z.toNat else ((M : ℤ) + z).toNat
+  let liftGraft : Fin r × Bool → ℕ := fun p =>
+    Bool.casesOn p.2 (q + (p.1.1 + 1)) (M - q - (p.1.1 + 1))
+  let pairVal : V1 ⊕ V2 → V1 ⊕ V2 → ℕ := fun x y =>
+    Sum.casesOn x
+      (fun u => Sum.casesOn y
+        (fun v => @dite _ (T1.Adj u v) (Classical.propDecidable _)
+          (fun h => liftCore (ψ ⟨s(u, v), T1.mem_edgeSet.mpr h⟩))
+          (fun _ => 0))
+        (fun v => liftGraft (child.symm v)))
+      (fun u => Sum.casesOn y
+        (fun _ => liftGraft (child.symm u))
+        (fun v =>
+          @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+            (liftGraft (child.symm v))
+            (@ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+              (liftGraft (child.symm u)) 0)))
+  fun e => Sym2.lift ⟨pairVal, fun x y =>
+    Sum.casesOn x
+      (fun u => Sum.casesOn y
+        (fun v => @dite _ (T1.Adj u v) (Classical.propDecidable _)
+          (fun h =>
+            have h1 : pairVal (Sum.inl u) (Sum.inl v) =
+                liftCore (ψ ⟨s(u, v), T1.mem_edgeSet.mpr h⟩) := dite_eq_left h
+            have h2 : liftCore (ψ ⟨s(u, v), T1.mem_edgeSet.mpr h⟩) =
+                liftCore (ψ ⟨s(v, u), T1.mem_edgeSet.mpr (T1.symm.symm _ _ h)⟩) :=
+              congrArg liftCore (congrArg ψ (Subtype.ext Sym2.eq_swap))
+            have h3 : pairVal (Sum.inl v) (Sum.inl u) =
+                liftCore (ψ ⟨s(v, u), T1.mem_edgeSet.mpr (T1.symm.symm _ _ h)⟩) :=
+              dite_eq_left (T1.symm.symm _ _ h)
+            Eq.trans h1 (Eq.trans h2 h3.symm))
+          (fun h =>
+            have h1 : pairVal (Sum.inl u) (Sum.inl v) = 0 := dite_eq_right h
+            have h2 : pairVal (Sum.inl v) (Sum.inl u) = 0 :=
+              dite_eq_right (fun h' => h (T1.symm.symm _ _ h'))
+            Eq.trans h1 h2.symm))
+        (fun _ => rfl))
+      (fun u => Sum.casesOn y
+        (fun _ => rfl)
+        (fun v =>
+          @dite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+            (fun hP =>
+              have hnotQ : parent (child.symm u).1 ≠ Sum.inr v := fun hQ =>
+                hg.no_reverse_edge (child.symm v) (child.symm u)
+                  ⟨Eq.trans hP (congrArg Sum.inr (child.apply_symm_apply u).symm),
+                   Eq.trans hQ (congrArg Sum.inr (child.apply_symm_apply v).symm)⟩
+              have hL : pairVal (Sum.inr u) (Sum.inr v) = liftGraft (child.symm v) :=
+                ite_eq_left hP
+              have hR1 : pairVal (Sum.inr v) (Sum.inr u) =
+                  @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+                    (liftGraft (child.symm v)) 0 := ite_eq_right hnotQ
+              have hR2 : @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+                  (liftGraft (child.symm v)) 0 = liftGraft (child.symm v) := ite_eq_left hP
+              Eq.trans hL (Eq.trans hR1 hR2).symm)
+            (fun hnotP =>
+              @dite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                (fun hQ =>
+                  have hL1 : pairVal (Sum.inr u) (Sum.inr v) =
+                      @ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                        (liftGraft (child.symm u)) 0 := ite_eq_right hnotP
+                  have hL2 : @ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                      (liftGraft (child.symm u)) 0 = liftGraft (child.symm u) := ite_eq_left hQ
+                  have hR : pairVal (Sum.inr v) (Sum.inr u) = liftGraft (child.symm u) :=
+                    ite_eq_left hQ
+                  Eq.trans (Eq.trans hL1 hL2) hR.symm)
+                (fun hnotQ =>
+                  have hL1 : pairVal (Sum.inr u) (Sum.inr v) =
+                      @ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                        (liftGraft (child.symm u)) 0 := ite_eq_right hnotP
+                  have hL2 : @ite _ (parent (child.symm u).1 = Sum.inr v) (Classical.propDecidable _)
+                      (liftGraft (child.symm u)) 0 = 0 := ite_eq_right hnotQ
+                  have hR1 : pairVal (Sum.inr v) (Sum.inr u) =
+                      @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+                        (liftGraft (child.symm v)) 0 := ite_eq_right hnotQ
+                  have hR2 : @ite _ (parent (child.symm v).1 = Sum.inr u) (Classical.propDecidable _)
+                      (liftGraft (child.symm v)) 0 = 0 := ite_eq_right hnotP
+                  Eq.trans (Eq.trans hL1 hL2) (Eq.trans hR1 hR2).symm))))⟩ e.1
 
 instance decidableRel_deleteEdges_singleton {V : Type*} [DecidableEq V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (e : Sym2 V) : DecidableRel (G.deleteEdges {e}).Adj := fun u v =>
@@ -259,6 +372,34 @@ instance instDecidableRelHoleJumpStar (k : ℕ) : DecidableRel (holeJumpStar k).
           (Bool.casesOn q2 (isFalse id) (inferInstanceAs (Decidable (p1 = q1))))
           (Bool.casesOn q2 (inferInstanceAs (Decidable (p1 = q1))) (isFalse id))))
 
+def holeJumpM (k r : ℕ) : ℕ :=
+  if r ≤ 2 * k then r else r + 1
+
+def holeJumpZ (k j : ℕ) : ℤ :=
+  if j % 2 = 0 then (holeJumpM k (3 * k - j / 2) : ℤ)
+  else -(holeJumpM k (j / 2 + 1) : ℤ)
+
+def holeJumpLeg0Val (k j : ℕ) : ℤ :=
+  if j < 3 * k then holeJumpZ k j else -holeJumpZ k (6 * k - 1 - j)
+
+def holeJumpBSALabeling (k : ℕ) : SignedEdgeLabeling (holeJumpStar k) :=
+  let pairVal : HoleJumpVert k → HoleJumpVert k → ℤ := fun x y =>
+    Sum.casesOn x
+      (fun i => Sum.casesOn y
+        (fun j => holeJumpLeg0Val k (min i.1 j.1))
+        (fun q => if q.1.1 = 0 then -((2 * k + 1 : ℕ) : ℤ) else ((2 * k + 1 : ℕ) : ℤ)))
+      (fun p => Sum.casesOn y
+        (fun _ => if p.1.1 = 0 then -((2 * k + 1 : ℕ) : ℤ) else ((2 * k + 1 : ℕ) : ℤ))
+        (fun q => if p.1.1 = 0 ∧ q.1.1 = 0 then ((3 * k + 2 : ℕ) : ℤ) else -((3 * k + 2 : ℕ) : ℤ)))
+  fun e => Sym2.lift ⟨pairVal, fun x y =>
+    Sum.casesOn x
+      (fun i => Sum.casesOn y
+        (fun j => congrArg (holeJumpLeg0Val k) (Nat.min_comm i.1 j.1))
+        (fun _ => rfl))
+      (fun _ => Sum.casesOn y
+        (fun _ => rfl)
+        (fun _ => if_congr and_comm rfl rfl))⟩ e.1
+
 def graftedHoleJumpParent (k : ℕ) (i : Fin 5) : HoleJumpVert k ⊕ (Fin 5 × Bool) :=
   if i.1 = 0 then Sum.inl (Sum.inl ⟨6 * k, Nat.lt_succ_self (6 * k)⟩)
   else if i.1 = 1 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, false)
@@ -266,14 +407,69 @@ def graftedHoleJumpParent (k : ℕ) (i : Fin 5) : HoleJumpVert k ⊕ (Fin 5 × B
   else if i.1 = 3 then Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
   else Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))
 
-theorem graftedHoleJumpParent_loopless (k : ℕ) (i : Fin 5) (b : Bool) :
-    graftedHoleJumpParent k i ≠ Sum.inr (Equiv.refl _ (i, b)) := by sorry
-
 def graftedHoleJumpTree (k : ℕ) : SimpleGraph (HoleJumpVert k ⊕ (Fin 5 × Bool)) :=
   graftedGraph (holeJumpStar k) (graftedHoleJumpParent k) (Equiv.refl _)
-    (graftedHoleJumpParent_loopless k)
+    (fun i _ h =>
+      match i, h with
+      | ⟨0, _⟩, h => Sum.inl_ne_inr h
+      | ⟨1, _⟩, h => Nat.zero_ne_one (congrArg Fin.val (congrArg Prod.fst (Sum.inr.inj h)))
+      | ⟨2, _⟩, h => Nat.succ_ne_zero 1 (congrArg Fin.val (congrArg Prod.fst (Sum.inr.inj h))).symm
+      | ⟨3, _⟩, h => Sum.inl_ne_inr h
+      | ⟨4, _⟩, h => Sum.inl_ne_inr h
+      | ⟨_ + 5, hn⟩, _ => absurd hn (Nat.not_lt.mpr (Nat.le_add_left 5 _)))
 
 abbrev GraftedHoleJumpVert (k : ℕ) := HoleJumpVert k ⊕ (Fin 5 × Bool)
+
+noncomputable def graftedHoleJumpLiftLabeling (k : ℕ) :
+    EdgeLabeling (graftedHoleJumpTree k) :=
+  let hpar_inr : ∀ {i : Fin 5} {q : Fin 5 × Bool},
+      graftedHoleJumpParent k i = Sum.inr q → i.1 ≠ 0 ∧ q.1.1 = 0 := fun {i} {q} heq =>
+    if h0 : i.1 = 0 then
+      have e0 : graftedHoleJumpParent k i =
+          Sum.inl (Sum.inl ⟨6 * k, Nat.lt_succ_self (6 * k)⟩) := ite_eq_left h0
+      False.elim (Sum.inl_ne_inr (e0.symm.trans heq))
+    else
+      have s0 : graftedHoleJumpParent k i =
+          (if i.1 = 1 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, false)
+           else if i.1 = 2 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, true)
+           else if i.1 = 3 then Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
+           else Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))) :=
+        ite_eq_right h0
+      if h1 : i.1 = 1 then
+        have e1 : graftedHoleJumpParent k i =
+            Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, false) := s0.trans (ite_eq_left h1)
+        ⟨h0, (congrArg Fin.val (congrArg Prod.fst (Sum.inr.inj (e1.symm.trans heq)))).symm⟩
+      else
+        have s1 : graftedHoleJumpParent k i =
+            (if i.1 = 2 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, true)
+             else if i.1 = 3 then Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
+             else Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))) :=
+          s0.trans (ite_eq_right h1)
+        if h2 : i.1 = 2 then
+          have e2 : graftedHoleJumpParent k i =
+              Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, true) := s1.trans (ite_eq_left h2)
+          ⟨h0, (congrArg Fin.val (congrArg Prod.fst (Sum.inr.inj (e2.symm.trans heq)))).symm⟩
+        else
+          have s2 : graftedHoleJumpParent k i =
+              (if i.1 = 3 then Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
+               else Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))) :=
+            s1.trans (ite_eq_right h2)
+          if h3 : i.1 = 3 then
+            have e3 : graftedHoleJumpParent k i =
+                Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true)) := s2.trans (ite_eq_left h3)
+            False.elim (Sum.inl_ne_inr (e3.symm.trans heq))
+          else
+            have e4 : graftedHoleJumpParent k i =
+                Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true)) :=
+              s2.trans (ite_eq_right h3)
+            False.elim (Sum.inl_ne_inr (e4.symm.trans heq))
+  bsaShellLiftLabeling (q := 3 * k + 2)
+    ({ loopless_graft := fun _ _ h => (hpar_inr h).1 (hpar_inr h).2
+       no_reverse_edge := fun _ _ h => (hpar_inr h.2).1 (hpar_inr h.1).2
+       adj_iff := fun _ _ => Iff.rfl } :
+      IsEvenChildrenGrafting (holeJumpStar k) (graftedHoleJumpTree k) 5
+        (graftedHoleJumpParent k) (Equiv.refl _))
+    (holeJumpBSALabeling k)
 
 instance instDecidableRelGraftedHoleJumpTree (k : ℕ) :
     DecidableRel (graftedHoleJumpTree k).Adj :=
@@ -357,11 +553,11 @@ def ClassBranchOnOnePath (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
 def ClassMoraTeyPendant (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∀ v : V, 3 ≤ G.degree v → ∃ u : V, G.Adj v u ∧ G.degree u = 1
 
-def twoCopiesJoined {W : Type*} (H : SimpleGraph W) (w0 : W) : SimpleGraph (W ⊕ W) where
+def twoCopiesJoined {W : Type*} (H : SimpleGraph W) (w0 w1 : W) : SimpleGraph (W ⊕ W) where
   Adj x y :=
     Sum.casesOn x
-      (fun u => Sum.casesOn y (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
-      (fun u => Sum.casesOn y (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v))
+      (fun u => Sum.casesOn y (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w1))
+      (fun u => Sum.casesOn y (fun v => u = w1 ∧ v = w0) (fun v => H.Adj u v))
   symm := ⟨fun x y =>
     Sum.casesOn x
       (fun _ => Sum.casesOn y (fun _ h => H.symm.symm _ _ h) (fun _ h => ⟨h.2, h.1⟩))
@@ -370,19 +566,19 @@ def twoCopiesJoined {W : Type*} (H : SimpleGraph W) (w0 : W) : SimpleGraph (W �
     Sum.casesOn x (fun u => H.loopless.irrefl u) (fun u => H.loopless.irrefl u)⟩
 
 instance instDecidableRelTwoCopiesJoined {W : Type*} [DecidableEq W] (H : SimpleGraph W)
-    [DecidableRel H.Adj] (w0 : W) : DecidableRel (twoCopiesJoined H w0).Adj :=
+    [DecidableRel H.Adj] (w0 w1 : W) : DecidableRel (twoCopiesJoined H w0 w1).Adj :=
   fun x y =>
     Sum.casesOn x
       (fun u => Sum.casesOn y
         (fun v => inferInstanceAs (Decidable (H.Adj u v)))
-        (fun v => inferInstanceAs (Decidable (u = w0 ∧ v = w0))))
+        (fun v => inferInstanceAs (Decidable (u = w0 ∧ v = w1))))
       (fun u => Sum.casesOn y
-        (fun v => inferInstanceAs (Decidable (u = w0 ∧ v = w0)))
+        (fun v => inferInstanceAs (Decidable (u = w1 ∧ v = w0)))
         (fun v => inferInstanceAs (Decidable (H.Adj u v))))
 
 def ClassMuthukkumarRajendran (G : SimpleGraph V) : Prop :=
-  ∃ (W : Type) (_ : Fintype W) (_ : DecidableEq W) (H : SimpleGraph W) (_ : DecidableRel H.Adj)
-    (w0 : W), (∀ w : W, H.degree w ≤ H.degree w0) ∧ Nonempty (G ≃g twoCopiesJoined H w0)
+  ∃ (W : Type) (_ : Fintype W) (H : SimpleGraph W) (w0 w1 : W),
+    Nonempty (G ≃g twoCopiesJoined H w0 w1)
 
 def ClassDiameterFourOrFive (G : SimpleGraph V) : Prop :=
   G.diam = 4 ∨ G.diam = 5
@@ -392,7 +588,7 @@ def ClassCompleteMaryTree (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
 
 end PriorClassExclusion
 
-/-! ## 25 Compared Headline Theorems -/
+/-! ## 31 Compared Headline Theorems -/
 
 section
 variable {V : Type*}
@@ -496,6 +692,15 @@ theorem prop_small_paths_and_graphs.{u} :
 section
 variable {V1 V2 : Type*} [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2]
 
+/-- Theorem `thm:lift`: explicit modular shell-lifting labeling of any even-children grafting of a BSA core is `ZMod (2q + 2r + 1)`-antimagic. -/
+theorem bsa_modular_shell_lifting {T1 : SimpleGraph V1} [Fintype T1.edgeSet]
+    {T : SimpleGraph (V1 ⊕ V2)} [Fintype T.edgeSet]
+    {q r : ℕ} {parent : Fin r → V1 ⊕ V2} {child : Fin r × Bool ≃ V2}
+    (hg : IsEvenChildrenGrafting T1 T r parent child)
+    {ψ : SignedEdgeLabeling T1} (hψ : IsBSALabeling T1 q ψ) :
+    IsModAntimagicLabeling T (bsaShellLiftLabeling (q := q) hg ψ) := by
+  sorry
+
 /-- Corollary `cor:grafted`: every even-children grafting of a BSA core is antimagic. -/
 theorem bsa_grafted_isAntimagic {T1 : SimpleGraph V1} [Fintype T1.edgeSet]
     {T : SimpleGraph (V1 ⊕ V2)} [Fintype T.edgeSet]
@@ -529,6 +734,33 @@ theorem subdivStar_isBSACore (s : ℕ) (hs : 1 ≤ s) :
     IsBSACore (subdivStar s) (2 * s + 1) := by
   sorry
 
+/-- Lemma `lem:leg`: exact signed vertex sums of `ψ_k` along the long leg of `S(6k, 2, 2)` (including `0` at `x_{3k}`). -/
+theorem holeJump_sum_leg0 (k : ℕ) (hk : 1 ≤ k) (v : Fin (6 * k + 1)) :
+    signedVertexSum (holeJumpStar k) (holeJumpBSALabeling k) (Sum.inl v) =
+      if v.1 = 0 then ((3 * k + 1 : ℕ) : ℤ)
+      else if v.1 < 2 * k then ((3 * k + 1 - v.1 : ℕ) : ℤ)
+      else if v.1 < 3 * k then ((3 * k - v.1 : ℕ) : ℤ)
+      else if v.1 = 3 * k then 0
+      else if v.1 ≤ 4 * k then -((v.1 - 3 * k : ℕ) : ℤ)
+      else if v.1 < 6 * k then -((v.1 + 1 - 3 * k : ℕ) : ℤ)
+      else -((3 * k + 1 : ℕ) : ℤ) := by
+  sorry
+
+/-- Exact signed vertex sums of `ψ_k` on the four short-leg vertices of `S(6k, 2, 2)`. -/
+theorem holeJump_sum_short (k : ℕ) (p : Fin 2 × Bool) :
+    signedVertexSum (holeJumpStar k) (holeJumpBSALabeling k) (Sum.inr p) =
+      match p with
+      | (⟨0, _⟩, false) => ((k + 1 : ℕ) : ℤ)
+      | (⟨0, _⟩, true) => ((3 * k + 2 : ℕ) : ℤ)
+      | (⟨1, _⟩, false) => -((k + 1 : ℕ) : ℤ)
+      | (⟨1, _⟩, true) => -((3 * k + 2 : ℕ) : ℤ) := by
+  sorry
+
+/-- Proposition `prop:hole`: the explicit labeling `ψ_k = holeJumpBSALabeling k` is a BSA labeling of `S(6k, 2, 2)` with parameter `3k + 2` (`k ≥ 1`). -/
+theorem holeJumpStar_isBSALabeling (k : ℕ) (hk : 1 ≤ k) :
+    IsBSALabeling (holeJumpStar k) (3 * k + 2) (holeJumpBSALabeling k) := by
+  sorry
+
 /-- Proposition `prop:hole` (BSA core): `S(6k, 2, 2)` is a BSA core with parameter `3k + 2` (`k ≥ 1`). -/
 theorem holeJumpStar_isBSACore (k : ℕ) (hk : 1 ≤ k) :
     IsBSACore (holeJumpStar k) (3 * k + 2) := by
@@ -545,6 +777,13 @@ theorem graftedHoleJump_odd_and_even_antimagic (k : ℕ) (hk : 1 ≤ k)
           (leafExtendGraph (graftedHoleJumpTree k) v0).IsTree ∧
             Fintype.card (Option (HoleJumpVert k ⊕ (Fin 5 × Bool))) = 6 * k + 16 ∧
             IsAntimagic (leafExtendGraph (graftedHoleJumpTree k) v0) := by
+  sorry
+
+/-- Proposition `prop:zero` (part 1): `x_{3k}` is the unique vertex of `T_k` where the lifted labeling sum is divisible by `6k + 15`. -/
+theorem graftedHoleJump_zero_mod_unique (k : ℕ) (hk : 1 ≤ k)
+    [Fintype (graftedHoleJumpTree k).edgeSet] (v : GraftedHoleJumpVert k) :
+    (6 * k + 15) ∣ vertexSum (graftedHoleJumpTree k) (graftedHoleJumpLiftLabeling k) v ↔
+      v = graftedHoleJumpZeroVertex k := by
   sorry
 
 /-- Proposition `prop:zero` (part 2): `T_k'` (leaf at `x_{3k}`) is an antimagic tree of order `6k + 16`. -/
@@ -651,6 +890,14 @@ theorem isAntimagic_of_hefetzBoxCoeff_ne_zero {n : ℕ} (G : SimpleGraph (Fin n)
     [Fintype G.edgeSet] (e : Fin n ≃ G.edgeSet)
     (hnonzero : hefetzBoxCoeff n (vertexDiffPoly G e) ≠ 0) :
     IsAntimagic G := by
+  sorry
+
+/-- Proposition `prop:aut`: any automorphism with `sgn(φ_V) · sgn(φ_E) = -1` forces vanishing box coefficient. -/
+theorem hefetzBoxCoeff_eq_zero_of_signReversingAut {n : ℕ} (G : SimpleGraph (Fin n))
+    (e : Fin n ≃ G.edgeSet) (φ : G ≃g G)
+    (hrev : (Equiv.Perm.sign φ.toEquiv : ℤ) *
+      (Equiv.Perm.sign (e.trans ((Iso.edgeEquiv φ).trans e.symm)) : ℤ) = -1) :
+    hefetzBoxCoeff n (vertexDiffPoly G e) = 0 := by
   sorry
 
 /-- Corollary `cor:even`: every even cycle `C_{2k}` (`k ≥ 2`) has vanishing box coefficient. -/

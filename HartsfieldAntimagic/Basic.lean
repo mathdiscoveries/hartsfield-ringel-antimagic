@@ -296,24 +296,26 @@ theorem antimagicCount_pos_iff [DecidableEq V] (G : SimpleGraph V) [Fintype G.ed
 /-- Transporting an edge labeling along a graph isomorphism `φ : G ≃g H`. -/
 def Iso.edgeEquiv {W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} (φ : G ≃g H) :
     G.edgeSet ≃ H.edgeSet where
-  toFun := fun e => ⟨Sym2.map φ e.1, by
-    rcases e with ⟨e, he⟩
-    induction e using Sym2.ind with
-    | _ u v => exact H.mem_edgeSet.mpr ((φ.map_rel_iff).mpr (G.mem_edgeSet.mp he))⟩
-  invFun := fun e => ⟨Sym2.map φ.symm e.1, by
-    rcases e with ⟨e, he⟩
-    induction e using Sym2.ind with
-    | _ u v => exact G.mem_edgeSet.mpr ((φ.symm.map_rel_iff).mpr (H.mem_edgeSet.mp he))⟩
-  left_inv := by
-    rintro ⟨e, he⟩
-    apply Subtype.ext
-    induction e using Sym2.ind with
-    | _ u v => simp
-  right_inv := by
-    rintro ⟨e, he⟩
-    apply Subtype.ext
-    induction e using Sym2.ind with
-    | _ u v => simp
+  toFun := fun e => ⟨Sym2.map φ e.1,
+    @Sym2.ind V (fun s => s ∈ G.edgeSet → Sym2.map φ s ∈ H.edgeSet)
+      (fun _ _ h => H.mem_edgeSet.mpr (φ.map_rel_iff.mpr (G.mem_edgeSet.mp h)))
+      e.1 e.2⟩
+  invFun := fun e => ⟨Sym2.map φ.symm e.1,
+    @Sym2.ind W (fun s => s ∈ H.edgeSet → Sym2.map φ.symm s ∈ G.edgeSet)
+      (fun _ _ h => G.mem_edgeSet.mpr (φ.symm.map_rel_iff.mpr (H.mem_edgeSet.mp h)))
+      e.1 e.2⟩
+  left_inv := fun e => Subtype.ext (
+    @Sym2.ind V (fun s => Sym2.map φ.symm (Sym2.map φ s) = s)
+      (fun u v => Eq.trans
+        (congrArg (fun a => s(a, φ.symm (φ v))) (φ.symm_apply_apply u))
+        (congrArg (fun b => s(u, b)) (φ.symm_apply_apply v)))
+      e.1)
+  right_inv := fun e => Subtype.ext (
+    @Sym2.ind W (fun s => Sym2.map φ (Sym2.map φ.symm s) = s)
+      (fun u v => Eq.trans
+        (congrArg (fun a => s(a, φ (φ.symm v))) (φ.apply_symm_apply u))
+        (congrArg (fun b => s(u, b)) (φ.apply_symm_apply v)))
+      e.1)
 
 /-- Graph isomorphisms preserve `IsAntimagic` and exact multiplicity `antimagicCount`. -/
 theorem antimagicCount_congr {W : Type*} [DecidableEq V] [DecidableEq W]

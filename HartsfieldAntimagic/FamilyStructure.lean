@@ -14,7 +14,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Tauto
-import HartsfieldAntimagic.RegularDeletion
 
 /-!
 # Structural Invariants, Zero-Modulus Identification, and Prior-Class Exclusion for `{T_k}` and `{T_k'}`
@@ -90,7 +89,53 @@ theorem graftedHoleJumpTree_edgeFinset_card (k : ℕ) [Fintype (graftedHoleJumpT
 /-- The explicit lifted labeling `φ_k` of `T_k` obtained from `ψ_k` on `S(6k, 2, 2)`. -/
 noncomputable def graftedHoleJumpLiftLabeling (k : ℕ) :
     EdgeLabeling (graftedHoleJumpTree k) :=
-  bsaShellLiftLabeling (q := 3 * k + 2) (graftedHoleJump_isEvenChildrenGrafting k)
+  let hpar_inr : ∀ {i : Fin 5} {q : Fin 5 × Bool},
+      graftedHoleJumpParent k i = Sum.inr q → i.1 ≠ 0 ∧ q.1.1 = 0 := fun {i} {q} heq =>
+    if h0 : i.1 = 0 then
+      have e0 : graftedHoleJumpParent k i =
+          Sum.inl (Sum.inl ⟨6 * k, Nat.lt_succ_self (6 * k)⟩) := ite_eq_left h0
+      False.elim (Sum.inl_ne_inr (e0.symm.trans heq))
+    else
+      have s0 : graftedHoleJumpParent k i =
+          (if i.1 = 1 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, false)
+           else if i.1 = 2 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, true)
+           else if i.1 = 3 then Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
+           else Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))) :=
+        ite_eq_right h0
+      if h1 : i.1 = 1 then
+        have e1 : graftedHoleJumpParent k i =
+            Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, false) := s0.trans (ite_eq_left h1)
+        ⟨h0, (congrArg Fin.val (congrArg Prod.fst (Sum.inr.inj (e1.symm.trans heq)))).symm⟩
+      else
+        have s1 : graftedHoleJumpParent k i =
+            (if i.1 = 2 then Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, true)
+             else if i.1 = 3 then Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
+             else Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))) :=
+          s0.trans (ite_eq_right h1)
+        if h2 : i.1 = 2 then
+          have e2 : graftedHoleJumpParent k i =
+              Sum.inr (⟨0, Nat.zero_lt_succ 4⟩, true) := s1.trans (ite_eq_left h2)
+          ⟨h0, (congrArg Fin.val (congrArg Prod.fst (Sum.inr.inj (e2.symm.trans heq)))).symm⟩
+        else
+          have s2 : graftedHoleJumpParent k i =
+              (if i.1 = 3 then Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true))
+               else Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true))) :=
+            s1.trans (ite_eq_right h2)
+          if h3 : i.1 = 3 then
+            have e3 : graftedHoleJumpParent k i =
+                Sum.inl (Sum.inr (⟨0, Nat.zero_lt_succ 1⟩, true)) := s2.trans (ite_eq_left h3)
+            False.elim (Sum.inl_ne_inr (e3.symm.trans heq))
+          else
+            have e4 : graftedHoleJumpParent k i =
+                Sum.inl (Sum.inr (⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 0)⟩, true)) :=
+              s2.trans (ite_eq_right h3)
+            False.elim (Sum.inl_ne_inr (e4.symm.trans heq))
+  bsaShellLiftLabeling (q := 3 * k + 2)
+    ({ loopless_graft := fun _ _ h => (hpar_inr h).1 (hpar_inr h).2
+       no_reverse_edge := fun _ _ h => (hpar_inr h.2).1 (hpar_inr h.1).2
+       adj_iff := fun _ _ => Iff.rfl } :
+      IsEvenChildrenGrafting (holeJumpStar k) (graftedHoleJumpTree k) 5
+        (graftedHoleJumpParent k) (Equiv.refl _))
     (holeJumpBSALabeling k)
 
 /-- The midpoint vertex `x_{3k}` along the long leg of `S(6k, 2, 2)` inside `T_k`. -/
@@ -124,21 +169,27 @@ theorem bsaShellLiftLabeling_vertexSum_inl_zmod {V1 V2 : Type*}
       ((φ (hg.edgeEquiv (Sum.inr (i, false))) + φ (hg.edgeEquiv (Sum.inr (i, true))) : ℕ) :
         ZMod M) = 0 := by
     intro i
-    simp only [φ, bsaShellLiftLabeling, Equiv.symm_apply_apply]
+    dsimp only [φ]
+    rw [bsaShellLiftLabeling_apply_edgeEquiv, bsaShellLiftLabeling_apply_edgeEquiv]
+    dsimp only
     have hi := i.2
-    have hsum : q + (i.1 + 1) + (M - q - (i.1 + 1)) = M := by omega
+    have hsum : q + (i.1 + 1) + (2 * q + 2 * r + 1 - q - (i.1 + 1)) = M := by omega
     rw [hsum, ZMod.natCast_self]
   have hcore_mod : ∀ e1 : T1.edgeSet,
       ((φ (hg.edgeEquiv (Sum.inl e1)) : ℕ) : ZMod M) = (ψ e1 : ZMod M) := by
     intro e1
-    simp only [φ, bsaShellLiftLabeling, Equiv.symm_apply_apply]
+    dsimp only [φ]
+    rw [bsaShellLiftLabeling_apply_edgeEquiv]
+    dsimp only
     have hb := hψ_bounds e1
     split_ifs with hpos
     · have hcast : ((ψ e1).toNat : ℤ) = ψ e1 := Int.toNat_of_nonneg (by omega)
       rw [← Int.cast_natCast, hcast]
-    · have hcast : (((M : ℤ) + ψ e1).toNat : ℤ) = (M : ℤ) + ψ e1 :=
+    · have hcast : (((2 * q + 2 * r + 1 : ℕ) : ℤ) + ψ e1).toNat = ((M : ℤ) + ψ e1).toNat := rfl
+      rw [hcast]
+      have hcast2 : (((M : ℤ) + ψ e1).toNat : ℤ) = (M : ℤ) + ψ e1 :=
         Int.toNat_of_nonneg (by omega)
-      rw [← Int.cast_natCast, hcast, Int.cast_add, Int.cast_natCast, ZMod.natCast_self, zero_add]
+      rw [← Int.cast_natCast, hcast2, Int.cast_add, Int.cast_natCast, ZMod.natCast_self, zero_add]
   have hsplit : vertexSum T φ (Sum.inl v) =
       (∑ e1 : T1.edgeSet, if v ∈ (e1 : Sym2 V1) then φ (hg.edgeEquiv (Sum.inl e1)) else 0) +
       (∑ i : Fin r, ∑ b : Bool,
@@ -1833,16 +1884,24 @@ def ClassLiangWongZhu (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   (G.IsIndepSet {v : V | G.degree v = 2} ∧ G.IsIndepSet {v : V | G.degree v ≠ 2}) ∨
   ((G.induce {v : V | G.degree v = 2}).Connected ∧ ∀ v : V, G.degree v ≠ 2 → Odd (G.degree v))
 
-/-- Row 3 (Lozano–Mora–Seara–Tey 2022): even-degree vertices induce a connected path
+/-- Row 3 (A. Lozano, M. Mora, C. Seara and J. Tey, *Trees whose even-degree vertices induce a
+path are antimagic*, Discuss. Math. Graph Theory 42 (2022), 959–966; arXiv:1905.06595): the
+excluded structural hypothesis is that even-degree vertices induce a connected path
 (in particular, the induced subgraph on even-degree vertices is connected). -/
 def ClassEvenDegInducesPath (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   (G.induce {v : V | Even (G.degree v)}).Connected
 
-/-- Row 4 (Meng 2026): trees of odd order with at most two vertices of degree `2`. -/
+/-- Row 4 (L. Meng, *Trees of odd order with at most two vertices of degree two are
+edge-graceful*, arXiv:2608.23881 (2026), Theorem 2): trees of odd order with at most two
+vertices of degree `2` (formalized here without the tree hypothesis as a broader structural
+superset). -/
 def ClassMengOddAtMostTwoDeg2 (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   Odd (Fintype.card V) ∧ (Finset.univ.filter fun v : V => G.degree v = 2).card ≤ 2
 
-/-- Row 5 (Kuo–Li–Liu 2025): uniform `t`-subdivisions (`t ≥ 0`) of trees with at most one vertex
+/-- Row 5 (K.-N. Kuo, W.-T. Li and Y.-T. Liu, *A generalization of the subdivision of antimagic
+trees with at most one vertex of degree-2*, Involve 18 (2025), no. 5, 821–828,
+doi:10.2140/involve.2025.18.821; publisher abstract read, full text paywalled so no theorem
+number is cited): uniform `t`-subdivisions (`t ≥ 0`) of trees with at most one vertex
 of degree `2`. When `t ≥ 1`, every original edge is subdivided so no two vertices of degree `≥ 3`
 are adjacent; when `t = 0`, at most one vertex has degree `2`. -/
 def ClassKuoLiLiuUniformSubdiv (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
@@ -1860,12 +1919,12 @@ def ClassMoraTeyPendant (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∀ v : V, 3 ≤ G.degree v → ∃ u : V, G.Adj v u ∧ G.degree u = 1
 
 /-- Two disjoint copies of a graph `H` joined by a single edge between `Sum.inl w0` and
-`Sum.inr w0` (Muthukkumar–Rajendran 2025). -/
-def twoCopiesJoined {W : Type*} (H : SimpleGraph W) (w0 : W) : SimpleGraph (W ⊕ W) where
+`Sum.inr w1` (Muthukkumar–Rajendran 2025). -/
+def twoCopiesJoined {W : Type*} (H : SimpleGraph W) (w0 w1 : W) : SimpleGraph (W ⊕ W) where
   Adj x y :=
     Sum.casesOn x
-      (fun u => Sum.casesOn y (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w0))
-      (fun u => Sum.casesOn y (fun v => u = w0 ∧ v = w0) (fun v => H.Adj u v))
+      (fun u => Sum.casesOn y (fun v => H.Adj u v) (fun v => u = w0 ∧ v = w1))
+      (fun u => Sum.casesOn y (fun v => u = w1 ∧ v = w0) (fun v => H.Adj u v))
   symm := ⟨fun x y =>
     Sum.casesOn x
       (fun _ => Sum.casesOn y (fun _ h => H.symm.symm _ _ h) (fun _ h => ⟨h.2, h.1⟩))
@@ -1874,22 +1933,22 @@ def twoCopiesJoined {W : Type*} (H : SimpleGraph W) (w0 : W) : SimpleGraph (W �
     Sum.casesOn x (fun u => H.loopless.irrefl u) (fun u => H.loopless.irrefl u)⟩
 
 instance instDecidableRelTwoCopiesJoined {W : Type*} [DecidableEq W] (H : SimpleGraph W)
-    [DecidableRel H.Adj] (w0 : W) : DecidableRel (twoCopiesJoined H w0).Adj :=
+    [DecidableRel H.Adj] (w0 w1 : W) : DecidableRel (twoCopiesJoined H w0 w1).Adj :=
   fun x y =>
     Sum.casesOn x
       (fun u => Sum.casesOn y
         (fun v => inferInstanceAs (Decidable (H.Adj u v)))
-        (fun v => inferInstanceAs (Decidable (u = w0 ∧ v = w0))))
+        (fun v => inferInstanceAs (Decidable (u = w0 ∧ v = w1))))
       (fun u => Sum.casesOn y
-        (fun v => inferInstanceAs (Decidable (u = w0 ∧ v = w0)))
+        (fun v => inferInstanceAs (Decidable (u = w1 ∧ v = w0)))
         (fun v => inferInstanceAs (Decidable (H.Adj u v))))
 
 theorem twoCopiesJoined_degree_inl {W : Type*} [Fintype W] [DecidableEq W] (H : SimpleGraph W)
-    [DecidableRel H.Adj] (w0 u : W) :
-    (twoCopiesJoined H w0).degree (Sum.inl u) = H.degree u + if u = w0 then 1 else 0 := by
+    [DecidableRel H.Adj] (w0 w1 u : W) :
+    (twoCopiesJoined H w0 w1).degree (Sum.inl u) = H.degree u + if u = w0 then 1 else 0 := by
   rw [← SimpleGraph.card_neighborFinset_eq_degree, ← SimpleGraph.card_neighborFinset_eq_degree]
-  have hset : (twoCopiesJoined H w0).neighborFinset (Sum.inl u) =
-      if u = w0 then insert (Sum.inr w0) ((H.neighborFinset u).image Sum.inl)
+  have hset : (twoCopiesJoined H w0 w1).neighborFinset (Sum.inl u) =
+      if u = w0 then insert (Sum.inr w1) ((H.neighborFinset u).image Sum.inl)
       else (H.neighborFinset u).image Sum.inl := by
     ext x
     rw [SimpleGraph.mem_neighborFinset]
@@ -1904,11 +1963,11 @@ theorem twoCopiesJoined_degree_inl {W : Type*} [Fintype W] [DecidableEq W] (H : 
   · rw [Finset.card_image_of_injective _ Sum.inl_injective, add_zero]
 
 theorem twoCopiesJoined_degree_inr {W : Type*} [Fintype W] [DecidableEq W] (H : SimpleGraph W)
-    [DecidableRel H.Adj] (w0 u : W) :
-    (twoCopiesJoined H w0).degree (Sum.inr u) = H.degree u + if u = w0 then 1 else 0 := by
+    [DecidableRel H.Adj] (w0 w1 u : W) :
+    (twoCopiesJoined H w0 w1).degree (Sum.inr u) = H.degree u + if u = w1 then 1 else 0 := by
   rw [← SimpleGraph.card_neighborFinset_eq_degree, ← SimpleGraph.card_neighborFinset_eq_degree]
-  have hset : (twoCopiesJoined H w0).neighborFinset (Sum.inr u) =
-      if u = w0 then insert (Sum.inl w0) ((H.neighborFinset u).image Sum.inr)
+  have hset : (twoCopiesJoined H w0 w1).neighborFinset (Sum.inr u) =
+      if u = w1 then insert (Sum.inl w0) ((H.neighborFinset u).image Sum.inr)
       else (H.neighborFinset u).image Sum.inr := by
     ext x
     rw [SimpleGraph.mem_neighborFinset]
@@ -1922,11 +1981,15 @@ theorem twoCopiesJoined_degree_inr {W : Type*} [Fintype W] [DecidableEq W] (H : 
       Finset.card_image_of_injective _ Sum.inr_injective]
   · rw [Finset.card_image_of_injective _ Sum.inr_injective, add_zero]
 
-/-- Row 8 (Muthukkumar–Rajendran 2025): two copies of a tree joined by an edge at vertices of
-maximum degree. -/
+/-- Row 8 (S. Muthukkumar and K. Rajendran, *Generation of anti-magic graphs*, International
+Journal of Analysis and Applications 23 (2025), 30, doi:10.28924/2291-8639-23-2025-30,
+Definition 3.2 and Theorem 3.1): two disjoint copies of a finite graph `H` joined by a single
+edge `(w0, w1)`. Every tree `T̂` produced by Muthukkumar–Rajendran Definition 3.2 (two copies
+of an antimagic tree `T` joined at their anti-magic maximum vertex `û`) lies in this class
+with `H = T` and `w0 = w1 = û`. -/
 def ClassMuthukkumarRajendran (G : SimpleGraph V) : Prop :=
-  ∃ (W : Type) (_ : Fintype W) (_ : DecidableEq W) (H : SimpleGraph W) (_ : DecidableRel H.Adj)
-    (w0 : W), (∀ w : W, H.degree w ≤ H.degree w0) ∧ Nonempty (G ≃g twoCopiesJoined H w0)
+  ∃ (W : Type) (_ : Fintype W) (H : SimpleGraph W) (w0 w1 : W),
+    Nonempty (G ≃g twoCopiesJoined H w0 w1)
 
 /-- Row 9 (Li–Wang 2022): trees of diameter `4` or `5`. -/
 def ClassDiameterFourOrFive (G : SimpleGraph V) : Prop :=
@@ -1956,59 +2019,674 @@ theorem iso_degree_eq {W : Type*} [Fintype W] [DecidableEq W]
   rw [himg, Finset.card_map]
 
 omit [DecidableEq V] in
-/-- Helper: if `G` has maximum degree `3` and at least `3` vertices of degree `3`, then `G`
-cannot be isomorphic to two copies of a graph `H` joined at maximum-degree vertices. -/
-theorem not_classMuthukkumarRajendran_of_maxDeg3_manyDeg3
-    {G : SimpleGraph V} [DecidableRel G.Adj]
-    (hmax : ∀ v : V, G.degree v ≤ 3)
-    (hdeg3 : 3 ≤ (Finset.univ.filter fun v : V => G.degree v = 3).card) :
+/-- Any graph of odd order fails `ClassMuthukkumarRajendran`, since `W ⊕ W` has even order
+`2 * Fintype.card W`. -/
+theorem not_classMuthukkumarRajendran_of_odd_card
+    {G : SimpleGraph V} (hodd : Odd (Fintype.card V)) :
     ¬ClassMuthukkumarRajendran G := by
-  rintro ⟨W, _, _, H, _, w0, hw0_max, ⟨φ⟩⟩
-  -- In twoCopiesJoined H w0, the joined vertex `inl w0` has degree `H.degree w0 + 1 ≤ 3`
-  have hle_join : H.degree w0 + 1 ≤ 3 := by
-    have h1 := hmax (φ.symm (Sum.inl w0))
-    have h2 : (twoCopiesJoined H w0).degree (Sum.inl w0) = G.degree (φ.symm (Sum.inl w0)) := by
-      have := iso_degree_eq φ (φ.symm (Sum.inl w0))
-      rwa [RelIso.apply_symm_apply] at this
-    rw [twoCopiesJoined_degree_inl] at h2
-    simp only [↓reduceIte] at h2
-    omega
-  -- Hence every vertex of `twoCopiesJoined H w0` other than `inl w0` and `inr w0` has degree ≤ 2!
-  have hsub : (Finset.univ.filter fun x : W ⊕ W => (twoCopiesJoined H w0).degree x = 3) ⊆
-      {Sum.inl w0, Sum.inr w0} := by
-    intro x hx
-    have hdx : (twoCopiesJoined H w0).degree x = 3 := (Finset.mem_filter.mp hx).2
-    simp only [Finset.mem_insert, Finset.mem_singleton]
-    cases x with
-    | inl u =>
-      rw [twoCopiesJoined_degree_inl] at hdx
-      have hdu := hw0_max u
-      by_cases hu : u = w0
-      · exact Or.inl (congrArg Sum.inl hu)
-      · simp [hu] at hdx; omega
-    | inr u =>
-      rw [twoCopiesJoined_degree_inr] at hdx
-      have hdu := hw0_max u
-      by_cases hu : u = w0
-      · exact Or.inr (congrArg Sum.inr hu)
-      · simp [hu] at hdx; omega
-  have hcard_two : (Finset.univ.filter fun x : W ⊕ W => (twoCopiesJoined H w0).degree x = 3).card ≤ 2 :=
-    (Finset.card_le_card hsub).trans (Finset.card_le_two)
-  -- Transport count along φ
-  have hcard_eq : (Finset.univ.filter fun v : V => G.degree v = 3).card =
-      (Finset.univ.filter fun x : W ⊕ W => (twoCopiesJoined H w0).degree x = 3).card := by
-    refine Finset.card_bij (fun v _ => φ v) ?_ ?_ ?_
-    · intro v hv
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hv ⊢
-      rw [iso_degree_eq φ v, hv]
-    · intro a _ b _ hab; exact φ.injective hab
-    · intro x hx
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
-      refine ⟨φ.symm x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, RelIso.apply_symm_apply φ x⟩
-      have h2 := iso_degree_eq φ (φ.symm x)
-      rw [RelIso.apply_symm_apply] at h2
-      omega
+  rintro ⟨W, _, H, w0, w1, ⟨φ⟩⟩
+  have hcard : Fintype.card V = 2 * Fintype.card W := by
+    rw [Fintype.card_congr φ.toEquiv, Fintype.card_sum, two_mul]
+  rcases hodd with ⟨m, hm⟩
   omega
+
+/-- Spine coordinate `0..6k` on `T_k'`: off-spine vertices take the coordinate of their
+attachment point along the long leg `x_0, …, x_{6k}`. -/
+def graftedHoleJumpExtSpinePos (k : ℕ) : Option (GraftedHoleJumpVert k) → ℕ
+  | none => 3 * k
+  | some (Sum.inl (Sum.inl i)) => i.1
+  | some (Sum.inl (Sum.inr _)) => 0
+  | some (Sum.inr (⟨0, _⟩, _)) => 6 * k
+  | some (Sum.inr (⟨1, _⟩, _)) => 6 * k
+  | some (Sum.inr (⟨2, _⟩, _)) => 6 * k
+  | some (Sum.inr (⟨3, _⟩, _)) => 0
+  | some (Sum.inr (⟨4, _⟩, _)) => 0
+
+/-- Every vertex `v` of `T_k'` is linked to its spine base `x_{spinePos v}` by a short path
+along which `spinePos` is constant; hence any `Bool`-coloring `isL` constant on all
+constant-`spinePos` edges satisfies `isL v = isL (x_{spinePos v})`. -/
+private theorem graftedHoleJumpExt_eq_spineBase_of_const {k : ℕ} (hk : 1 ≤ k)
+    (isL : Option (GraftedHoleJumpVert k) → Bool)
+    (hconst : ∀ u v : Option (GraftedHoleJumpVert k),
+      (graftedHoleJumpExtTree k).Adj u v →
+      graftedHoleJumpExtSpinePos k u = graftedHoleJumpExtSpinePos k v →
+      isL u = isL v)
+    (v : Option (GraftedHoleJumpVert k)) :
+    isL v = isL (some (Sum.inl (Sum.inl
+      ⟨graftedHoleJumpExtSpinePos k v, by
+        rcases v with _ | ((i | ⟨b, f⟩) | ⟨i, f⟩)
+        · dsimp [graftedHoleJumpExtSpinePos]; omega
+        · exact i.2
+        · dsimp [graftedHoleJumpExtSpinePos]; omega
+        · fin_cases i <;> (dsimp [graftedHoleJumpExtSpinePos]; omega)⟩))) := by
+  rcases v with _ | ((i | ⟨b, f⟩) | ⟨i, f⟩)
+  · apply hconst
+    · change (leafExtendGraph (graftedHoleJumpTree k) (graftedHoleJumpZeroVertex k)).Adj
+        none (some (graftedHoleJumpZeroVertex k))
+      simp [leafExtendGraph]
+    · rfl
+  · rfl
+  · cases f with
+    | false =>
+      apply hconst
+      · exact Or.inl ⟨Sum.inr (b, false), Sum.inl ⟨0, by omega⟩, rfl, rfl, rfl⟩
+      · rfl
+    | true =>
+      have h1 : isL (some (Sum.inl (Sum.inr (b, true)))) =
+          isL (some (Sum.inl (Sum.inr (b, false)))) := by
+        apply hconst
+        · exact Or.inl ⟨Sum.inr (b, true), Sum.inr (b, false), rfl, rfl, rfl⟩
+        · rfl
+      have h2 : isL (some (Sum.inl (Sum.inr (b, false)))) =
+          isL (some (Sum.inl (Sum.inl ⟨0, by omega⟩))) := by
+        apply hconst
+        · exact Or.inl ⟨Sum.inr (b, false), Sum.inl ⟨0, by omega⟩, rfl, rfl, rfl⟩
+        · rfl
+      exact h1.trans h2
+  · fin_cases i
+    · apply hconst
+      · exact Or.inr ⟨(⟨0, by omega⟩, f), Or.inr ⟨rfl, rfl⟩⟩
+      · rfl
+    · have h1 : isL (some (Sum.inr (⟨1, by omega⟩, f))) =
+          isL (some (Sum.inr (⟨0, by omega⟩, false))) := by
+        apply hconst
+        · exact Or.inr ⟨(⟨1, by omega⟩, f), Or.inr ⟨rfl, rfl⟩⟩
+        · rfl
+      have h2 : isL (some (Sum.inr (⟨0, by omega⟩, false))) =
+          isL (some (Sum.inl (Sum.inl ⟨6 * k, by omega⟩))) := by
+        apply hconst
+        · exact Or.inr ⟨(⟨0, by omega⟩, false), Or.inr ⟨rfl, rfl⟩⟩
+        · rfl
+      exact h1.trans h2
+    · have h1 : isL (some (Sum.inr (⟨2, by omega⟩, f))) =
+          isL (some (Sum.inr (⟨0, by omega⟩, true))) := by
+        apply hconst
+        · exact Or.inr ⟨(⟨2, by omega⟩, f), Or.inr ⟨rfl, rfl⟩⟩
+        · rfl
+      have h2 : isL (some (Sum.inr (⟨0, by omega⟩, true))) =
+          isL (some (Sum.inl (Sum.inl ⟨6 * k, by omega⟩))) := by
+        apply hconst
+        · exact Or.inr ⟨(⟨0, by omega⟩, true), Or.inr ⟨rfl, rfl⟩⟩
+        · rfl
+      exact h1.trans h2
+    · have h1 : isL (some (Sum.inr (⟨3, by omega⟩, f))) =
+          isL (some (Sum.inl (Sum.inr (⟨0, by omega⟩, true)))) := by
+        apply hconst
+        · exact Or.inr ⟨(⟨3, by omega⟩, f), Or.inr ⟨rfl, rfl⟩⟩
+        · rfl
+      have h2 : isL (some (Sum.inl (Sum.inr (⟨0, by omega⟩, true)))) =
+          isL (some (Sum.inl (Sum.inr (⟨0, by omega⟩, false)))) := by
+        apply hconst
+        · exact Or.inl ⟨Sum.inr (⟨0, by omega⟩, true), Sum.inr (⟨0, by omega⟩, false), rfl, rfl, rfl⟩
+        · rfl
+      have h3 : isL (some (Sum.inl (Sum.inr (⟨0, by omega⟩, false)))) =
+          isL (some (Sum.inl (Sum.inl ⟨0, by omega⟩))) := by
+        apply hconst
+        · exact Or.inl ⟨Sum.inr (⟨0, by omega⟩, false), Sum.inl ⟨0, by omega⟩, rfl, rfl, rfl⟩
+        · rfl
+      exact h1.trans (h2.trans h3)
+    · have h1 : isL (some (Sum.inr (⟨4, by omega⟩, f))) =
+          isL (some (Sum.inl (Sum.inr (⟨1, by omega⟩, true)))) := by
+        apply hconst
+        · exact Or.inr ⟨(⟨4, by omega⟩, f), Or.inr ⟨rfl, rfl⟩⟩
+        · rfl
+      have h2 : isL (some (Sum.inl (Sum.inr (⟨1, by omega⟩, true)))) =
+          isL (some (Sum.inl (Sum.inr (⟨1, by omega⟩, false)))) := by
+        apply hconst
+        · exact Or.inl ⟨Sum.inr (⟨1, by omega⟩, true), Sum.inr (⟨1, by omega⟩, false), rfl, rfl, rfl⟩
+        · rfl
+      have h3 : isL (some (Sum.inl (Sum.inr (⟨1, by omega⟩, false)))) =
+          isL (some (Sum.inl (Sum.inl ⟨0, by omega⟩))) := by
+        apply hconst
+        · exact Or.inl ⟨Sum.inr (⟨1, by omega⟩, false), Sum.inl ⟨0, by omega⟩, rfl, rfl, rfl⟩
+        · rfl
+      exact h1.trans (h2.trans h3)
+
+/-- For any `k ≥ 1`, every fiber `{v | spinePos v = p}` of `T_k'` has size at most `9`. -/
+private theorem graftedHoleJumpExtSpinePos_fiber_le {k : ℕ} (hk : 1 ≤ k) (p : ℕ) :
+    (Finset.univ.filter fun v : Option (GraftedHoleJumpVert k) =>
+      graftedHoleJumpExtSpinePos k v = p).card ≤ 9 := by
+  rw [card_filter_option, card_filter_sum, card_filter_sum]
+  have h1 : (Finset.univ.filter fun i : Fin (6 * k + 1) =>
+      graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inl i))) = p).card ≤ 1 := by
+    by_cases hp : p < 6 * k + 1
+    · have hsub : (Finset.univ.filter fun i : Fin (6 * k + 1) =>
+          graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inl i))) = p) ⊆ {⟨p, hp⟩} := by
+        intro i hi
+        have hi' : i.1 = p := (Finset.mem_filter.mp hi).2
+        exact Finset.mem_singleton.mpr (Fin.ext hi')
+      exact (Finset.card_le_card hsub).trans (by simp)
+    · have hempty : (Finset.univ.filter fun i : Fin (6 * k + 1) =>
+          graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inl i))) = p).card = 0 := by
+        rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+        intro i _; dsimp only [graftedHoleJumpExtSpinePos]; omega
+      omega
+  by_cases hp0 : p = 0
+  · subst hp0
+    have hnone : ¬(graftedHoleJumpExtSpinePos k none = 0) := by
+      dsimp [graftedHoleJumpExtSpinePos]; omega
+    have hshort : (Finset.univ.filter fun q : Fin 2 × Bool =>
+        graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inr q))) = 0).card = 4 := by
+      have heq : (Finset.univ.filter fun q : Fin 2 × Bool =>
+          graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inr q))) = 0) = Finset.univ := by
+        ext q; simp [graftedHoleJumpExtSpinePos]
+      rw [heq]; decide
+    have hgraft : (Finset.univ.filter fun q : Fin 5 × Bool =>
+        graftedHoleJumpExtSpinePos k (some (Sum.inr q)) = 0).card = 4 := by
+      have heq : (Finset.univ.filter fun q : Fin 5 × Bool =>
+          graftedHoleJumpExtSpinePos k (some (Sum.inr q)) = 0) =
+          Finset.univ.filter fun q : Fin 5 × Bool => q.1.1 = 3 ∨ q.1.1 = 4 := by
+        ext ⟨i, f⟩
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        fin_cases i <;> dsimp only [graftedHoleJumpExtSpinePos] <;>
+          first | exact iff_of_true rfl (by omega) | exact iff_of_false (by omega) (by omega)
+      rw [heq]; decide
+    simp only [hnone, ↓reduceIte, zero_add, hshort, hgraft]
+    omega
+  · have hshort : (Finset.univ.filter fun q : Fin 2 × Bool =>
+        graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inr q))) = p).card = 0 := by
+      rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+      intro q _; dsimp only [graftedHoleJumpExtSpinePos]; exact Ne.symm hp0
+    have hgraft : (Finset.univ.filter fun q : Fin 5 × Bool =>
+        graftedHoleJumpExtSpinePos k (some (Sum.inr q)) = p).card ≤ 6 := by
+      have hsub : (Finset.univ.filter fun q : Fin 5 × Bool =>
+          graftedHoleJumpExtSpinePos k (some (Sum.inr q)) = p) ⊆
+          Finset.univ.filter fun q : Fin 5 × Bool => q.1.1 < 3 := by
+        intro ⟨i, f⟩ hq
+        have hq' : graftedHoleJumpExtSpinePos k (some (Sum.inr (i, f))) = p :=
+          (Finset.mem_filter.mp hq).2
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        fin_cases i
+        · dsimp only; omega
+        · dsimp only; omega
+        · dsimp only; omega
+        · exfalso; exact hp0 hq'.symm
+        · exfalso; exact hp0 hq'.symm
+      exact (Finset.card_le_card hsub).trans (by decide)
+    rw [hshort, add_zero]
+    split_ifs <;> omega
+
+/-- Exact prefix count `{v | spinePos v ≤ j}` in `T_k'` for any `j < 6 * k`. -/
+private theorem graftedHoleJumpExtSpinePos_le_card {k j : ℕ} (_hk : 1 ≤ k) (hj : j < 6 * k) :
+    (Finset.univ.filter fun v : Option (GraftedHoleJumpVert k) =>
+      graftedHoleJumpExtSpinePos k v ≤ j).card =
+      9 + j + if 3 * k ≤ j then 1 else 0 := by
+  rw [card_filter_option, card_filter_sum, card_filter_sum]
+  have h1 : (Finset.univ.filter fun i : Fin (6 * k + 1) =>
+      graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inl i))) ≤ j).card = j + 1 := by
+    have hbij : (Finset.univ.filter fun i : Fin (6 * k + 1) =>
+        graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inl i))) ≤ j).card =
+        (Finset.univ : Finset (Fin (j + 1))).card := by
+      refine Finset.card_bij (fun i hi => ⟨i.1, by
+          have hi' : i.1 ≤ j := (Finset.mem_filter.mp hi).2
+          omega⟩) ?_ ?_ ?_
+      · intro _ _; exact Finset.mem_univ _
+      · intro a _ b _ hab; exact Fin.ext (congrArg (Fin.val (n := j + 1)) hab)
+      · intro m _
+        refine ⟨⟨m.1, by omega⟩, ?_, Fin.ext rfl⟩
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, Nat.le_of_lt_succ m.2⟩
+    rw [hbij, Finset.card_fin]
+  have hshort : (Finset.univ.filter fun q : Fin 2 × Bool =>
+      graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inr q))) ≤ j).card = 4 := by
+    have heq : (Finset.univ.filter fun q : Fin 2 × Bool =>
+        graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inr q))) ≤ j) = Finset.univ := by
+      ext q; simp [graftedHoleJumpExtSpinePos]
+    rw [heq]; decide
+  have hgraft : (Finset.univ.filter fun q : Fin 5 × Bool =>
+      graftedHoleJumpExtSpinePos k (some (Sum.inr q)) ≤ j).card = 4 := by
+    have heq : (Finset.univ.filter fun q : Fin 5 × Bool =>
+        graftedHoleJumpExtSpinePos k (some (Sum.inr q)) ≤ j) =
+        Finset.univ.filter fun q : Fin 5 × Bool => q.1.1 = 3 ∨ q.1.1 = 4 := by
+      ext ⟨i, f⟩
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      fin_cases i <;> dsimp only [graftedHoleJumpExtSpinePos] <;>
+        first | exact iff_of_true (Nat.zero_le j) (by omega) | exact iff_of_false (by omega) (by omega)
+    rw [heq]; decide
+  rw [h1, hshort, hgraft]
+  dsimp only [graftedHoleJumpExtSpinePos]
+  by_cases h3k : 3 * k ≤ j <;> simp [h3k] <;> omega
+
+/-- Every edge `{u, v}` of `T_k'` with `spinePos u ≠ spinePos v` is a spine edge `{x_j, x_{j+1}}`. -/
+private theorem graftedHoleJumpExt_adj_spinePos_ne {k : ℕ}
+    {u v : Option (GraftedHoleJumpVert k)}
+    (hadj : (graftedHoleJumpExtTree k).Adj u v)
+    (hne : graftedHoleJumpExtSpinePos k u ≠ graftedHoleJumpExtSpinePos k v) :
+    ∃ (i m : Fin (6 * k + 1)),
+      u = some (Sum.inl (Sum.inl i)) ∧ v = some (Sum.inl (Sum.inl m)) ∧
+      (i.1 + 1 = m.1 ∨ m.1 + 1 = i.1) := by
+  cases u with
+  | none =>
+    cases v with
+    | none => exact False.elim hadj
+    | some w =>
+      have hw : w = graftedHoleJumpZeroVertex k := hadj
+      subst hw
+      exact False.elim (hne rfl)
+  | some w1 =>
+    cases v with
+    | none =>
+      have hw : w1 = graftedHoleJumpZeroVertex k := hadj
+      subst hw
+      exact False.elim (hne rfl)
+    | some w2 =>
+      rcases hadj with ⟨a, b, rfl, rfl, hab⟩ | ⟨⟨j, f⟩, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
+      · cases a with
+        | inl i =>
+          cases b with
+          | inl m => exact ⟨i, m, rfl, rfl, hab⟩
+          | inr q =>
+            rcases q with ⟨_, b0⟩
+            cases b0
+            · have hi0 : i.1 = 0 := hab
+              exact False.elim (hne (by simp [graftedHoleJumpExtSpinePos, hi0]))
+            · exact False.elim hab
+        | inr p =>
+          rcases p with ⟨b1, f1⟩
+          cases b with
+          | inl m =>
+            cases f1
+            · have hm0 : m.1 = 0 := hab
+              exact False.elim (hne (by simp [graftedHoleJumpExtSpinePos, hm0]))
+            · exact False.elim hab
+          | inr q =>
+            exact False.elim (hne rfl)
+      · fin_cases j <;> cases f <;>
+          exact False.elim (hne (by simp [graftedHoleJumpParent, graftedHoleJumpExtSpinePos]))
+      · fin_cases j <;> cases f <;>
+          exact False.elim (hne (by simp [graftedHoleJumpParent, graftedHoleJumpExtSpinePos]))
+
+/-- For every `k ≥ 1`, the even-order tree `T_k'` fails the faithful Muthukkumar–Rajendran
+structural superset `ClassMuthukkumarRajendran`: any bridge splitting `T_k'` into two equal halves
+of order `3k + 8` must be the unique balanced edge `{x_{3k-1}, x_{3k}}`, whose two sides are
+non-isomorphic because the `x_{6k}`-side contains adjacent degree-3 vertices (`x_{6k}` and
+`(0, false)`) whereas the `x_0`-side has no adjacent vertices of degree `≥ 3`. -/
+theorem graftedHoleJumpExtTree_not_classMuthukkumarRajendran (k : ℕ) (hk : 1 ≤ k) :
+    ¬ClassMuthukkumarRajendran (graftedHoleJumpExtTree k) := by
+  rintro ⟨W, _, H, w0, w1, ⟨φ⟩⟩
+  classical
+  let G := graftedHoleJumpExtTree k
+  let isL : Option (GraftedHoleJumpVert k) → Bool := fun v => (φ v).isLeft
+  let a : Option (GraftedHoleJumpVert k) := φ.symm (Sum.inl w0)
+  let b : Option (GraftedHoleJumpVert k) := φ.symm (Sum.inr w1)
+  have hcardV : Fintype.card (Option (GraftedHoleJumpVert k)) = 6 * k + 16 := by
+    rw [Fintype.card_option, graftedHoleJumpVert_card]
+  have hcardW : Fintype.card W = 3 * k + 8 := by
+    have h := Fintype.card_congr φ.toEquiv
+    rw [hcardV, Fintype.card_sum] at h
+    omega
+  have hcard_side : ∀ c : Bool,
+      (Finset.univ.filter fun v : Option (GraftedHoleJumpVert k) => isL v = c).card =
+        3 * k + 8 := by
+    intro c
+    have hbij : (Finset.univ.filter fun v : Option (GraftedHoleJumpVert k) => isL v = c).card =
+        (Finset.univ.filter fun x : W ⊕ W => x.isLeft = c).card := by
+      refine Finset.card_bij (fun v _ => φ v) ?_ ?_ ?_
+      · intro v hv
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, isL] at hv ⊢
+        exact hv
+      · intro u _ v _ huv; exact φ.injective huv
+      · intro x hx
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
+        refine ⟨φ.symm x, ?_, RelIso.apply_symm_apply φ x⟩
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, isL, RelIso.apply_symm_apply]
+        exact hx
+    rw [hbij, card_filter_sum]
+    cases c <;> simp [hcardW]
+  have hab_adj : G.Adj a b := by
+    rw [← φ.map_rel_iff]
+    simp only [a, b, RelIso.apply_symm_apply]
+    exact ⟨rfl, rfl⟩
+  have hisL_a : isL a = true := by simp [isL, a]
+  have hisL_b : isL b = false := by simp [isL, b]
+  have hcut : ∀ u v : Option (GraftedHoleJumpVert k),
+      G.Adj u v → ¬((u = a ∧ v = b) ∨ (u = b ∧ v = a)) → isL u = isL v := by
+    intro u v huv hne
+    have h2 : (twoCopiesJoined H w0 w1).Adj (φ u) (φ v) := (φ.map_rel_iff).mpr huv
+    cases hu : φ u with
+    | inl x =>
+      cases hv : φ v with
+      | inl y => simp [isL, hu, hv]
+      | inr y =>
+        rw [hu, hv] at h2
+        rcases h2 with ⟨rfl, rfl⟩
+        exfalso
+        apply hne
+        left
+        exact ⟨φ.injective (by simp [hu, a]), φ.injective (by simp [hv, b])⟩
+    | inr x =>
+      cases hv : φ v with
+      | inl y =>
+        rw [hu, hv] at h2
+        rcases h2 with ⟨rfl, rfl⟩
+        exfalso
+        apply hne
+        right
+        exact ⟨φ.injective (by simp [hu, b]), φ.injective (by simp [hv, a])⟩
+      | inr y => simp [isL, hu, hv]
+  have hpos_ne : graftedHoleJumpExtSpinePos k a ≠ graftedHoleJumpExtSpinePos k b := by
+    intro hpeq
+    let p := graftedHoleJumpExtSpinePos k a
+    have hspine_const : ∀ t : ℕ, (ht : t < 6 * k + 1) →
+        isL (some (Sum.inl (Sum.inl ⟨t, ht⟩))) =
+          isL (some (Sum.inl (Sum.inl ⟨0, by omega⟩))) := by
+      intro t
+      induction t with
+      | zero => intro _; rfl
+      | succ t ih =>
+        intro ht
+        have hstep : isL (some (Sum.inl (Sum.inl ⟨t + 1, ht⟩))) =
+            isL (some (Sum.inl (Sum.inl ⟨t, by omega⟩))) := by
+          apply hcut
+          · exact Or.inl ⟨Sum.inl ⟨t + 1, ht⟩, Sum.inl ⟨t, by omega⟩, rfl, rfl, Or.inr rfl⟩
+          · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+            · have hp1 : t + 1 = graftedHoleJumpExtSpinePos k a :=
+                congrArg (graftedHoleJumpExtSpinePos k) h1
+              have hp2 : t = graftedHoleJumpExtSpinePos k b :=
+                congrArg (graftedHoleJumpExtSpinePos k) h2
+              omega
+            · have hp1 : t + 1 = graftedHoleJumpExtSpinePos k b :=
+                congrArg (graftedHoleJumpExtSpinePos k) h1
+              have hp2 : t = graftedHoleJumpExtSpinePos k a :=
+                congrArg (graftedHoleJumpExtSpinePos k) h2
+              omega
+        exact hstep.trans (ih (by omega))
+    let c := isL (some (Sum.inl (Sum.inl ⟨0, by omega⟩)))
+    have hoff : ∀ v : Option (GraftedHoleJumpVert k),
+        graftedHoleJumpExtSpinePos k v ≠ p → isL v = c := by
+      intro v hvp
+      let isL' : Option (GraftedHoleJumpVert k) → Bool :=
+        fun w => if graftedHoleJumpExtSpinePos k w = p then c else isL w
+      have hconst' : ∀ u w : Option (GraftedHoleJumpVert k),
+          G.Adj u w →
+          graftedHoleJumpExtSpinePos k u = graftedHoleJumpExtSpinePos k w →
+          isL' u = isL' w := by
+        intro u w huw hp_uw
+        by_cases hup : graftedHoleJumpExtSpinePos k u = p
+        · simp [isL', hup, ← hp_uw]
+        · have hwp : graftedHoleJumpExtSpinePos k w ≠ p := by omega
+          simp only [isL', hup, hwp, ↓reduceIte]
+          apply hcut u w huw
+          rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+          · exact hup rfl
+          · exact hup hpeq.symm
+      have hv_eq := graftedHoleJumpExt_eq_spineBase_of_const hk isL' hconst' v
+      have hbase_ne : graftedHoleJumpExtSpinePos k (some (Sum.inl (Sum.inl
+          ⟨graftedHoleJumpExtSpinePos k v, by
+            rcases v with _ | ((i | ⟨b0, f0⟩) | ⟨i, f0⟩)
+            · dsimp [graftedHoleJumpExtSpinePos]; omega
+            · exact i.2
+            · dsimp [graftedHoleJumpExtSpinePos]; omega
+            · fin_cases i <;> (dsimp [graftedHoleJumpExtSpinePos]; omega)⟩))) ≠ p := by
+        simpa [graftedHoleJumpExtSpinePos] using hvp
+      simp only [isL', hvp, hbase_ne, ↓reduceIte] at hv_eq
+      exact hv_eq.trans (hspine_const _ _)
+    have hsub : (Finset.univ.filter fun v : Option (GraftedHoleJumpVert k) => isL v = !c) ⊆
+        (Finset.univ.filter fun v : Option (GraftedHoleJumpVert k) =>
+          graftedHoleJumpExtSpinePos k v = p) := by
+      intro v hv
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hv ⊢
+      by_contra hvp
+      have hvc := hoff v hvp
+      rw [hvc] at hv
+      cases c <;> simp at hv
+    have hle := (Finset.card_le_card hsub).trans (graftedHoleJumpExtSpinePos_fiber_le hk p)
+    rw [hcard_side (!c)] at hle
+    omega
+  obtain ⟨ia, ib, ha_eq, hb_eq, hab_step⟩ := graftedHoleJumpExt_adj_spinePos_ne hab_adj hpos_ne
+  let j : ℕ := min ia.1 ib.1
+  have hj_lt : j < 6 * k := by
+    have hia := ia.2; have hib := ib.2; dsimp [j]; rcases hab_step with h | h <;> omega
+  have hab_pair : (ia.1 = j ∧ ib.1 = j + 1) ∨ (ia.1 = j + 1 ∧ ib.1 = j) := by
+    dsimp [j]; rcases hab_step with h | h <;> omega
+  have hconst_off : ∀ u v : Option (GraftedHoleJumpVert k),
+      G.Adj u v →
+      graftedHoleJumpExtSpinePos k u = graftedHoleJumpExtSpinePos k v →
+      isL u = isL v := by
+    intro u v huv hpeq
+    apply hcut u v huv
+    rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+    · exact hpos_ne hpeq
+    · exact hpos_ne hpeq.symm
+  let c0 := isL (some (Sum.inl (Sum.inl ⟨0, by omega⟩)))
+  have hspine_le : ∀ t : ℕ, (ht : t < 6 * k + 1) → t ≤ j →
+      isL (some (Sum.inl (Sum.inl ⟨t, ht⟩))) = c0 := by
+    intro t
+    induction t with
+    | zero => intro _ _; rfl
+    | succ t ih =>
+      intro ht hle
+      have hstep : isL (some (Sum.inl (Sum.inl ⟨t + 1, ht⟩))) =
+          isL (some (Sum.inl (Sum.inl ⟨t, by omega⟩))) := by
+        apply hcut
+        · exact Or.inl ⟨Sum.inl ⟨t + 1, ht⟩, Sum.inl ⟨t, by omega⟩, rfl, rfl, Or.inr rfl⟩
+        · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+          · rw [ha_eq] at h1; rw [hb_eq] at h2
+            have e1 : t + 1 = ia.1 := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj (Option.some.inj h1)))
+            have e2 : t = ib.1 := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj (Option.some.inj h2)))
+            omega
+          · rw [hb_eq] at h1; rw [ha_eq] at h2
+            have e1 : t + 1 = ib.1 := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj (Option.some.inj h1)))
+            have e2 : t = ia.1 := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj (Option.some.inj h2)))
+            omega
+      exact hstep.trans (ih (by omega) (by omega))
+  have hflip : isL (some (Sum.inl (Sum.inl ⟨j + 1, by omega⟩))) = !c0 := by
+    have hxj : isL (some (Sum.inl (Sum.inl ⟨j, by omega⟩))) = c0 := hspine_le j (by omega) le_rfl
+    rcases hab_pair with ⟨hia, hib⟩ | ⟨hia, hib⟩
+    · have ha' : a = some (Sum.inl (Sum.inl ⟨j, by omega⟩)) := by
+        rw [ha_eq]; congr 3; exact Fin.ext hia
+      have hb' : b = some (Sum.inl (Sum.inl ⟨j + 1, by omega⟩)) := by
+        rw [hb_eq]; congr 3; exact Fin.ext hib
+      rw [← ha'] at hxj; rw [← hb']
+      rw [hisL_a] at hxj; rw [hisL_b, ← hxj]; rfl
+    · have ha' : a = some (Sum.inl (Sum.inl ⟨j + 1, by omega⟩)) := by
+        rw [ha_eq]; congr 3; exact Fin.ext hia
+      have hb' : b = some (Sum.inl (Sum.inl ⟨j, by omega⟩)) := by
+        rw [hb_eq]; congr 3; exact Fin.ext hib
+      rw [← hb'] at hxj; rw [← ha']
+      rw [hisL_b] at hxj; rw [hisL_a, ← hxj]; rfl
+  have hspine_gt : ∀ t : ℕ, (ht : t < 6 * k + 1) → j < t →
+      isL (some (Sum.inl (Sum.inl ⟨t, ht⟩))) = !c0 := by
+    intro t
+    induction t with
+    | zero => intro _ hlt; omega
+    | succ t ih =>
+      intro ht hlt
+      by_cases htj : t = j
+      · subst htj; exact hflip
+      · have hstep : isL (some (Sum.inl (Sum.inl ⟨t + 1, ht⟩))) =
+            isL (some (Sum.inl (Sum.inl ⟨t, by omega⟩))) := by
+          apply hcut
+          · exact Or.inl ⟨Sum.inl ⟨t + 1, ht⟩, Sum.inl ⟨t, by omega⟩, rfl, rfl, Or.inr rfl⟩
+          · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+            · rw [ha_eq] at h1; rw [hb_eq] at h2
+              have e1 : t + 1 = ia.1 := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj (Option.some.inj h1)))
+              have e2 : t = ib.1 := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj (Option.some.inj h2)))
+              omega
+            · rw [hb_eq] at h1; rw [ha_eq] at h2
+              have e1 : t + 1 = ib.1 := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj (Option.some.inj h1)))
+              have e2 : t = ia.1 := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj (Option.some.inj h2)))
+              omega
+        exact hstep.trans (ih (by omega) (by omega))
+  have hisL_iff : ∀ v : Option (GraftedHoleJumpVert k),
+      isL v = c0 ↔ graftedHoleJumpExtSpinePos k v ≤ j := by
+    intro v
+    rw [graftedHoleJumpExt_eq_spineBase_of_const hk isL hconst_off v]
+    by_cases hle : graftedHoleJumpExtSpinePos k v ≤ j
+    · exact iff_of_true (hspine_le _ _ hle) hle
+    · have hne : (!c0) ≠ c0 := by cases c0 <;> decide
+      exact iff_of_false (by rw [hspine_gt _ _ (by omega)]; exact hne) hle
+  have hj_eq : j = 3 * k - 1 := by
+    have hfeq : (Finset.univ.filter fun v : Option (GraftedHoleJumpVert k) => isL v = c0) =
+        (Finset.univ.filter fun v : Option (GraftedHoleJumpVert k) =>
+          graftedHoleJumpExtSpinePos k v ≤ j) := by
+      ext v; simp [hisL_iff]
+    have hc := hcard_side c0
+    rw [hfeq, graftedHoleJumpExtSpinePos_le_card hk hj_lt] at hc
+    split_ifs at hc <;> omega
+  let β : Option (GraftedHoleJumpVert k) → Option (GraftedHoleJumpVert k) :=
+    fun v => φ.symm (Sum.swap (φ v))
+  have hβ_inj : Function.Injective β :=
+    φ.symm.injective.comp ((Equiv.sumComm W W).injective.comp φ.injective)
+  have hβ_isL : ∀ v, isL (β v) = !isL v := by
+    intro v
+    simp only [isL, β, RelIso.apply_symm_apply]
+    cases φ v <;> rfl
+  have hβ_adj : ∀ u v, isL u = isL v → G.Adj u v → G.Adj (β u) (β v) := by
+    intro u v hside huv
+    have h2 : (twoCopiesJoined H w0 w1).Adj (φ u) (φ v) := (φ.map_rel_iff).mpr huv
+    rw [← φ.map_rel_iff]
+    simp only [β, RelIso.apply_symm_apply]
+    cases hu : φ u with
+    | inl x =>
+      cases hv : φ v with
+      | inl y =>
+        rw [hu, hv] at h2
+        exact h2
+      | inr y =>
+        simp [isL, hu, hv] at hside
+    | inr x =>
+      cases hv : φ v with
+      | inl y =>
+        simp [isL, hu, hv] at hside
+      | inr y =>
+        rw [hu, hv] at h2
+        exact h2
+  let u1 : Option (GraftedHoleJumpVert k) := some (Sum.inl (Sum.inl ⟨6 * k, by omega⟩))
+  let u2 : Option (GraftedHoleJumpVert k) := some (Sum.inr (⟨0, by omega⟩, false))
+  let n1 : Option (GraftedHoleJumpVert k) := some (Sum.inl (Sum.inl ⟨6 * k - 1, by omega⟩))
+  let n2 : Option (GraftedHoleJumpVert k) := some (Sum.inr (⟨0, by omega⟩, false))
+  let n3 : Option (GraftedHoleJumpVert k) := some (Sum.inr (⟨0, by omega⟩, true))
+  let m1 : Option (GraftedHoleJumpVert k) := some (Sum.inl (Sum.inl ⟨6 * k, by omega⟩))
+  let m2 : Option (GraftedHoleJumpVert k) := some (Sum.inr (⟨1, by omega⟩, false))
+  let m3 : Option (GraftedHoleJumpVert k) := some (Sum.inr (⟨1, by omega⟩, true))
+  have hR : ∀ v : Option (GraftedHoleJumpVert k),
+      j < graftedHoleJumpExtSpinePos k v → isL v = !c0 := by
+    intro v hgt
+    have hnot : isL v ≠ c0 := by intro h; exact absurd ((hisL_iff v).mp h) (by omega)
+    cases h : isL v <;> cases hc : c0 <;> simp_all
+  have hu1_R : isL u1 = !c0 := hR u1 (by dsimp [u1, graftedHoleJumpExtSpinePos]; omega)
+  have hu2_R : isL u2 = !c0 := hR u2 (by dsimp [u2, graftedHoleJumpExtSpinePos]; omega)
+  have hn1_R : isL n1 = !c0 := hR n1 (by dsimp [n1, graftedHoleJumpExtSpinePos]; omega)
+  have hn2_R : isL n2 = !c0 := hR n2 (by dsimp [n2, graftedHoleJumpExtSpinePos]; omega)
+  have hn3_R : isL n3 = !c0 := hR n3 (by dsimp [n3, graftedHoleJumpExtSpinePos]; omega)
+  have hm1_R : isL m1 = !c0 := hR m1 (by dsimp [m1, graftedHoleJumpExtSpinePos]; omega)
+  have hm2_R : isL m2 = !c0 := hR m2 (by dsimp [m2, graftedHoleJumpExtSpinePos]; omega)
+  have hm3_R : isL m3 = !c0 := hR m3 (by dsimp [m3, graftedHoleJumpExtSpinePos]; omega)
+  have hu12_adj : G.Adj u1 u2 := Or.inr ⟨(⟨0, by omega⟩, false), Or.inl ⟨rfl, rfl⟩⟩
+  have hu1_n1 : G.Adj u1 n1 :=
+    Or.inl ⟨Sum.inl ⟨6 * k, by omega⟩, Sum.inl ⟨6 * k - 1, by omega⟩, rfl, rfl,
+      Or.inr (by dsimp only; omega)⟩
+  have hu1_n2 : G.Adj u1 n2 := hu12_adj
+  have hu1_n3 : G.Adj u1 n3 := Or.inr ⟨(⟨0, by omega⟩, true), Or.inl ⟨rfl, rfl⟩⟩
+  have hu2_m1 : G.Adj u2 m1 := Or.inr ⟨(⟨0, by omega⟩, false), Or.inr ⟨rfl, rfl⟩⟩
+  have hu2_m2 : G.Adj u2 m2 := Or.inr ⟨(⟨1, by omega⟩, false), Or.inl ⟨rfl, rfl⟩⟩
+  have hu2_m3 : G.Adj u2 m3 := Or.inr ⟨(⟨1, by omega⟩, true), Or.inl ⟨rfl, rfl⟩⟩
+  let v1 := β u1
+  let v2 := β u2
+  have hv1_le : graftedHoleJumpExtSpinePos k v1 ≤ j :=
+    (hisL_iff v1).mp (by simp [v1, hβ_isL, hu1_R])
+  have hv2_le : graftedHoleJumpExtSpinePos k v2 ≤ j :=
+    (hisL_iff v2).mp (by simp [v2, hβ_isL, hu2_R])
+  have hv12_adj : G.Adj v1 v2 := hβ_adj u1 u2 (hu1_R.trans hu2_R.symm) hu12_adj
+  have hdeg_ge3 : ∀ (u w1 w2 w3 : Option (GraftedHoleJumpVert k)),
+      isL u = !c0 → isL w1 = !c0 → isL w2 = !c0 → isL w3 = !c0 →
+      G.Adj u w1 → G.Adj u w2 → G.Adj u w3 →
+      w1 ≠ w2 → w1 ≠ w3 → w2 ≠ w3 →
+      3 ≤ (graftedHoleJumpExtTree k).degree (β u) := by
+    intro u w1 w2 w3 hu hw1 hw2 hw3 ha1 ha2 ha3 h12 h13 h23
+    rw [← SimpleGraph.card_neighborFinset_eq_degree]
+    have hsub : ({β w1, β w2, β w3} : Finset _) ⊆ (graftedHoleJumpExtTree k).neighborFinset (β u) := by
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rw [SimpleGraph.mem_neighborFinset]
+      rcases hx with rfl | rfl | rfl
+      · exact hβ_adj u w1 (hu.trans hw1.symm) ha1
+      · exact hβ_adj u w2 (hu.trans hw2.symm) ha2
+      · exact hβ_adj u w3 (hu.trans hw3.symm) ha3
+    have hcard3 : ({β w1, β w2, β w3} : Finset _).card = 3 := by
+      rw [Finset.card_insert_of_notMem, Finset.card_pair]
+      · exact fun h => h23 (hβ_inj h)
+      · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+        exact ⟨fun h => h12 (hβ_inj h), fun h => h13 (hβ_inj h)⟩
+    have := Finset.card_le_card hsub
+    omega
+  have hv1_deg : 3 ≤ (graftedHoleJumpExtTree k).degree v1 :=
+    hdeg_ge3 u1 n1 n2 n3 hu1_R hn1_R hn2_R hn3_R hu1_n1 hu1_n2 hu1_n3
+      (by simp [n1, n2]) (by simp [n1, n3]) (by simp [n2, n3])
+  have hv2_deg : 3 ≤ (graftedHoleJumpExtTree k).degree v2 :=
+    hdeg_ge3 u2 m1 m2 m3 hu2_R hm1_R hm2_R hm3_R hu2_m1 hu2_m2 hu2_m3
+      (by simp [m1, m2]) (by simp [m1, m3]) (by simp [m2, m3])
+  have hdeg3_left : ∀ v : Option (GraftedHoleJumpVert k),
+      graftedHoleJumpExtSpinePos k v ≤ j →
+      3 ≤ (graftedHoleJumpExtTree k).degree v →
+      v = some (Sum.inl (Sum.inl ⟨0, by omega⟩)) ∨
+        v = some (Sum.inl (Sum.inr (⟨0, by omega⟩, true))) ∨
+        v = some (Sum.inl (Sum.inr (⟨1, by omega⟩, true))) := by
+    intro v hvle hvdeg
+    have hdeg := graftedHoleJumpTree_degree k hk
+    rcases v with _ | ((i | ⟨b0, f0⟩) | ⟨i, f0⟩)
+    · rw [graftedHoleJumpExtTree_degree_none] at hvdeg; omega
+    · dsimp [graftedHoleJumpExtSpinePos] at hvle
+      rw [graftedHoleJumpExtTree_degree_some, hdeg] at hvdeg
+      have hnz : (Sum.inl (Sum.inl i) : GraftedHoleJumpVert k) ≠ graftedHoleJumpZeroVertex k := by
+        intro h; have := congrArg Fin.val (Sum.inl.inj (Sum.inl.inj h)); dsimp at this; omega
+      simp only [hnz, ↓reduceIte, add_zero] at hvdeg
+      split_ifs at hvdeg with hi
+      · rcases hi with hi0 | hi6
+        · left; congr 3; exact Fin.ext hi0
+        · omega
+      · omega
+    · rw [graftedHoleJumpExtTree_degree_some, hdeg] at hvdeg
+      have hnz : (Sum.inl (Sum.inr (b0, f0)) : GraftedHoleJumpVert k) ≠ graftedHoleJumpZeroVertex k := by
+        simp [graftedHoleJumpZeroVertex]
+      simp only [hnz, ↓reduceIte, add_zero] at hvdeg
+      cases f0 with
+      | false => dsimp only at hvdeg; omega
+      | true =>
+        fin_cases b0
+        · right; left; rfl
+        · right; right; rfl
+    · dsimp [graftedHoleJumpExtSpinePos] at hvle
+      rw [graftedHoleJumpExtTree_degree_some, hdeg] at hvdeg
+      have hnz : (Sum.inr (i, f0) : GraftedHoleJumpVert k) ≠ graftedHoleJumpZeroVertex k := by
+        simp [graftedHoleJumpZeroVertex]
+      simp only [hnz, ↓reduceIte, add_zero] at hvdeg
+      fin_cases i
+      · dsimp [graftedHoleJumpExtSpinePos] at hvle; omega
+      · simp at hvdeg
+      · simp at hvdeg
+      · simp at hvdeg
+      · simp at hvdeg
+  have h1 := hdeg3_left v1 hv1_le hv1_deg
+  have h2 := hdeg3_left v2 hv2_le hv2_deg
+  rcases h1 with h1 | h1 | h1 <;> rcases h2 with h2 | h2 | h2 <;> rw [h1, h2] at hv12_adj
+  · exact G.loopless.irrefl _ hv12_adj
+  · rcases hv12_adj with ⟨_, _, h1', h2', hab⟩ | ⟨⟨idx, f⟩, ⟨_, h2'⟩ | ⟨_, h2'⟩⟩
+    · cases Sum.inl.inj h1'; cases Sum.inl.inj h2'; exact hab
+    · cases h2'
+    · cases h2'
+  · rcases hv12_adj with ⟨_, _, h1', h2', hab⟩ | ⟨⟨idx, f⟩, ⟨_, h2'⟩ | ⟨_, h2'⟩⟩
+    · cases Sum.inl.inj h1'; cases Sum.inl.inj h2'; exact hab
+    · cases h2'
+    · cases h2'
+  · rcases hv12_adj with ⟨_, _, h1', h2', hab⟩ | ⟨⟨idx, f⟩, ⟨_, h2'⟩ | ⟨_, h2'⟩⟩
+    · cases Sum.inl.inj h1'; cases Sum.inl.inj h2'; exact hab
+    · cases h2'
+    · cases h2'
+  · exact G.loopless.irrefl _ hv12_adj
+  · rcases hv12_adj with ⟨_, _, h1', h2', hab⟩ | ⟨⟨idx, f⟩, ⟨_, h2'⟩ | ⟨_, h2'⟩⟩
+    · cases Sum.inl.inj h1'; cases Sum.inl.inj h2'; exact hab
+    · cases h2'
+    · cases h2'
+  · rcases hv12_adj with ⟨_, _, h1', h2', hab⟩ | ⟨⟨idx, f⟩, ⟨_, h2'⟩ | ⟨_, h2'⟩⟩
+    · cases Sum.inl.inj h1'; cases Sum.inl.inj h2'; exact hab
+    · cases h2'
+    · cases h2'
+  · rcases hv12_adj with ⟨_, _, h1', h2', hab⟩ | ⟨⟨idx, f⟩, ⟨_, h2'⟩ | ⟨_, h2'⟩⟩
+    · cases Sum.inl.inj h1'; cases Sum.inl.inj h2'; exact hab
+    · cases h2'
+    · cases h2'
+  · exact G.loopless.irrefl _ hv12_adj
 
 /-- Corollary `cor:outside` for `T_k`: for every `k ≥ 1`, `T_k` satisfies NONE of the ten
 published antimagic tree classes in Table `tab:classes`. -/
@@ -2059,7 +2737,8 @@ theorem graftedHoleJumpTree_outside_all_classes (k : ℕ) (hk : 1 ≤ k) :
   · intro hmt
     rcases hmt (Sum.inl (Sum.inl ⟨0, by omega⟩)) (by omega) with ⟨w, hadj, hleaf⟩
     exact hcnoleaf w hadj hleaf
-  · exact not_classMuthukkumarRajendran_of_maxDeg3_manyDeg3 hmax (by omega)
+  · exact not_classMuthukkumarRajendran_of_odd_card
+      ⟨3 * k + 7, by rw [graftedHoleJumpVert_card]; omega⟩
   · unfold ClassDiameterFourOrFive; omega
   · rintro (hle2 | hle1)
     · rcases hhas3 with ⟨v, hv⟩; have := hle2 v; omega
@@ -2124,7 +2803,7 @@ theorem graftedHoleJumpExtTree_outside_all_classes (k : ℕ) (hk : 1 ≤ k) :
   · intro hmt
     rcases hmt (some (Sum.inl (Sum.inl ⟨0, by omega⟩))) (by omega) with ⟨w, hadj, hleaf⟩
     exact hcnoleaf w hadj hleaf
-  · exact not_classMuthukkumarRajendran_of_maxDeg3_manyDeg3 hmax (by omega)
+  · exact graftedHoleJumpExtTree_not_classMuthukkumarRajendran k hk
   · unfold ClassDiameterFourOrFive; omega
   · rintro (hle2 | hle1)
     · rcases hhas3 with ⟨v, hv⟩; have := hle2 v; omega

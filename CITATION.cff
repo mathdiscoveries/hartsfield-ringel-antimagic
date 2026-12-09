@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 title: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2) (Lean 4 Formalization)"
-abstract: "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24 numbered paper statements (1,420 axiom-audited declarations, 25 compared headline theorems, zero sorry, zero native_decide, standard axioms only). The general Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+abstract: "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24 numbered paper statements in full (31 compared headline theorems proved in Solution.lean; 1,449 declarations explicitly listed in HartsfieldAntimagic/Verify.lean axiom-checked with zero sorry, zero native_decide, standard axioms only). The general Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

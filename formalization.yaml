@@ -5,15 +5,16 @@ project:
   name: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
   description: >-
     Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, all 6
-    of 6 abstract claims, and all 24 of 24 numbered preprint claims (1,420 audited declarations,
-    25 compared theorems, zero sorry, zero native_decide, standard axioms only). Proves the
-    regular-graph antimagic deletion identity A(G) = sum A(G - e) and cycle corollary
-    A(C_n) = n A(P_n); proves across all finite trees of order 4 <= n <= 10 that P_n uniquely
-    minimizes A(T) and K_{1, n-1} uniquely attains (n - 1)!; proves exact path counts A(P_4)..A(P_10)
-    and A(G) >= 2 for connected graphs of order 3..6; proves the grafted-tree infinite families T_k
-    and T_k' outside 10 prior tree classes; and proves the Combinatorial Nullstellensatz criteria.
-    The general Hartsfield-Ringel conjecture stays open. Unrefereed AI-assisted work directed by
-    Tyler B. Hughes. Companion paper and verification archive:
+    of 6 abstract claims, and all 24 of 24 numbered preprint statements in full (31 compared
+    theorems; 1,449 declarations explicitly listed in HartsfieldAntimagic/Verify.lean
+    axiom-checked). Proves the regular-graph antimagic deletion identity A(G) = sum A(G - e) and
+    cycle corollary A(C_n) = n A(P_n); proves across all finite trees of order 4 <= n <= 10 that
+    P_n uniquely minimizes A(T) and K_{1, n-1} uniquely attains (n - 1)!; proves exact path counts
+    A(P_4)..A(P_10) and A(G) >= 2 for connected graphs of order 3..6; proves modular shell lifting,
+    the explicit labeling psi_k of S(6k, 2, 2), and the grafted-tree infinite families T_k and T_k'
+    outside 10 prior tree classes; and proves the Combinatorial Nullstellensatz criteria including
+    sign-reversing automorphism vanishing. The general Hartsfield-Ringel conjecture stays open.
+    Unrefereed work produced with AI systems. Companion paper and verification archive:
     https://mathdiscoveries.org/results/hartsfield-ringel-antimagic.
   authors:
     - "Tyler B. Hughes"
@@ -35,10 +36,11 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion Draft 2 preprint. All 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24
-      numbered claims are proved unconditionally in pure-kernel Lean 4.35 + Mathlib (1,420 audited
-      declarations, 25 headline theorems compared in Challenge.lean / Solution.lean). The general
-      Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+      Companion version 2 preprint. All 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24
+      numbered claims are proved unconditionally in pure-kernel Lean 4.35 + Mathlib (31 headline
+      theorems compared; 1,449 declarations explicitly listed in HartsfieldAntimagic/Verify.lean
+      axiom-checked). The general
+      Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof.
   - title: "On edge-graceful and super-edge-graceful graphs"
     authors:
       - "John Mitchem"
@@ -70,7 +72,37 @@ sources:
     location: "Discussiones Mathematicae Graph Theory 42 (2022), 959-966 (arXiv:1905.06595)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:1905.06595). Zero-sum mod (m+1) tree labeling class excluded for T_k and T_k'."
+    note: "Read in full (arXiv:1905.06595); Discuss. Math. Graph Theory 42 (2022), 959-966. The excluded structural hypothesis is that the even-degree vertices induce a connected subgraph (a path), which fails for T_k and T_k'; the exclusion concerns this hypothesis, not antimagic or modular labelability of these trees."
+  - title: "Trees of odd order with at most two vertices of degree two are edge-graceful"
+    authors:
+      - "Lingsen Meng"
+    id: "https://arxiv.org/abs/2608.23881"
+    type: paper
+    location: "arXiv:2608.23881 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:2608.23881v1). Theorem 2 proves every odd-order tree with at most two degree-2 vertices is edge-graceful and hence antimagic; ClassMengOddAtMostTwoDeg2 formalizes the broader structural superset without the tree hypothesis."
+  - title: "A generalization of the subdivision of antimagic trees with at most one vertex of degree-2"
+    authors:
+      - "Kuo-Nan Kuo"
+      - "Wei-Tian Li"
+      - "Yu-Ting Liu"
+    id: "https://doi.org/10.2140/involve.2025.18.821"
+    type: paper
+    location: "Involve 18 (2025), no. 5, 821-828"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Publisher abstract read; the full text is paywalled and was not read, so no theorem number is cited. Cited as background prior antimagic tree class compared and excluded for T_k and T_k' via ClassKuoLiLiuUniformSubdiv in FamilyStructure.lean."
+  - title: "Generation of anti-magic graphs"
+    authors:
+      - "S. Muthukkumar"
+      - "K. Rajendran"
+    id: "https://doi.org/10.28924/2291-8639-23-2025-30"
+    type: paper
+    location: "International Journal of Analysis and Applications 23 (2025), 30"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (doi:10.28924/2291-8639-23-2025-30). Definition 3.2 and Theorem 3.1 join two copies of an antimagic tree at their anti-magic maximum vertices; ClassMuthukkumarRajendran formalizes the strictly broader structural superset of two disjoint copies of any finite graph joined by a single edge."
   - title: "On zero-sum partitions and anti-magic trees"
     authors:
       - "Gil Kaplan"
@@ -93,15 +125,6 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Cited in BSAShellLifting.lean and excluded as a prior antimagic tree class for T_k and T_k'."
-  - title: "Anti-magic graphs via the combinatorial Nullstellensatz"
-    authors:
-      - "Dan Hefetz"
-    id: "https://mathscinet.ams.org/mathscinet-getitem?mr=2174979"
-    type: paper
-    location: "Journal of Graph Theory 50 (2005), 263-272"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Cited in NullstellensatzObstructions.lean for the Combinatorial Nullstellensatz box-coefficient criterion (docstring cites Theorem 2.1 [to check]; primary PDF unread)."
   - title: "Inside-out polytopes"
     authors:
       - "Matthias Beck"
@@ -112,57 +135,26 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Cited in RegularDeletion.lean for geometric context on antimagic labeling counts."
-  - title: "Trees of odd order with at most two vertices of degree two are edge-graceful"
-    authors:
-      - "L. Meng"
-    id: "https://arxiv.org/abs/2608.23881"
-    type: paper
-    location: "https://arxiv.org/abs/2608.23881"
-    relationship: background
-    author_endorsement: n/a
-    note: "Meng (2026, arXiv:2608.23881, Theorem 2; cited in HartsfieldAntimagic/FamilyStructure.lean) establishes edge-gracefulness for odd-order trees with at most two degree-2 vertices."
-  - title: "A generalization of the subdivision of antimagic trees with at most one vertex of degree-2"
-    authors:
-      - "K.-N. Kuo"
-      - "W.-T. Li"
-      - "Y.-T. Liu"
-    id: "https://doi.org/10.2140/involve.2025.18.821"
-    type: paper
-    location: "https://doi.org/10.2140/involve.2025.18.821"
-    relationship: background
-    author_endorsement: n/a
-    note: "Kuo, Li, and Liu (2025), Involve 18(5), 821-835 (DOI 10.2140/involve.2025.18.821; cited in HartsfieldAntimagic/FamilyStructure.lean; publisher abstract consulted, full text paywalled)."
-  - title: "Generation of anti-magic graphs"
-    authors:
-      - "S. Muthukkumar"
-      - "K. Rajendran"
-    id: "https://doi.org/10.28924/2291-8639-23-2025-30"
-    type: paper
-    location: "https://doi.org/10.28924/2291-8639-23-2025-30"
-    relationship: background
-    author_endorsement: n/a
-    note: "Muthukkumar and Rajendran (2025), Int. J. Anal. Appl. 23, 30 (DOI 10.28924/2291-8639-23-2025-30; cited in HartsfieldAntimagic/FamilyStructure.lean) study joining copies of antimagic trees at maximum-sum vertices."
-  - title: "Antimagic labelings of forests"
-    authors:
-      - "J. Sierra"
-      - "D. D.-F. Liu"
-      - "J. Toy"
-    id: "https://arxiv.org/abs/2307.16836"
-    type: paper
-    location: "https://arxiv.org/abs/2307.16836"
-    relationship: background
-    author_endorsement: n/a
-    note: "Sierra, Liu, and Toy (2023, arXiv:2307.16836) treat antimagic labelings of forests and trees with at most one vertex of degree 2."
 
 related_formalizations: []
 
 status:
   scope: >-
-    All 26 compared theorems in comparator.json and all 1,420 public declarations in
-    HartsfieldAntimagic.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
-    zero sorry, zero native_decide, zero external certificates, and only standard axioms
-    [propext, Classical.choice, Quot.sound]. sorry_count does not count the sorry bodies of the
-    statements in Challenge.lean, which Solution.lean proves. The general Hartsfield-Ringel
+    The HartsfieldAntimagic library and Solution.lean, which proves all 31 compared theorems
+    listed in comparator.json, compile under leanprover/lean4:v4.35.0 with Mathlib. The 1,449
+    declarations explicitly listed in HartsfieldAntimagic/Verify.lean and
+    HartsfieldAntimagic/VerifyDraft2.lean (mostly public theorems and lemmas, together with
+    selected definitions such as EdgeLabeling, vertexSum and antimagicCount; not every public
+    definition is listed) were checked with #print axioms: zero sorry, zero
+    native_decide, zero external certificates, and only the standard axioms [propext,
+    Classical.choice, Quot.sound]. Challenge.lean intentionally states the compared theorems
+    with sorry placeholders, as the Palomar Comparator interface requires; sorry_count excludes
+    those placeholders, which Solution.lean proves. Comparator checks Solution.lean against
+    Challenge.lean when the package is replayed after submission. All 24 numbered paper
+    statements (every theorem, proposition, lemma, and corollary in the companion preprint) are
+    covered in full by the 31 Comparator-selected theorems; auxiliary unnumbered proof internals
+    such as the Vandermonde antisymmetrization identity, Example ex:F, and the concrete unicyclic
+    table entries are proved in the full library. The general Hartsfield-Ringel
     antimagic conjecture (including for arbitrary trees) remains open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -172,27 +164,23 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison after submission; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel; Palomar Comparator replays the package after submission."
   spend_usd: "not tracked"
-  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) performed local mechanical proof checking, and the package is prepared for Palomar Comparator replay after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 24 numbered paper statements; blind cross-family statement-fidelity audits graded 22 statements exact and 2 strictly stronger (prop:small (b) proves A(G) >= 2 for all 141 connected graphs on 3 <= n <= 6 vertices; cor:outside refutes relaxed predicates implied by all 10 listed prior tree classes). The general Hartsfield-Ringel conjecture stays open."
+  divergences: "None on the 24 numbered paper statements; statement-fidelity audits graded 22 statements exact and 2 strictly stronger (prop:small (b) proves A(G) >= 2 for all 141 connected graphs on 3 <= n <= 6 vertices; cor:outside refutes relaxed predicates implied by all 10 listed prior tree classes). The general Hartsfield-Ringel conjecture stays open."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
-  notes: >-
-    All 24 numbered paper statements passed independent cross-family statement-fidelity audits
-    and axiom verification in HartsfieldAntimagic/VerifyDraft2.lean (1,420/1,420 declarations).
-    No human mathematician has yet refereed the proof.
+  status: unchecked
+  reviewers: []
+  notes: "Locally checked via HartsfieldAntimagic/VerifyDraft2.lean, which checks the 1,449 declarations it explicitly lists (zero sorry, zero native_decide, standard axioms only); the 31 compared theorems are packaged for Palomar Comparator, which checks Solution.lean against Challenge.lean after submission. No separate automated or human review is claimed beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "HartsfieldAntimagic"
@@ -252,6 +240,11 @@ alignment:
       module: "Solution"
       status: proved
       note: "Proposition prop:small combined."
+    - source: "Theorem (Modular shell lifting on a BSA core yields a Z_{2q+2r+1}-antimagic labeling)"
+      lean: "HartsfieldAntimagic.bsa_modular_shell_lifting"
+      module: "Solution"
+      status: proved
+      note: "Theorem thm:lift."
     - source: "Corollary (Even-children grafting of any BSA core is antimagic)"
       lean: "HartsfieldAntimagic.bsa_grafted_isAntimagic"
       module: "Solution"
@@ -272,21 +265,36 @@ alignment:
       module: "Solution"
       status: proved
       note: "Proposition prop:star."
+    - source: "Lemma (Exact signed vertex sums of psi_k along the long leg of S(6k, 2, 2), including zero at x_{3k})"
+      lean: "HartsfieldAntimagic.holeJump_sum_leg0"
+      module: "Solution"
+      status: proved
+      note: "Lemma lem:leg."
+    - source: "Lemma (Exact signed vertex sums of psi_k on the four short-leg vertices of S(6k, 2, 2))"
+      lean: "HartsfieldAntimagic.holeJump_sum_short"
+      module: "Solution"
+      status: proved
+      note: "Short-leg sums supporting Proposition prop:hole."
+    - source: "Proposition (Explicit labeling psi_k is a BSA labeling of S(6k, 2, 2) with parameter 3k + 2)"
+      lean: "HartsfieldAntimagic.holeJumpStar_isBSALabeling"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:hole (explicit labeling)."
     - source: "Proposition (Spiders S(6k, 2, 2) are BSA cores with parameter 3k + 2)"
       lean: "HartsfieldAntimagic.holeJumpStar_isBSACore"
       module: "Solution"
       status: proved
-      note: "Proposition prop:hole."
-    - source: "Lemma (Parent map for grafted tree T_k avoids self-loops)"
-      lean: "HartsfieldAntimagic.graftedHoleJumpParent_loopless"
-      module: "Solution"
-      status: proved
-      note: "Looplessness guard for graftedHoleJumpTree."
+      note: "Proposition prop:hole (BSA core corollary)."
     - source: "Main Result 3 (Trees T_k of order 6k + 15 and one-leaf extensions of order 6k + 16 are antimagic)"
       lean: "HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic"
       module: "Solution"
       status: proved
       note: "Theorem thm:family."
+    - source: "Proposition (Midpoint x_{3k} is the unique vertex of T_k with lifted sum divisible by 6k + 15)"
+      lean: "HartsfieldAntimagic.graftedHoleJump_zero_mod_unique"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:zero (part 1)."
     - source: "Proposition (Explicit leaf extension T_k' at x_{3k} is an antimagic tree of order 6k + 16)"
       lean: "HartsfieldAntimagic.graftedHoleJumpExtTree_isAntimagic"
       module: "Solution"
@@ -302,7 +310,7 @@ alignment:
       module: "Solution"
       status: proved
       note: "Corollary cor:outside."
-    - source: "Proposition (Hefetz degree gap Gamma(n, m) <= 0 iff n <= m)"
+    - source: "Proposition (CN degree gap Gamma(n, m) <= 0 iff n <= m)"
       lean: "HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff"
       module: "Solution"
       status: proved
@@ -322,6 +330,11 @@ alignment:
       module: "Solution"
       status: proved
       note: "Proposition prop:cn."
+    - source: "Proposition (Sign-reversing automorphism forces vanishing box coefficient)"
+      lean: "HartsfieldAntimagic.hefetzBoxCoeff_eq_zero_of_signReversingAut"
+      module: "Solution"
+      status: proved
+      note: "Proposition prop:aut."
     - source: "Corollary (Even cycles C_{2k} have vanishing box coefficient)"
       lean: "HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero"
       module: "Solution"

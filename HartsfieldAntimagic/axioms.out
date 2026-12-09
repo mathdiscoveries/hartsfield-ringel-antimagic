@@ -1,0 +1,2307 @@
+@HartsfieldAntimagic.EdgeLabeling : {V : Type u_1} → SimpleGraph V → Type u_1
+@HartsfieldAntimagic.IsBijectiveEdgeLabeling : {V : Type u_1} →
+  (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → HartsfieldAntimagic.EdgeLabeling G → Prop
+@HartsfieldAntimagic.vertexSum : {V : Type u_1} →
+  [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → HartsfieldAntimagic.EdgeLabeling G → V → ℕ
+@HartsfieldAntimagic.IsAntimagicLabeling : {V : Type u_1} →
+  [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → HartsfieldAntimagic.EdgeLabeling G → Prop
+@HartsfieldAntimagic.IsAntimagic : {V : Type u_1} → [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → Prop
+@HartsfieldAntimagic.IsModAntimagicLabeling : {V : Type u_1} →
+  [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → HartsfieldAntimagic.EdgeLabeling G → Prop
+@HartsfieldAntimagic.antimagicCount : {V : Type u_1} → [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → ℕ
+@HartsfieldAntimagic.IsModAntimagicLabeling.isAntimagicLabeling : ∀ {V : Type u_1} [inst : DecidableEq V]
+  (G : SimpleGraph V) [inst_1 : Fintype ↑G.edgeSet] {f : HartsfieldAntimagic.EdgeLabeling G},
+  HartsfieldAntimagic.IsModAntimagicLabeling G f → HartsfieldAntimagic.IsAntimagicLabeling G f
+@HartsfieldAntimagic.isBijectiveEdgeLabeling_iff_mapsTo_and_injective : ∀ {V : Type u_1} (G : SimpleGraph V)
+  [inst : Fintype ↑G.edgeSet] (f : HartsfieldAntimagic.EdgeLabeling G),
+  HartsfieldAntimagic.IsBijectiveEdgeLabeling G f ↔
+    (∀ (e : ↑G.edgeSet), f e ∈ Finset.Icc 1 G.edgeFinset.card) ∧ Function.Injective f
+@HartsfieldAntimagic.vertexSum_eq_sum_incidenceFinset : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (f : HartsfieldAntimagic.EdgeLabeling G) (v : V),
+  HartsfieldAntimagic.vertexSum G f v = ∑ e ∈ (G.incidenceFinset v).attach, f ⟨↑e, ⋯⟩
+@HartsfieldAntimagic.vertexSum_const_one : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (v : V), HartsfieldAntimagic.vertexSum G (fun x => 1) v = G.degree v
+@HartsfieldAntimagic.vertexSum_eq_sum_neighborFinset : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (f : HartsfieldAntimagic.EdgeLabeling G) (v : V),
+  HartsfieldAntimagic.vertexSum G f v = ∑ w ∈ (G.neighborFinset v).attach, f ⟨s(v, ↑w), ⋯⟩
+@HartsfieldAntimagic.bijectiveLabelingEquivPerm : {V : Type u_1} →
+  (G : SimpleGraph V) →
+    [inst : Fintype ↑G.edgeSet] →
+      { f // HartsfieldAntimagic.IsBijectiveEdgeLabeling G f } ≃ (↑G.edgeSet ≃ Fin G.edgeFinset.card)
+@HartsfieldAntimagic.finite_bijectiveEdgeLabeling : ∀ {V : Type u_1} (G : SimpleGraph V) [inst : Fintype ↑G.edgeSet],
+  Finite { f // HartsfieldAntimagic.IsBijectiveEdgeLabeling G f }
+@HartsfieldAntimagic.finite_antimagicLabeling : ∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V)
+  [inst_1 : Fintype ↑G.edgeSet], Finite { f // HartsfieldAntimagic.IsAntimagicLabeling G f }
+@HartsfieldAntimagic.antimagicLabelingEquivPerm : {V : Type u_1} →
+  [inst : DecidableEq V] →
+    (G : SimpleGraph V) →
+      [inst_1 : Fintype ↑G.edgeSet] →
+        { f // HartsfieldAntimagic.IsAntimagicLabeling G f } ≃
+          { σ // Function.Injective fun v => ∑ e, if v ∈ ↑e then ↑(σ e) + 1 else 0 }
+@HartsfieldAntimagic.card_bijectiveEdgeLabeling : ∀ {V : Type u_1} (G : SimpleGraph V) [inst : Fintype ↑G.edgeSet],
+  Nat.card { f // HartsfieldAntimagic.IsBijectiveEdgeLabeling G f } = G.edgeFinset.card.factorial
+@HartsfieldAntimagic.antimagicCount_le_factorial : ∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V)
+  [inst_1 : Fintype ↑G.edgeSet], HartsfieldAntimagic.antimagicCount G ≤ G.edgeFinset.card.factorial
+@HartsfieldAntimagic.antimagicCount_pos_iff : ∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V)
+  [inst_1 : Fintype ↑G.edgeSet], 0 < HartsfieldAntimagic.antimagicCount G ↔ HartsfieldAntimagic.IsAntimagic G
+@HartsfieldAntimagic.Iso.edgeEquiv : {V : Type u_1} →
+  {W : Type u_2} → {G : SimpleGraph V} → {H : SimpleGraph W} → G ≃g H → ↑G.edgeSet ≃ ↑H.edgeSet
+@HartsfieldAntimagic.antimagicCount_congr : ∀ {V : Type u_1} {W : Type u_2} [inst : DecidableEq V]
+  [inst_1 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_2 : Fintype ↑G.edgeSet]
+  [inst_3 : Fintype ↑H.edgeSet] (φ : G ≃g H),
+  HartsfieldAntimagic.antimagicCount G = HartsfieldAntimagic.antimagicCount H
+HartsfieldAntimagic.signedShell : ℕ → Finset ℤ
+HartsfieldAntimagic.signedInterval : ℕ → Finset ℤ
+HartsfieldAntimagic.card_signedInterval : ∀ (q : ℕ), (HartsfieldAntimagic.signedInterval q).card = 2 * q + 1
+HartsfieldAntimagic.card_signedShell : ∀ (q : ℕ), (HartsfieldAntimagic.signedShell q).card = 2 * q
+@HartsfieldAntimagic.mem_signedShell : ∀ {q : ℕ} {z : ℤ},
+  z ∈ HartsfieldAntimagic.signedShell q ↔ -↑q ≤ z ∧ z ≤ ↑q ∧ z ≠ 0
+@HartsfieldAntimagic.mem_signedInterval : ∀ {q : ℕ} {z : ℤ}, z ∈ HartsfieldAntimagic.signedInterval q ↔ -↑q ≤ z ∧ z ≤ ↑q
+@HartsfieldAntimagic.SignedEdgeLabeling : {V : Type u_1} → SimpleGraph V → Type u_1
+@HartsfieldAntimagic.signedVertexSum : {V : Type u_1} →
+  [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → HartsfieldAntimagic.SignedEdgeLabeling G → V → ℤ
+@HartsfieldAntimagic.IsBSALabeling : {V : Type u_1} →
+  [Fintype V] →
+    [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → ℕ → HartsfieldAntimagic.SignedEdgeLabeling G → Prop
+@HartsfieldAntimagic.IsBSACore : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → ℕ → Prop
+@HartsfieldAntimagic.bijOn_finset_of_mapsTo_and_injective : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [DecidableEq β] (f : α → β) (S : Finset β),
+  Fintype.card α = S.card → (∀ (a : α), f a ∈ S) → Function.Injective f → Set.BijOn f Set.univ ↑S
+@HartsfieldAntimagic.signedVertexSum_eq_sum_neighborFinset : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]
+  (ψ : HartsfieldAntimagic.SignedEdgeLabeling G) (v : V),
+  HartsfieldAntimagic.signedVertexSum G ψ v = ∑ w ∈ (G.neighborFinset v).attach, ψ ⟨s(v, ↑w), ⋯⟩
+'HartsfieldAntimagic.EdgeLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBijectiveEdgeLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsAntimagicLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsAntimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsModAntimagicLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsModAntimagicLabeling.isAntimagicLabeling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.isBijectiveEdgeLabeling_iff_mapsTo_and_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.vertexSum_eq_sum_incidenceFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexSum_const_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexSum_eq_sum_neighborFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bijectiveLabelingEquivPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.finite_bijectiveEdgeLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.finite_antimagicLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicLabelingEquivPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.card_bijectiveEdgeLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_le_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.Iso.edgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.signedShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.signedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.card_signedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.card_signedShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.mem_signedShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.mem_signedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.SignedEdgeLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.signedVertexSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBSALabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBSACore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bijOn_finset_of_mapsTo_and_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.signedVertexSum_eq_sum_neighborFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HartsfieldAntimagic.IsEvenChildrenGrafting : {V1 : Type u_1} →
+  {V2 : Type u_2} → SimpleGraph V1 → SimpleGraph (V1 ⊕ V2) → (r : ℕ) → (Fin r → V1 ⊕ V2) → Fin r × Bool ≃ V2 → Prop
+@HartsfieldAntimagic.graftedGraph : {V1 : Type u_1} →
+  {V2 : Type u_2} →
+    SimpleGraph V1 →
+      {r : ℕ} →
+        (parent : Fin r → V1 ⊕ V2) →
+          (child : Fin r × Bool ≃ V2) →
+            (∀ (i : Fin r) (b : Bool), parent i ≠ Sum.inr (child (i, b))) → SimpleGraph (V1 ⊕ V2)
+@HartsfieldAntimagic.graftedGraph_isEvenChildrenGrafting : ∀ {V1 : Type u_1} {V2 : Type u_2} (T1 : SimpleGraph V1)
+  {r : ℕ} (parent : Fin r → V1 ⊕ V2) (child : Fin r × Bool ≃ V2)
+  (hloop : ∀ (i : Fin r) (b : Bool), parent i ≠ Sum.inr (child (i, b))),
+  (∀ (p₁ p₂ : Fin r × Bool), ¬(parent p₁.1 = Sum.inr (child p₂) ∧ parent p₂.1 = Sum.inr (child p₁))) →
+    HartsfieldAntimagic.IsEvenChildrenGrafting T1 (HartsfieldAntimagic.graftedGraph T1 parent child hloop) r parent
+      child
+@HartsfieldAntimagic.IsEvenChildrenGrafting.edgeEquiv : {V1 : Type u_1} →
+  {V2 : Type u_2} →
+    {T1 : SimpleGraph V1} →
+      {T : SimpleGraph (V1 ⊕ V2)} →
+        {r : ℕ} →
+          {parent : Fin r → V1 ⊕ V2} →
+            {child : Fin r × Bool ≃ V2} →
+              HartsfieldAntimagic.IsEvenChildrenGrafting T1 T r parent child → ↑T1.edgeSet ⊕ Fin r × Bool ≃ ↑T.edgeSet
+@HartsfieldAntimagic.IsEvenChildrenGrafting.card_edgeFinset : ∀ {V1 : Type u_1} {V2 : Type u_2} {T1 : SimpleGraph V1}
+  [inst : Fintype ↑T1.edgeSet] {T : SimpleGraph (V1 ⊕ V2)} [inst_1 : Fintype ↑T.edgeSet] {r : ℕ}
+  {parent : Fin r → V1 ⊕ V2} {child : Fin r × Bool ≃ V2},
+  HartsfieldAntimagic.IsEvenChildrenGrafting T1 T r parent child → T.edgeFinset.card = T1.edgeFinset.card + 2 * r
+@HartsfieldAntimagic.IsEvenChildrenGrafting.isTree_of_depth : ∀ {V1 : Type u_1} {V2 : Type u_2} [Fintype V1]
+  [Fintype V2] {T1 : SimpleGraph V1} [Fintype ↑T1.edgeSet] {T : SimpleGraph (V1 ⊕ V2)} [Fintype ↑T.edgeSet] {r : ℕ}
+  {parent : Fin r → V1 ⊕ V2} {child : Fin r × Bool ≃ V2},
+  HartsfieldAntimagic.IsEvenChildrenGrafting T1 T r parent child →
+    T1.IsTree →
+      ∀ (depth : V1 ⊕ V2 → ℕ), (∀ (i : Fin r) (b : Bool), depth (parent i) < depth (Sum.inr (child (i, b)))) → T.IsTree
+@HartsfieldAntimagic.bsaShellLiftLabeling : {V1 : Type u_1} →
+  {V2 : Type u_2} →
+    {T1 : SimpleGraph V1} →
+      {T : SimpleGraph (V1 ⊕ V2)} →
+        {q : ℕ} →
+          {r : ℕ} →
+            {parent : Fin r → V1 ⊕ V2} →
+              {child : Fin r × Bool ≃ V2} →
+                HartsfieldAntimagic.IsEvenChildrenGrafting T1 T r parent child →
+                  HartsfieldAntimagic.SignedEdgeLabeling T1 → HartsfieldAntimagic.EdgeLabeling T
+@HartsfieldAntimagic.bsaShellLiftLabeling_apply_edgeEquiv : ∀ {V1 : Type u_1} {V2 : Type u_2} {T1 : SimpleGraph V1}
+  {T : SimpleGraph (V1 ⊕ V2)} {q r : ℕ} {parent : Fin r → V1 ⊕ V2} {child : Fin r × Bool ≃ V2}
+  (hg : HartsfieldAntimagic.IsEvenChildrenGrafting T1 T r parent child) (ψ : HartsfieldAntimagic.SignedEdgeLabeling T1)
+  (x : ↑T1.edgeSet ⊕ Fin r × Bool),
+  HartsfieldAntimagic.bsaShellLiftLabeling hg ψ (hg.edgeEquiv x) =
+    have M := 2 * q + 2 * r + 1;
+    match x with
+    | Sum.inl e1 => if 0 < ψ e1 then (ψ e1).toNat else (↑M + ψ e1).toNat
+    | Sum.inr (i, false) => q + (↑i + 1)
+    | Sum.inr (i, true) => M - q - (↑i + 1)
+@HartsfieldAntimagic.bsa_modular_shell_lifting : ∀ {V1 : Type u_1} {V2 : Type u_2} [inst : Fintype V1]
+  [inst_1 : DecidableEq V1] [Fintype V2] [inst_3 : DecidableEq V2] {T1 : SimpleGraph V1} [inst_4 : Fintype ↑T1.edgeSet]
+  {T : SimpleGraph (V1 ⊕ V2)} [inst_5 : Fintype ↑T.edgeSet] {q r : ℕ} {parent : Fin r → V1 ⊕ V2}
+  {child : Fin r × Bool ≃ V2} (hg : HartsfieldAntimagic.IsEvenChildrenGrafting T1 T r parent child)
+  {ψ : HartsfieldAntimagic.SignedEdgeLabeling T1},
+  HartsfieldAntimagic.IsBSALabeling T1 q ψ →
+    HartsfieldAntimagic.IsModAntimagicLabeling T (HartsfieldAntimagic.bsaShellLiftLabeling hg ψ)
+@HartsfieldAntimagic.bsa_grafted_isAntimagic : ∀ {V1 : Type u_1} {V2 : Type u_2} [inst : Fintype V1]
+  [inst_1 : DecidableEq V1] [Fintype V2] [inst_3 : DecidableEq V2] {T1 : SimpleGraph V1} [inst_4 : Fintype ↑T1.edgeSet]
+  {T : SimpleGraph (V1 ⊕ V2)} [inst_5 : Fintype ↑T.edgeSet] {q r : ℕ} {parent : Fin r → V1 ⊕ V2}
+  {child : Fin r × Bool ≃ V2},
+  HartsfieldAntimagic.IsEvenChildrenGrafting T1 T r parent child →
+    HartsfieldAntimagic.IsBSACore T1 q → HartsfieldAntimagic.IsAntimagic T
+@HartsfieldAntimagic.bsa_core_isModAntimagic : ∀ {V1 : Type u_1} [inst : Fintype V1] [inst_1 : DecidableEq V1]
+  {T1 : SimpleGraph V1} [inst_2 : Fintype ↑T1.edgeSet] {q : ℕ} {ψ : HartsfieldAntimagic.SignedEdgeLabeling T1},
+  HartsfieldAntimagic.IsBSALabeling T1 q ψ → ∃ φ, HartsfieldAntimagic.IsModAntimagicLabeling T1 φ
+@HartsfieldAntimagic.bsa_core_isAntimagic : ∀ {V1 : Type u_1} [inst : Fintype V1] [inst_1 : DecidableEq V1]
+  {T1 : SimpleGraph V1} [inst_2 : Fintype ↑T1.edgeSet] {q : ℕ},
+  HartsfieldAntimagic.IsBSACore T1 q → HartsfieldAntimagic.IsAntimagic T1
+@HartsfieldAntimagic.leafExtendGraph : {V : Type u_1} → SimpleGraph V → V → SimpleGraph (Option V)
+@HartsfieldAntimagic.leafExtendEdgeEquiv : {V : Type u_1} →
+  (G : SimpleGraph V) → (v0 : V) → Option ↑G.edgeSet ≃ ↑(HartsfieldAntimagic.leafExtendGraph G v0).edgeSet
+@HartsfieldAntimagic.leafExtendGraph_isTree : ∀ {V : Type u_1} [Fintype V] (G : SimpleGraph V) [Fintype ↑G.edgeSet]
+  (v0 : V) [Fintype ↑(HartsfieldAntimagic.leafExtendGraph G v0).edgeSet],
+  G.IsTree → (HartsfieldAntimagic.leafExtendGraph G v0).IsTree
+@HartsfieldAntimagic.even_order_zero_mod_leaf_extension : ∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V)
+  [inst_1 : Fintype ↑G.edgeSet],
+  G.Connected →
+    2 ≤ G.edgeFinset.card →
+      ∀ {f : HartsfieldAntimagic.EdgeLabeling G},
+        HartsfieldAntimagic.IsModAntimagicLabeling G f →
+          ∃ v0,
+            ↑(HartsfieldAntimagic.vertexSum G f v0) = 0 ∧
+              ∀ [inst_2 : Fintype ↑(HartsfieldAntimagic.leafExtendGraph G v0).edgeSet],
+                HartsfieldAntimagic.IsAntimagic (HartsfieldAntimagic.leafExtendGraph G v0)
+HartsfieldAntimagic.pathGraph : (n : ℕ) → SimpleGraph (Fin n)
+HartsfieldAntimagic.instDecidableRelPathGraph : (n : ℕ) → DecidableRel (HartsfieldAntimagic.pathGraph n).Adj
+HartsfieldAntimagic.pathGraphEdgeEquiv : (n : ℕ) → Fin n ≃ ↑(HartsfieldAntimagic.pathGraph (n + 1)).edgeSet
+HartsfieldAntimagic.pathGraph_edgeFinset_card : ∀ (n : ℕ), (HartsfieldAntimagic.pathGraph (n + 1)).edgeFinset.card = n
+HartsfieldAntimagic.pathGraph_connected : ∀ (n : ℕ), (HartsfieldAntimagic.pathGraph (n + 1)).Connected
+HartsfieldAntimagic.pathGraph_isTree : ∀ (n : ℕ), (HartsfieldAntimagic.pathGraph (n + 1)).IsTree
+HartsfieldAntimagic.pathHalfLabel : ℕ → ℕ → ℤ
+HartsfieldAntimagic.pathEdgeVal : ℕ → ℕ → ℤ
+HartsfieldAntimagic.pathBSALabeling : (t : ℕ) →
+  HartsfieldAntimagic.SignedEdgeLabeling (HartsfieldAntimagic.pathGraph (2 * t + 1))
+HartsfieldAntimagic.pathHalfLabel_add_succ : ∀ (t j : ℕ),
+  1 ≤ j → j < t → HartsfieldAntimagic.pathHalfLabel t (j - 1) + HartsfieldAntimagic.pathHalfLabel t j = ↑t - ↑j
+HartsfieldAntimagic.pathBSALabeling_vertexSum : ∀ (t : ℕ),
+  1 ≤ t →
+    ∀ (v : Fin (2 * t + 1)),
+      HartsfieldAntimagic.signedVertexSum (HartsfieldAntimagic.pathGraph (2 * t + 1))
+          (HartsfieldAntimagic.pathBSALabeling t) v =
+        ↑t - ↑↑v
+HartsfieldAntimagic.path_isBSALabeling : ∀ (t : ℕ),
+  1 ≤ t →
+    HartsfieldAntimagic.IsBSALabeling (HartsfieldAntimagic.pathGraph (2 * t + 1)) t
+      (HartsfieldAntimagic.pathBSALabeling t)
+HartsfieldAntimagic.path_isBSACore : ∀ (t : ℕ),
+  1 ≤ t → HartsfieldAntimagic.IsBSACore (HartsfieldAntimagic.pathGraph (2 * t + 1)) t
+HartsfieldAntimagic.path_isAntimagic : ∀ (t : ℕ),
+  1 ≤ t → HartsfieldAntimagic.IsAntimagic (HartsfieldAntimagic.pathGraph (2 * t + 1))
+HartsfieldAntimagic.SubdivStarVert : ℕ → Type
+HartsfieldAntimagic.subdivStar : (s : ℕ) → SimpleGraph (HartsfieldAntimagic.SubdivStarVert s)
+HartsfieldAntimagic.instDecidableRelSubdivStar : (s : ℕ) → DecidableRel (HartsfieldAntimagic.subdivStar s).Adj
+HartsfieldAntimagic.subdivStarEdgeEquiv : (s : ℕ) → Fin (2 * s + 1) × Bool ≃ ↑(HartsfieldAntimagic.subdivStar s).edgeSet
+HartsfieldAntimagic.subdivStar_edgeFinset_card : ∀ (s : ℕ),
+  (HartsfieldAntimagic.subdivStar s).edgeFinset.card = 2 * (2 * s + 1)
+HartsfieldAntimagic.subdivStar_isTree : ∀ (s : ℕ), (HartsfieldAntimagic.subdivStar s).IsTree
+HartsfieldAntimagic.subdivStarEdgeVal : (s : ℕ) → Fin (2 * s + 1) × Bool → ℤ
+HartsfieldAntimagic.subdivStarBSALabeling : (s : ℕ) →
+  HartsfieldAntimagic.SignedEdgeLabeling (HartsfieldAntimagic.subdivStar s)
+HartsfieldAntimagic.subdivStar_sum_center : ∀ (s : ℕ),
+  HartsfieldAntimagic.signedVertexSum (HartsfieldAntimagic.subdivStar s) (HartsfieldAntimagic.subdivStarBSALabeling s)
+      none =
+    ↑(2 * s + 1)
+HartsfieldAntimagic.subdivStar_sum_mid : ∀ (s : ℕ) (j : Fin (2 * s + 1)),
+  HartsfieldAntimagic.signedVertexSum (HartsfieldAntimagic.subdivStar s) (HartsfieldAntimagic.subdivStarBSALabeling s)
+      (some (j, false)) =
+    HartsfieldAntimagic.subdivStarEdgeVal s (j, false) + HartsfieldAntimagic.subdivStarEdgeVal s (j, true)
+HartsfieldAntimagic.subdivStar_sum_leaf : ∀ (s : ℕ) (j : Fin (2 * s + 1)),
+  HartsfieldAntimagic.signedVertexSum (HartsfieldAntimagic.subdivStar s) (HartsfieldAntimagic.subdivStarBSALabeling s)
+      (some (j, true)) =
+    HartsfieldAntimagic.subdivStarEdgeVal s (j, true)
+HartsfieldAntimagic.subdivStar_isBSALabeling : ∀ (s : ℕ),
+  1 ≤ s →
+    HartsfieldAntimagic.IsBSALabeling (HartsfieldAntimagic.subdivStar s) (2 * s + 1)
+      (HartsfieldAntimagic.subdivStarBSALabeling s)
+HartsfieldAntimagic.subdivStar_isBSACore : ∀ (s : ℕ),
+  1 ≤ s → HartsfieldAntimagic.IsBSACore (HartsfieldAntimagic.subdivStar s) (2 * s + 1)
+HartsfieldAntimagic.subdivStar_isAntimagic : ∀ (s : ℕ),
+  1 ≤ s → HartsfieldAntimagic.IsAntimagic (HartsfieldAntimagic.subdivStar s)
+HartsfieldAntimagic.HoleJumpVert : ℕ → Type
+HartsfieldAntimagic.holeJumpStar : (k : ℕ) → SimpleGraph (HartsfieldAntimagic.HoleJumpVert k)
+HartsfieldAntimagic.instDecidableRelHoleJumpStar : (k : ℕ) → DecidableRel (HartsfieldAntimagic.holeJumpStar k).Adj
+HartsfieldAntimagic.holeJumpEdgeEquiv : (k : ℕ) →
+  Fin (6 * k) ⊕ Fin 2 × Bool ≃ ↑(HartsfieldAntimagic.holeJumpStar k).edgeSet
+HartsfieldAntimagic.holeJumpStar_edgeFinset_card : ∀ (k : ℕ),
+  (HartsfieldAntimagic.holeJumpStar k).edgeFinset.card = 2 * (3 * k + 2)
+HartsfieldAntimagic.holeJumpStar_isTree : ∀ (k : ℕ), (HartsfieldAntimagic.holeJumpStar k).IsTree
+HartsfieldAntimagic.holeJumpM : ℕ → ℕ → ℕ
+HartsfieldAntimagic.holeJumpZ : ℕ → ℕ → ℤ
+HartsfieldAntimagic.holeJumpLeg0Val : ℕ → ℕ → ℤ
+HartsfieldAntimagic.holeJumpEdgeVal : (k : ℕ) → Fin (6 * k) ⊕ Fin 2 × Bool → ℤ
+HartsfieldAntimagic.holeJumpBSALabeling : (k : ℕ) →
+  HartsfieldAntimagic.SignedEdgeLabeling (HartsfieldAntimagic.holeJumpStar k)
+HartsfieldAntimagic.holeJumpBSALabeling_apply_edgeEquiv : ∀ (k : ℕ) (x : Fin (6 * k) ⊕ Fin 2 × Bool),
+  HartsfieldAntimagic.holeJumpBSALabeling k ((HartsfieldAntimagic.holeJumpEdgeEquiv k) x) =
+    HartsfieldAntimagic.holeJumpEdgeVal k x
+HartsfieldAntimagic.holeJumpBSALabeling_eq_edgeVal : ∀ (k : ℕ) (e : ↑(HartsfieldAntimagic.holeJumpStar k).edgeSet),
+  HartsfieldAntimagic.holeJumpBSALabeling k e =
+    HartsfieldAntimagic.holeJumpEdgeVal k ((HartsfieldAntimagic.holeJumpEdgeEquiv k).symm e)
+HartsfieldAntimagic.holeJumpZ_add_succ : ∀ (k j : ℕ),
+  1 ≤ j →
+    j < 3 * k →
+      HartsfieldAntimagic.holeJumpZ k (j - 1) + HartsfieldAntimagic.holeJumpZ k j =
+        if j < 2 * k then ↑(3 * k + 1 - j) else ↑(3 * k - j)
+HartsfieldAntimagic.holeJump_sum_leg0 : ∀ (k : ℕ),
+  1 ≤ k →
+    ∀ (v : Fin (6 * k + 1)),
+      HartsfieldAntimagic.signedVertexSum (HartsfieldAntimagic.holeJumpStar k)
+          (HartsfieldAntimagic.holeJumpBSALabeling k) (Sum.inl v) =
+        if ↑v = 0 then ↑(3 * k + 1)
+        else
+          if ↑v < 2 * k then ↑(3 * k + 1 - ↑v)
+          else
+            if ↑v < 3 * k then ↑(3 * k - ↑v)
+            else
+              if ↑v = 3 * k then 0
+              else if ↑v ≤ 4 * k then -↑(↑v - 3 * k) else if ↑v < 6 * k then -↑(↑v + 1 - 3 * k) else -↑(3 * k + 1)
+HartsfieldAntimagic.holeJump_sum_short : ∀ (k : ℕ) (p : Fin 2 × Bool),
+  HartsfieldAntimagic.signedVertexSum (HartsfieldAntimagic.holeJumpStar k) (HartsfieldAntimagic.holeJumpBSALabeling k)
+      (Sum.inr p) =
+    match p with
+    | (⟨0, isLt⟩, false) => ↑(k + 1)
+    | (⟨0, isLt⟩, true) => ↑(3 * k + 2)
+    | (⟨1, isLt⟩, false) => -↑(k + 1)
+    | (⟨1, isLt⟩, true) => -↑(3 * k + 2)
+HartsfieldAntimagic.holeJumpStar_isBSALabeling : ∀ (k : ℕ),
+  1 ≤ k →
+    HartsfieldAntimagic.IsBSALabeling (HartsfieldAntimagic.holeJumpStar k) (3 * k + 2)
+      (HartsfieldAntimagic.holeJumpBSALabeling k)
+HartsfieldAntimagic.holeJumpStar_isBSACore : ∀ (k : ℕ),
+  1 ≤ k → HartsfieldAntimagic.IsBSACore (HartsfieldAntimagic.holeJumpStar k) (3 * k + 2)
+HartsfieldAntimagic.holeJumpStar_isAntimagic : ∀ (k : ℕ),
+  1 ≤ k → HartsfieldAntimagic.IsAntimagic (HartsfieldAntimagic.holeJumpStar k)
+HartsfieldAntimagic.graftedHoleJumpParent : (k : ℕ) → Fin 5 → HartsfieldAntimagic.HoleJumpVert k ⊕ Fin 5 × Bool
+HartsfieldAntimagic.graftedHoleJumpParent_loopless : ∀ (k : ℕ) (i : Fin 5) (b : Bool),
+  HartsfieldAntimagic.graftedHoleJumpParent k i ≠ Sum.inr ((Equiv.refl (Fin 5 × Bool)) (i, b))
+HartsfieldAntimagic.graftedHoleJumpDepth : (k : ℕ) → HartsfieldAntimagic.HoleJumpVert k ⊕ Fin 5 × Bool → ℕ
+HartsfieldAntimagic.graftedHoleJumpDepth_lt : ∀ (k : ℕ) (i : Fin 5) (b : Bool),
+  HartsfieldAntimagic.graftedHoleJumpDepth k (HartsfieldAntimagic.graftedHoleJumpParent k i) <
+    HartsfieldAntimagic.graftedHoleJumpDepth k (Sum.inr (i, b))
+HartsfieldAntimagic.graftedHoleJumpTree : (k : ℕ) → SimpleGraph (HartsfieldAntimagic.HoleJumpVert k ⊕ Fin 5 × Bool)
+HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic : ∀ (k : ℕ),
+  1 ≤ k →
+    ∀ [inst : Fintype ↑(HartsfieldAntimagic.graftedHoleJumpTree k).edgeSet],
+      (HartsfieldAntimagic.graftedHoleJumpTree k).IsTree ∧
+        Fintype.card (HartsfieldAntimagic.HoleJumpVert k ⊕ Fin 5 × Bool) = 6 * k + 15 ∧
+          HartsfieldAntimagic.IsAntimagic (HartsfieldAntimagic.graftedHoleJumpTree k) ∧
+            ∃ v0,
+              ∀
+                [inst :
+                  Fintype
+                    ↑(HartsfieldAntimagic.leafExtendGraph (HartsfieldAntimagic.graftedHoleJumpTree k) v0).edgeSet],
+                (HartsfieldAntimagic.leafExtendGraph (HartsfieldAntimagic.graftedHoleJumpTree k) v0).IsTree ∧
+                  Fintype.card (Option (HartsfieldAntimagic.HoleJumpVert k ⊕ Fin 5 × Bool)) = 6 * k + 16 ∧
+                    HartsfieldAntimagic.IsAntimagic
+                      (HartsfieldAntimagic.leafExtendGraph (HartsfieldAntimagic.graftedHoleJumpTree k) v0)
+'HartsfieldAntimagic.IsEvenChildrenGrafting' depends on axioms: [Quot.sound]
+'HartsfieldAntimagic.graftedGraph' depends on axioms: [Quot.sound]
+'HartsfieldAntimagic.graftedGraph_isEvenChildrenGrafting' depends on axioms: [Quot.sound]
+'HartsfieldAntimagic.IsEvenChildrenGrafting.edgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsEvenChildrenGrafting.card_edgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsEvenChildrenGrafting.isTree_of_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bsaShellLiftLabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bsaShellLiftLabeling_apply_edgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bsa_modular_shell_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bsa_grafted_isAntimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bsa_core_isModAntimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bsa_core_isAntimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.leafExtendGraph' does not depend on any axioms
+'HartsfieldAntimagic.leafExtendEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.leafExtendGraph_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.even_order_zero_mod_leaf_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pathGraph' does not depend on any axioms
+'HartsfieldAntimagic.instDecidableRelPathGraph' does not depend on any axioms
+'HartsfieldAntimagic.pathGraphEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pathGraph_edgeFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pathGraph_connected' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.pathGraph_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pathHalfLabel' does not depend on any axioms
+'HartsfieldAntimagic.pathEdgeVal' does not depend on any axioms
+'HartsfieldAntimagic.pathBSALabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pathHalfLabel_add_succ' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.pathBSALabeling_vertexSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.path_isBSALabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.path_isBSACore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.path_isAntimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.SubdivStarVert' does not depend on any axioms
+'HartsfieldAntimagic.subdivStar' does not depend on any axioms
+'HartsfieldAntimagic.instDecidableRelSubdivStar' does not depend on any axioms
+'HartsfieldAntimagic.subdivStarEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStar_edgeFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStar_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStarEdgeVal' does not depend on any axioms
+'HartsfieldAntimagic.subdivStarBSALabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStar_sum_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStar_sum_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStar_sum_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStar_isBSALabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStar_isBSACore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.subdivStar_isAntimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.HoleJumpVert' does not depend on any axioms
+'HartsfieldAntimagic.holeJumpStar' does not depend on any axioms
+'HartsfieldAntimagic.instDecidableRelHoleJumpStar' does not depend on any axioms
+'HartsfieldAntimagic.holeJumpEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpStar_edgeFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpStar_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpM' does not depend on any axioms
+'HartsfieldAntimagic.holeJumpZ' does not depend on any axioms
+'HartsfieldAntimagic.holeJumpLeg0Val' does not depend on any axioms
+'HartsfieldAntimagic.holeJumpEdgeVal' depends on axioms: [propext]
+'HartsfieldAntimagic.holeJumpBSALabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpBSALabeling_apply_edgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpBSALabeling_eq_edgeVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpZ_add_succ' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.holeJump_sum_leg0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJump_sum_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpStar_isBSALabeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpStar_isBSACore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.holeJumpStar_isAntimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpParent' does not depend on any axioms
+'HartsfieldAntimagic.graftedHoleJumpParent_loopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpDepth' depends on axioms: [propext]
+'HartsfieldAntimagic.graftedHoleJumpDepth_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HartsfieldAntimagic.vertexSumPoly : {n m : ℕ} →
+  (G : SimpleGraph (Fin n)) → Fin m ≃ ↑G.edgeSet → Fin n → MvPolynomial (Fin m) ℤ
+@HartsfieldAntimagic.vertexDiffPoly : {n m : ℕ} →
+  (G : SimpleGraph (Fin n)) → Fin m ≃ ↑G.edgeSet → MvPolynomial (Fin m) ℤ
+HartsfieldAntimagic.edgeVandermondePoly : (m : ℕ) → MvPolynomial (Fin m) ℤ
+@HartsfieldAntimagic.hefetzPoly : {n m : ℕ} → (G : SimpleGraph (Fin n)) → Fin m ≃ ↑G.edgeSet → MvPolynomial (Fin m) ℤ
+HartsfieldAntimagic.boxMonomial : (n : ℕ) → Fin n →₀ ℕ
+HartsfieldAntimagic.staircaseMonomial : (n : ℕ) → Equiv.Perm (Fin n) → Fin n →₀ ℕ
+HartsfieldAntimagic.rawStaircaseCoeff : (n : ℕ) → MvPolynomial (Fin n) ℤ → Equiv.Perm (Fin n) → ℤ
+HartsfieldAntimagic.hefetzBoxCoeff : (n : ℕ) → MvPolynomial (Fin n) ℤ → ℤ
+HartsfieldAntimagic.boxMonomial_apply : ∀ (n : ℕ) (i : Fin n), (HartsfieldAntimagic.boxMonomial n) i = n - 1
+HartsfieldAntimagic.staircaseMonomial_apply : ∀ (n : ℕ) (π : Equiv.Perm (Fin n)) (i : Fin n),
+  (HartsfieldAntimagic.staircaseMonomial n π) i = ↑(π i)
+HartsfieldAntimagic.eval_edgeVandermondePoly : ∀ (m : ℕ) (x : Fin m → ℤ),
+  (MvPolynomial.eval x) (HartsfieldAntimagic.edgeVandermondePoly m) = ∏ i, ∏ j > i, (x j - x i)
+HartsfieldAntimagic.edgeVandermondePoly_eq_det_vandermonde : ∀ (m : ℕ),
+  HartsfieldAntimagic.edgeVandermondePoly m = (Matrix.vandermonde MvPolynomial.X).det
+HartsfieldAntimagic.rename_edgeVandermondePoly : ∀ (m : ℕ) (σ : Equiv.Perm (Fin m)),
+  (MvPolynomial.rename ⇑σ) (HartsfieldAntimagic.edgeVandermondePoly m) =
+    ↑(Equiv.Perm.sign σ) • HartsfieldAntimagic.edgeVandermondePoly m
+HartsfieldAntimagic.card_pairs_lt : ∀ (n : ℕ), ∑ i, (Finset.Ioi i).card = n.choose 2
+HartsfieldAntimagic.edgeVandermondePoly_isHomogeneous : ∀ (m : ℕ),
+  (HartsfieldAntimagic.edgeVandermondePoly m).IsHomogeneous (m.choose 2)
+HartsfieldAntimagic.totalDegree_edgeVandermondePoly_le : ∀ (m : ℕ),
+  (HartsfieldAntimagic.edgeVandermondePoly m).totalDegree ≤ m.choose 2
+@HartsfieldAntimagic.vertexSumPoly_isHomogeneous : ∀ {n m : ℕ} (G : SimpleGraph (Fin n)) (e : Fin m ≃ ↑G.edgeSet)
+  (v : Fin n), (HartsfieldAntimagic.vertexSumPoly G e v).IsHomogeneous 1
+@HartsfieldAntimagic.vertexDiffPoly_isHomogeneous : ∀ {n m : ℕ} (G : SimpleGraph (Fin n)) (e : Fin m ≃ ↑G.edgeSet),
+  (HartsfieldAntimagic.vertexDiffPoly G e).IsHomogeneous (n.choose 2)
+@HartsfieldAntimagic.totalDegree_hefetzPoly_le : ∀ {n m : ℕ} (G : SimpleGraph (Fin n)) (e : Fin m ≃ ↑G.edgeSet),
+  (HartsfieldAntimagic.hefetzPoly G e).totalDegree ≤ m.choose 2 + n.choose 2
+HartsfieldAntimagic.degree_boxMonomial : ∀ (n : ℕ), Finsupp.degree (HartsfieldAntimagic.boxMonomial n) = 2 * n.choose 2
+HartsfieldAntimagic.degree_staircaseMonomial : ∀ (n : ℕ) (π : Equiv.Perm (Fin n)),
+  Finsupp.degree (HartsfieldAntimagic.staircaseMonomial n π) = n.choose 2
+@HartsfieldAntimagic.eval_vertexSumPoly_nat : ∀ {n m : ℕ} (G : SimpleGraph (Fin n)) [inst : Fintype ↑G.edgeSet]
+  (e : Fin m ≃ ↑G.edgeSet) (f : Fin m → ℕ) (v : Fin n),
+  (MvPolynomial.eval fun i => ↑(f i)) (HartsfieldAntimagic.vertexSumPoly G e v) =
+    ↑(HartsfieldAntimagic.vertexSum G (fun ed => f (e.symm ed)) v)
+HartsfieldAntimagic.hefetzDegreeGap : ℕ → ℕ → ℤ
+HartsfieldAntimagic.two_mul_choose_two : ∀ (k : ℕ), 2 * k.choose 2 = k * (k - 1)
+@HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff : ∀ {n m : ℕ},
+  2 ≤ n → (HartsfieldAntimagic.hefetzDegreeGap n m ≤ 0 ↔ n ≤ m)
+@HartsfieldAntimagic.hefetzDegreeGap_eq_zero_iff : ∀ {n m : ℕ},
+  2 ≤ n → (HartsfieldAntimagic.hefetzDegreeGap n m = 0 ↔ n = m)
+@HartsfieldAntimagic.hefetzDegreeGap_tree : ∀ {n : ℕ}, 2 ≤ n → HartsfieldAntimagic.hefetzDegreeGap n (n - 1) = ↑n - 1
+@HartsfieldAntimagic.hefetzDegreeGap_isTree : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (T : SimpleGraph (Fin n)) [inst : Fintype ↑T.edgeSet],
+      T.IsTree →
+        HartsfieldAntimagic.hefetzDegreeGap n T.edgeFinset.card = ↑n - 1 ∧
+          0 < HartsfieldAntimagic.hefetzDegreeGap n T.edgeFinset.card
+HartsfieldAntimagic.box_capacity_le : ∀ (m : ℕ) (d : Fin m →₀ ℕ),
+  (∀ (i : Fin m), d i ≤ m - 1) → Finsupp.degree d ≤ 2 * m.choose 2
+@HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos : ∀ {n m : ℕ},
+  0 < HartsfieldAntimagic.hefetzDegreeGap n m →
+    ∀ (d : Fin m →₀ ℕ), (∀ (i : Fin m), d i ≤ m - 1) → Finsupp.degree d ≠ m.choose 2 + n.choose 2
+HartsfieldAntimagic.starGraph : (m : ℕ) → SimpleGraph (Fin (m + 1))
+HartsfieldAntimagic.instDecidableRelStarGraph : (m : ℕ) → DecidableRel (HartsfieldAntimagic.starGraph m).Adj
+HartsfieldAntimagic.starEdgeEquiv : (m : ℕ) → Fin m ≃ ↑(HartsfieldAntimagic.starGraph m).edgeSet
+HartsfieldAntimagic.starGraph_edgeFinset_card : ∀ (m : ℕ), (HartsfieldAntimagic.starGraph m).edgeFinset.card = m
+HartsfieldAntimagic.starReducedPoly : (m : ℕ) → MvPolynomial (Fin m) ℤ
+HartsfieldAntimagic.eval_ones_starReducedPoly : ∀ (m : ℕ),
+  (MvPolynomial.eval fun x => 1) (HartsfieldAntimagic.starReducedPoly m) = (↑m - 1) ^ m
+HartsfieldAntimagic.rename_starReducedPoly : ∀ (m : ℕ) (σ : Equiv.Perm (Fin m)),
+  (MvPolynomial.rename ⇑σ) (HartsfieldAntimagic.starReducedPoly m) = HartsfieldAntimagic.starReducedPoly m
+HartsfieldAntimagic.starReducedPoly_isHomogeneous : ∀ (m : ℕ), (HartsfieldAntimagic.starReducedPoly m).IsHomogeneous m
+HartsfieldAntimagic.edgeVandermonde_mul_starReducedPoly : ∀ (m : ℕ),
+  HartsfieldAntimagic.edgeVandermondePoly m * HartsfieldAntimagic.starReducedPoly m =
+    (-1) ^ m *
+      HartsfieldAntimagic.vertexDiffPoly (HartsfieldAntimagic.starGraph m) (HartsfieldAntimagic.starEdgeEquiv m)
+HartsfieldAntimagic.star_alternating_pigeonhole_vanishing : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (d : Fin m →₀ ℕ),
+      (∀ (i : Fin m), d i ≤ m - 1) →
+        (HartsfieldAntimagic.edgeVandermondePoly m * HartsfieldAntimagic.starReducedPoly m).coeff d = 0 ∧
+          (HartsfieldAntimagic.vertexDiffPoly (HartsfieldAntimagic.starGraph m)
+                  (HartsfieldAntimagic.starEdgeEquiv m)).coeff
+              d =
+            0
+HartsfieldAntimagic.edgeVandermondePoly_eq_sum_perm : ∀ (n : ℕ),
+  HartsfieldAntimagic.edgeVandermondePoly n =
+    ∑ σ, ↑(Equiv.Perm.sign σ) • (MvPolynomial.monomial (HartsfieldAntimagic.staircaseMonomial n σ)) 1
+HartsfieldAntimagic.sign_fin_revPerm : ∀ (n : ℕ), ↑(Equiv.Perm.sign Fin.revPerm) = (-1) ^ n.choose 2
+HartsfieldAntimagic.staircaseMonomial_add_rev : ∀ (n : ℕ) (σ : Equiv.Perm (Fin n)),
+  HartsfieldAntimagic.staircaseMonomial n σ + HartsfieldAntimagic.staircaseMonomial n (Fin.revPerm * σ) =
+    HartsfieldAntimagic.boxMonomial n
+HartsfieldAntimagic.vandermonde_antisymmetrization : ∀ (n : ℕ) (P : MvPolynomial (Fin n) ℤ),
+  HartsfieldAntimagic.hefetzBoxCoeff n P =
+    (-1) ^ n.choose 2 * ∑ π, ↑(Equiv.Perm.sign π) * HartsfieldAntimagic.rawStaircaseCoeff n P π
+@HartsfieldAntimagic.isAntimagic_of_hefetzBoxCoeff_ne_zero : ∀ {n : ℕ} (G : SimpleGraph (Fin n))
+  [inst : Fintype ↑G.edgeSet] (e : Fin n ≃ ↑G.edgeSet),
+  HartsfieldAntimagic.hefetzBoxCoeff n (HartsfieldAntimagic.vertexDiffPoly G e) ≠ 0 → HartsfieldAntimagic.IsAntimagic G
+HartsfieldAntimagic.seqAvoidCounterexample : MvPolynomial (Fin 3) ℤ
+HartsfieldAntimagic.seqAvoidCounterexample_isHomogeneous : HartsfieldAntimagic.seqAvoidCounterexample.IsHomogeneous 3
+HartsfieldAntimagic.seqAvoidCounterexample_rawStaircaseCoeff : ∀ (π : Equiv.Perm (Fin 3)),
+  HartsfieldAntimagic.rawStaircaseCoeff 3 HartsfieldAntimagic.seqAvoidCounterexample π = 3
+HartsfieldAntimagic.seqAvoidCounterexample_eval_perm : ∀ (σ : Equiv.Perm (Fin 3)),
+  (MvPolynomial.eval fun i => ↑↑(σ i) + 1) HartsfieldAntimagic.seqAvoidCounterexample = 0
+HartsfieldAntimagic.seqAvoidCounterexample_hefetzBoxCoeff : HartsfieldAntimagic.hefetzBoxCoeff 3
+    HartsfieldAntimagic.seqAvoidCounterexample =
+  0
+@HartsfieldAntimagic.rename_vertexDiffPoly_of_aut : ∀ {n : ℕ} (G : SimpleGraph (Fin n)) (e : Fin n ≃ ↑G.edgeSet)
+  (φ : G ≃g G),
+  have αE := e.trans ((HartsfieldAntimagic.Iso.edgeEquiv φ).trans e.symm);
+  (MvPolynomial.rename ⇑αE) (HartsfieldAntimagic.vertexDiffPoly G e) =
+    ↑(Equiv.Perm.sign φ.toEquiv) • HartsfieldAntimagic.vertexDiffPoly G e
+@HartsfieldAntimagic.hefetzBoxCoeff_eq_zero_of_signReversingAut : ∀ {n : ℕ} (G : SimpleGraph (Fin n))
+  (e : Fin n ≃ ↑G.edgeSet) (φ : G ≃g G),
+  ↑(Equiv.Perm.sign φ.toEquiv) * ↑(Equiv.Perm.sign (e.trans ((HartsfieldAntimagic.Iso.edgeEquiv φ).trans e.symm))) =
+      -1 →
+    HartsfieldAntimagic.hefetzBoxCoeff n (HartsfieldAntimagic.vertexDiffPoly G e) = 0
+HartsfieldAntimagic.cycleGraph : (n : ℕ) → SimpleGraph (Fin n)
+HartsfieldAntimagic.instDecidableRelCycleGraph : (n : ℕ) → DecidableRel (HartsfieldAntimagic.cycleGraph n).Adj
+HartsfieldAntimagic.cycleEdgeEquiv : (n : ℕ) → 3 ≤ n → Fin n ≃ ↑(HartsfieldAntimagic.cycleGraph n).edgeSet
+HartsfieldAntimagic.cycleGraph_edgeFinset_card : ∀ (n : ℕ),
+  3 ≤ n → (HartsfieldAntimagic.cycleGraph n).edgeFinset.card = n
+HartsfieldAntimagic.sign_cyclicShift : ∀ (n : ℕ) (hn : 1 ≤ n),
+  have shift :=
+    { toFun := fun v => ⟨(↑v + 1) % n, ⋯⟩, invFun := fun v => ⟨(↑v + n - 1) % n, ⋯⟩, left_inv := ⋯, right_inv := ⋯ };
+  ↑(Equiv.Perm.sign shift) = (-1) ^ (n - 1)
+HartsfieldAntimagic.sign_evenCycle_reflV : ∀ (k : ℕ) (hk : 2 ≤ k),
+  have reflV :=
+    { toFun := fun v => ⟨(2 * k - ↑v) % (2 * k), ⋯⟩, invFun := fun v => ⟨(2 * k - ↑v) % (2 * k), ⋯⟩, left_inv := ⋯,
+      right_inv := ⋯ };
+  ↑(Equiv.Perm.sign reflV) = (-1) ^ (k - 1)
+HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero : ∀ (k : ℕ),
+  2 ≤ k →
+    ∀ (e : Fin (2 * k) ≃ ↑(HartsfieldAntimagic.cycleGraph (2 * k)).edgeSet),
+      HartsfieldAntimagic.hefetzBoxCoeff (2 * k)
+          (HartsfieldAntimagic.vertexDiffPoly (HartsfieldAntimagic.cycleGraph (2 * k)) e) =
+        0
+@HartsfieldAntimagic.graphOfEdges : {n m : ℕ} → (Fin m → Fin n × Fin n) → SimpleGraph (Fin n)
+@HartsfieldAntimagic.instDecidableRelGraphOfEdges : {n m : ℕ} →
+  (edges : Fin m → Fin n × Fin n) → DecidableRel (HartsfieldAntimagic.graphOfEdges edges).Adj
+@HartsfieldAntimagic.edgeEquivOfEdges : {n m : ℕ} →
+  (edges : Fin m → Fin n × Fin n) →
+    (∀ (i : Fin m), (edges i).1 < (edges i).2) →
+      Function.Injective edges → Fin m ≃ ↑(HartsfieldAntimagic.graphOfEdges edges).edgeSet
+@HartsfieldAntimagic.edgeEquivOfEdges_val : ∀ {n m : ℕ} (edges : Fin m → Fin n × Fin n)
+  (hstrict : ∀ (i : Fin m), (edges i).1 < (edges i).2) (hinj : Function.Injective edges) (i : Fin m),
+  ↑((HartsfieldAntimagic.edgeEquivOfEdges edges hstrict hinj) i) = s((edges i).1, (edges i).2)
+HartsfieldAntimagic.c3Edges : Fin 3 → Fin 3 × Fin 3
+HartsfieldAntimagic.c4Edges : Fin 4 → Fin 4 × Fin 4
+HartsfieldAntimagic.pawEdges : Fin 4 → Fin 4 × Fin 4
+HartsfieldAntimagic.c5Edges : Fin 5 → Fin 5 × Fin 5
+HartsfieldAntimagic.bannerEdges : Fin 5 → Fin 5 × Fin 5
+HartsfieldAntimagic.tadpole32Edges : Fin 5 → Fin 5 × Fin 5
+HartsfieldAntimagic.bullEdges : Fin 5 → Fin 5 × Fin 5
+HartsfieldAntimagic.cricketEdges : Fin 5 → Fin 5 × Fin 5
+HartsfieldAntimagic.c3Graph : SimpleGraph (Fin 3)
+HartsfieldAntimagic.c4Graph : SimpleGraph (Fin 4)
+HartsfieldAntimagic.pawGraph : SimpleGraph (Fin 4)
+HartsfieldAntimagic.c5Graph : SimpleGraph (Fin 5)
+HartsfieldAntimagic.bannerGraph : SimpleGraph (Fin 5)
+HartsfieldAntimagic.tadpole32Graph : SimpleGraph (Fin 5)
+HartsfieldAntimagic.bullGraph : SimpleGraph (Fin 5)
+HartsfieldAntimagic.cricketGraph : SimpleGraph (Fin 5)
+HartsfieldAntimagic.c3EdgeEquiv : Fin 3 ≃ ↑HartsfieldAntimagic.c3Graph.edgeSet
+HartsfieldAntimagic.c4EdgeEquiv : Fin 4 ≃ ↑HartsfieldAntimagic.c4Graph.edgeSet
+HartsfieldAntimagic.pawEdgeEquiv : Fin 4 ≃ ↑HartsfieldAntimagic.pawGraph.edgeSet
+HartsfieldAntimagic.c5EdgeEquiv : Fin 5 ≃ ↑HartsfieldAntimagic.c5Graph.edgeSet
+HartsfieldAntimagic.bannerEdgeEquiv : Fin 5 ≃ ↑HartsfieldAntimagic.bannerGraph.edgeSet
+HartsfieldAntimagic.tadpole32EdgeEquiv : Fin 5 ≃ ↑HartsfieldAntimagic.tadpole32Graph.edgeSet
+HartsfieldAntimagic.bullEdgeEquiv : Fin 5 ≃ ↑HartsfieldAntimagic.bullGraph.edgeSet
+HartsfieldAntimagic.cricketEdgeEquiv : Fin 5 ≃ ↑HartsfieldAntimagic.cricketGraph.edgeSet
+HartsfieldAntimagic.banner_hefetzBoxCoeff_eq_zero : HartsfieldAntimagic.hefetzBoxCoeff 5
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.bannerGraph HartsfieldAntimagic.bannerEdgeEquiv) =
+  0
+HartsfieldAntimagic.paw_vertexDiffPoly_factorization : HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.pawGraph
+    HartsfieldAntimagic.pawEdgeEquiv =
+  -(MvPolynomial.X 2 ^ 2 - MvPolynomial.X 1 ^ 2) * ((MvPolynomial.X 3 - MvPolynomial.X 0) ^ 2 - MvPolynomial.X 1 ^ 2) *
+    ((MvPolynomial.X 3 - MvPolynomial.X 0) ^ 2 - MvPolynomial.X 2 ^ 2)
+HartsfieldAntimagic.paw_matchingSwap_invariant : (MvPolynomial.rename ⇑(Equiv.swap 0 3))
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.pawGraph HartsfieldAntimagic.pawEdgeEquiv) =
+  HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.pawGraph HartsfieldAntimagic.pawEdgeEquiv
+HartsfieldAntimagic.paw_hefetzBoxCoeff_eq_zero : HartsfieldAntimagic.hefetzBoxCoeff 4
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.pawGraph HartsfieldAntimagic.pawEdgeEquiv) =
+  0
+HartsfieldAntimagic.paw_all_aut_sign_preserving : ∀ (φ : HartsfieldAntimagic.pawGraph ≃g HartsfieldAntimagic.pawGraph),
+  ↑(Equiv.Perm.sign φ.toEquiv) *
+      ↑(Equiv.Perm.sign
+          (HartsfieldAntimagic.pawEdgeEquiv.trans
+            ((HartsfieldAntimagic.Iso.edgeEquiv φ).trans HartsfieldAntimagic.pawEdgeEquiv.symm))) =
+    1
+HartsfieldAntimagic.IsBoxEquiv : (n : ℕ) → MvPolynomial (Fin n) ℤ → MvPolynomial (Fin n) ℤ → Prop
+@HartsfieldAntimagic.IsBoxEquiv.refl : ∀ {n : ℕ} (A : MvPolynomial (Fin n) ℤ), HartsfieldAntimagic.IsBoxEquiv n A A
+@HartsfieldAntimagic.IsBoxEquiv.symm : ∀ {n : ℕ} {A B : MvPolynomial (Fin n) ℤ},
+  HartsfieldAntimagic.IsBoxEquiv n A B → HartsfieldAntimagic.IsBoxEquiv n B A
+@HartsfieldAntimagic.IsBoxEquiv.trans : ∀ {n : ℕ} {A B C : MvPolynomial (Fin n) ℤ},
+  HartsfieldAntimagic.IsBoxEquiv n A B → HartsfieldAntimagic.IsBoxEquiv n B C → HartsfieldAntimagic.IsBoxEquiv n A C
+@HartsfieldAntimagic.IsBoxEquiv.add : ∀ {n : ℕ} {A₁ A₂ B₁ B₂ : MvPolynomial (Fin n) ℤ},
+  HartsfieldAntimagic.IsBoxEquiv n A₁ A₂ →
+    HartsfieldAntimagic.IsBoxEquiv n B₁ B₂ → HartsfieldAntimagic.IsBoxEquiv n (A₁ + B₁) (A₂ + B₂)
+@HartsfieldAntimagic.IsBoxEquiv.mul : ∀ {n : ℕ} {A₁ A₂ B₁ B₂ : MvPolynomial (Fin n) ℤ},
+  HartsfieldAntimagic.IsBoxEquiv n A₁ A₂ →
+    HartsfieldAntimagic.IsBoxEquiv n B₁ B₂ → HartsfieldAntimagic.IsBoxEquiv n (A₁ * B₁) (A₂ * B₂)
+HartsfieldAntimagic.decodeExp16 : (n : ℕ) → ℕ → Fin n →₀ ℕ
+HartsfieldAntimagic.decodeExp16_apply : ∀ (n code : ℕ) (i : Fin n),
+  (HartsfieldAntimagic.decodeExp16 n code) i = code / 16 ^ ↑i % 16
+HartsfieldAntimagic.encodeExp16 : (n : ℕ) → (Fin n → ℕ) → ℕ
+HartsfieldAntimagic.encodeExp16_eq_sum : ∀ (n : ℕ) (f : Fin n → ℕ),
+  HartsfieldAntimagic.encodeExp16 n f = ∑ i, f i * 16 ^ ↑i
+HartsfieldAntimagic.decodeExp16_add_pow : ∀ (n code : ℕ) (i : Fin n),
+  code / 16 ^ ↑i % 16 < 15 →
+    HartsfieldAntimagic.decodeExp16 n (code + 16 ^ ↑i) = HartsfieldAntimagic.decodeExp16 n code + Finsupp.single i 1
+HartsfieldAntimagic.decodeExp16_encodeExp16 : ∀ (n : ℕ) (f : Fin n → ℕ),
+  (∀ (i : Fin n), f i < 16) →
+    HartsfieldAntimagic.decodeExp16 n (HartsfieldAntimagic.encodeExp16 n f) = Finsupp.equivFunOnFinite.symm f
+HartsfieldAntimagic.sparseToMvPoly : (n : ℕ) → List (ℕ × ℤ) → MvPolynomial (Fin n) ℤ
+HartsfieldAntimagic.sparseToMvPoly_nil : ∀ (n : ℕ), HartsfieldAntimagic.sparseToMvPoly n [] = 0
+HartsfieldAntimagic.sparseToMvPoly_cons : ∀ (n : ℕ) (t : ℕ × ℤ) (p : List (ℕ × ℤ)),
+  HartsfieldAntimagic.sparseToMvPoly n (t :: p) =
+    (MvPolynomial.monomial (HartsfieldAntimagic.decodeExp16 n t.1)) t.2 + HartsfieldAntimagic.sparseToMvPoly n p
+HartsfieldAntimagic.mergeAddStep : ℕ → ℤ → List (ℕ × ℤ) → (List (ℕ × ℤ) → List (ℕ × ℤ)) → List (ℕ × ℤ) → List (ℕ × ℤ)
+HartsfieldAntimagic.mergeAdd : List (ℕ × ℤ) → List (ℕ × ℤ) → List (ℕ × ℤ)
+HartsfieldAntimagic.sparseToMvPoly_mergeAddStep : ∀ (n c₁ : ℕ) (a₁ : ℤ) (p' : List (ℕ × ℤ))
+  (mergeTail : List (ℕ × ℤ) → List (ℕ × ℤ)),
+  (∀ (q : List (ℕ × ℤ)),
+      HartsfieldAntimagic.sparseToMvPoly n (mergeTail q) =
+        HartsfieldAntimagic.sparseToMvPoly n p' + HartsfieldAntimagic.sparseToMvPoly n q) →
+    ∀ (q : List (ℕ × ℤ)),
+      HartsfieldAntimagic.sparseToMvPoly n (HartsfieldAntimagic.mergeAddStep c₁ a₁ p' mergeTail q) =
+        HartsfieldAntimagic.sparseToMvPoly n ((c₁, a₁) :: p') + HartsfieldAntimagic.sparseToMvPoly n q
+HartsfieldAntimagic.sparseToMvPoly_mergeAdd : ∀ (n : ℕ) (p q : List (ℕ × ℤ)),
+  HartsfieldAntimagic.sparseToMvPoly n (HartsfieldAntimagic.mergeAdd p q) =
+    HartsfieldAntimagic.sparseToMvPoly n p + HartsfieldAntimagic.sparseToMvPoly n q
+HartsfieldAntimagic.shiftScaleTrunc : (n : ℕ) → Fin n → ℤ → List (ℕ × ℤ) → List (ℕ × ℤ)
+HartsfieldAntimagic.isBoxEquiv_shiftScaleTrunc : ∀ n ≤ 15,
+  ∀ (i : Fin n) (a : ℤ) (p : List (ℕ × ℤ)),
+    HartsfieldAntimagic.IsBoxEquiv n
+      (HartsfieldAntimagic.sparseToMvPoly n (HartsfieldAntimagic.shiftScaleTrunc n i a p))
+      (MvPolynomial.C a * MvPolynomial.X i * HartsfieldAntimagic.sparseToMvPoly n p)
+HartsfieldAntimagic.mulLinearTrunc : (n : ℕ) → List (Fin n × ℤ) → List (ℕ × ℤ) → List (ℕ × ℤ)
+HartsfieldAntimagic.linearToMvPoly : (n : ℕ) → List (Fin n × ℤ) → MvPolynomial (Fin n) ℤ
+HartsfieldAntimagic.isBoxEquiv_mulLinearTrunc : ∀ n ≤ 15,
+  ∀ (lin : List (Fin n × ℤ)) (p : List (ℕ × ℤ)),
+    HartsfieldAntimagic.IsBoxEquiv n (HartsfieldAntimagic.sparseToMvPoly n (HartsfieldAntimagic.mulLinearTrunc n lin p))
+      (HartsfieldAntimagic.linearToMvPoly n lin * HartsfieldAntimagic.sparseToMvPoly n p)
+HartsfieldAntimagic.prodLinearTrunc : (n : ℕ) → List (List (Fin n × ℤ)) → List (ℕ × ℤ)
+HartsfieldAntimagic.isBoxEquiv_prodLinearTrunc : ∀ n ≤ 15,
+  ∀ (factors : List (List (Fin n × ℤ))),
+    HartsfieldAntimagic.IsBoxEquiv n
+      (HartsfieldAntimagic.sparseToMvPoly n (HartsfieldAntimagic.prodLinearTrunc n factors))
+      (List.map (HartsfieldAntimagic.linearToMvPoly n) factors).prod
+HartsfieldAntimagic.lookupCodeSum : ℕ → List (ℕ × ℤ) → ℤ
+HartsfieldAntimagic.allCodesLt : ℕ → List (ℕ × ℤ) → Bool
+@HartsfieldAntimagic.decodeExp16_inj : ∀ {n c₁ c₂ : ℕ},
+  c₁ < 16 ^ n → c₂ < 16 ^ n → HartsfieldAntimagic.decodeExp16 n c₁ = HartsfieldAntimagic.decodeExp16 n c₂ → c₁ = c₂
+HartsfieldAntimagic.coeff_sparseToMvPoly : ∀ (n target : ℕ),
+  target < 16 ^ n →
+    ∀ (p : List (ℕ × ℤ)),
+      HartsfieldAntimagic.allCodesLt (16 ^ n) p = true →
+        (HartsfieldAntimagic.sparseToMvPoly n p).coeff (HartsfieldAntimagic.decodeExp16 n target) =
+          HartsfieldAntimagic.lookupCodeSum target p
+@HartsfieldAntimagic.vDiffFactors : {n : ℕ} → (Fin n → Fin n × Fin n) → List (List (Fin n × ℤ))
+@HartsfieldAntimagic.hefetzFactors : {n : ℕ} → (Fin n → Fin n × Fin n) → List (List (Fin n × ℤ))
+HartsfieldAntimagic.boxCode : ℕ → ℕ
+HartsfieldAntimagic.boxCode_lt : ∀ n ≤ 15, HartsfieldAntimagic.boxCode n < 16 ^ n
+HartsfieldAntimagic.decodeExp16_boxCode : ∀ n ≤ 15,
+  HartsfieldAntimagic.decodeExp16 n (HartsfieldAntimagic.boxCode n) = HartsfieldAntimagic.boxMonomial n
+@HartsfieldAntimagic.prod_vDiffFactors_eq_vertexDiffPoly : ∀ {n : ℕ} (edges : Fin n → Fin n × Fin n)
+  (hstrict : ∀ (i : Fin n), (edges i).1 < (edges i).2) (hinj : Function.Injective edges),
+  (List.map (HartsfieldAntimagic.linearToMvPoly n) (HartsfieldAntimagic.vDiffFactors edges)).prod =
+    HartsfieldAntimagic.vertexDiffPoly (HartsfieldAntimagic.graphOfEdges edges)
+      (HartsfieldAntimagic.edgeEquivOfEdges edges hstrict hinj)
+@HartsfieldAntimagic.prod_hefetzFactors_eq_hefetzPoly : ∀ {n : ℕ} (edges : Fin n → Fin n × Fin n)
+  (hstrict : ∀ (i : Fin n), (edges i).1 < (edges i).2) (hinj : Function.Injective edges),
+  (List.map (HartsfieldAntimagic.linearToMvPoly n) (HartsfieldAntimagic.hefetzFactors edges)).prod =
+    HartsfieldAntimagic.hefetzPoly (HartsfieldAntimagic.graphOfEdges edges)
+      (HartsfieldAntimagic.edgeEquivOfEdges edges hstrict hinj)
+@HartsfieldAntimagic.hefetzBoxCoeff_eq_compute : ∀ {n : ℕ},
+  n ≤ 15 →
+    ∀ (edges : Fin n → Fin n × Fin n) (hstrict : ∀ (i : Fin n), (edges i).1 < (edges i).2)
+      (hinj : Function.Injective edges),
+      HartsfieldAntimagic.allCodesLt (16 ^ n)
+            (HartsfieldAntimagic.prodLinearTrunc n (HartsfieldAntimagic.hefetzFactors edges)) =
+          true →
+        HartsfieldAntimagic.hefetzBoxCoeff n
+            (HartsfieldAntimagic.vertexDiffPoly (HartsfieldAntimagic.graphOfEdges edges)
+              (HartsfieldAntimagic.edgeEquivOfEdges edges hstrict hinj)) =
+          HartsfieldAntimagic.lookupCodeSum (HartsfieldAntimagic.boxCode n)
+            (HartsfieldAntimagic.prodLinearTrunc n (HartsfieldAntimagic.hefetzFactors edges))
+@HartsfieldAntimagic.rawStaircaseCoeff_eq_compute : ∀ {n : ℕ},
+  n ≤ 15 →
+    ∀ (edges : Fin n → Fin n × Fin n) (hstrict : ∀ (i : Fin n), (edges i).1 < (edges i).2)
+      (hinj : Function.Injective edges) (π : Equiv.Perm (Fin n)),
+      HartsfieldAntimagic.allCodesLt (16 ^ n)
+            (HartsfieldAntimagic.prodLinearTrunc n (HartsfieldAntimagic.vDiffFactors edges)) =
+          true →
+        HartsfieldAntimagic.rawStaircaseCoeff n
+            (HartsfieldAntimagic.vertexDiffPoly (HartsfieldAntimagic.graphOfEdges edges)
+              (HartsfieldAntimagic.edgeEquivOfEdges edges hstrict hinj))
+            π =
+          HartsfieldAntimagic.lookupCodeSum (HartsfieldAntimagic.encodeExp16 n fun i => ↑(π i))
+            (HartsfieldAntimagic.prodLinearTrunc n (HartsfieldAntimagic.vDiffFactors edges))
+HartsfieldAntimagic.c3_hefetzBoxCoeff : HartsfieldAntimagic.hefetzBoxCoeff 3
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.c3Graph HartsfieldAntimagic.c3EdgeEquiv) =
+  -6
+HartsfieldAntimagic.c3_isAntimagic_via_CN : HartsfieldAntimagic.IsAntimagic HartsfieldAntimagic.c3Graph
+HartsfieldAntimagic.c4_hefetzBoxCoeff : HartsfieldAntimagic.hefetzBoxCoeff 4
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.c4Graph HartsfieldAntimagic.c4EdgeEquiv) =
+  0
+HartsfieldAntimagic.paw_rawStaircaseCoeff_swap01 : HartsfieldAntimagic.rawStaircaseCoeff 4
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.pawGraph HartsfieldAntimagic.pawEdgeEquiv)
+    (Equiv.swap 0 1) =
+  4
+HartsfieldAntimagic.c5_hefetzBoxCoeff : HartsfieldAntimagic.hefetzBoxCoeff 5
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.c5Graph HartsfieldAntimagic.c5EdgeEquiv) =
+  -980
+HartsfieldAntimagic.c5_isAntimagic_via_CN : HartsfieldAntimagic.IsAntimagic HartsfieldAntimagic.c5Graph
+HartsfieldAntimagic.tadpole32_hefetzBoxCoeff : HartsfieldAntimagic.hefetzBoxCoeff 5
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.tadpole32Graph HartsfieldAntimagic.tadpole32EdgeEquiv) =
+  -400
+HartsfieldAntimagic.tadpole32_isAntimagic_via_CN : HartsfieldAntimagic.IsAntimagic HartsfieldAntimagic.tadpole32Graph
+HartsfieldAntimagic.bull_hefetzBoxCoeff : HartsfieldAntimagic.hefetzBoxCoeff 5
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.bullGraph HartsfieldAntimagic.bullEdgeEquiv) =
+  180
+HartsfieldAntimagic.bull_isAntimagic_via_CN : HartsfieldAntimagic.IsAntimagic HartsfieldAntimagic.bullGraph
+HartsfieldAntimagic.cricket_hefetzBoxCoeff : HartsfieldAntimagic.hefetzBoxCoeff 5
+    (HartsfieldAntimagic.vertexDiffPoly HartsfieldAntimagic.cricketGraph HartsfieldAntimagic.cricketEdgeEquiv) =
+  40
+HartsfieldAntimagic.cricket_isAntimagic_via_CN : HartsfieldAntimagic.IsAntimagic HartsfieldAntimagic.cricketGraph
+'HartsfieldAntimagic.vertexSumPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexDiffPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.edgeVandermondePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.boxMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.staircaseMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.rawStaircaseCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzBoxCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.boxMonomial_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.staircaseMonomial_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.eval_edgeVandermondePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.edgeVandermondePoly_eq_det_vandermonde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.rename_edgeVandermondePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.card_pairs_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.edgeVandermondePoly_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.totalDegree_edgeVandermondePoly_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexSumPoly_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexDiffPoly_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.totalDegree_hefetzPoly_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.degree_boxMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.degree_staircaseMonomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.eval_vertexSumPoly_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzDegreeGap' does not depend on any axioms
+'HartsfieldAntimagic.two_mul_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzDegreeGap_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzDegreeGap_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzDegreeGap_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.box_capacity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.starGraph' does not depend on any axioms
+'HartsfieldAntimagic.instDecidableRelStarGraph' does not depend on any axioms
+'HartsfieldAntimagic.starEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.starGraph_edgeFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.starReducedPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.eval_ones_starReducedPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.rename_starReducedPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.starReducedPoly_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.edgeVandermonde_mul_starReducedPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.star_alternating_pigeonhole_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.edgeVandermondePoly_eq_sum_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sign_fin_revPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.staircaseMonomial_add_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vandermonde_antisymmetrization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.isAntimagic_of_hefetzBoxCoeff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.seqAvoidCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.seqAvoidCounterexample_isHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.seqAvoidCounterexample_rawStaircaseCoeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.seqAvoidCounterexample_eval_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.seqAvoidCounterexample_hefetzBoxCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.rename_vertexDiffPoly_of_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzBoxCoeff_eq_zero_of_signReversingAut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.cycleGraph' does not depend on any axioms
+'HartsfieldAntimagic.instDecidableRelCycleGraph' does not depend on any axioms
+'HartsfieldAntimagic.cycleEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.cycleGraph_edgeFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sign_cyclicShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sign_evenCycle_reflV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graphOfEdges' does not depend on any axioms
+'HartsfieldAntimagic.instDecidableRelGraphOfEdges' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.edgeEquivOfEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.edgeEquivOfEdges_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.c3Edges' depends on axioms: [propext]
+'HartsfieldAntimagic.c4Edges' depends on axioms: [propext]
+'HartsfieldAntimagic.pawEdges' depends on axioms: [propext]
+'HartsfieldAntimagic.c5Edges' depends on axioms: [propext]
+'HartsfieldAntimagic.bannerEdges' depends on axioms: [propext]
+'HartsfieldAntimagic.tadpole32Edges' depends on axioms: [propext]
+'HartsfieldAntimagic.bullEdges' depends on axioms: [propext]
+'HartsfieldAntimagic.cricketEdges' depends on axioms: [propext]
+'HartsfieldAntimagic.c3Graph' depends on axioms: [propext]
+'HartsfieldAntimagic.c4Graph' depends on axioms: [propext]
+'HartsfieldAntimagic.pawGraph' depends on axioms: [propext]
+'HartsfieldAntimagic.c5Graph' depends on axioms: [propext]
+'HartsfieldAntimagic.bannerGraph' depends on axioms: [propext]
+'HartsfieldAntimagic.tadpole32Graph' depends on axioms: [propext]
+'HartsfieldAntimagic.bullGraph' depends on axioms: [propext]
+'HartsfieldAntimagic.cricketGraph' depends on axioms: [propext]
+'HartsfieldAntimagic.c3EdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.c4EdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pawEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.c5EdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bannerEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tadpole32EdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bullEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.cricketEdgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.banner_hefetzBoxCoeff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.paw_vertexDiffPoly_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.paw_matchingSwap_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.paw_hefetzBoxCoeff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.paw_all_aut_sign_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBoxEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBoxEquiv.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBoxEquiv.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBoxEquiv.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBoxEquiv.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsBoxEquiv.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.decodeExp16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.decodeExp16_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.encodeExp16' depends on axioms: [propext]
+'HartsfieldAntimagic.encodeExp16_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.decodeExp16_add_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.decodeExp16_encodeExp16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sparseToMvPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sparseToMvPoly_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sparseToMvPoly_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.mergeAddStep' does not depend on any axioms
+'HartsfieldAntimagic.mergeAdd' does not depend on any axioms
+'HartsfieldAntimagic.sparseToMvPoly_mergeAddStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sparseToMvPoly_mergeAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.shiftScaleTrunc' depends on axioms: [propext]
+'HartsfieldAntimagic.isBoxEquiv_shiftScaleTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.mulLinearTrunc' depends on axioms: [propext]
+'HartsfieldAntimagic.linearToMvPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.isBoxEquiv_mulLinearTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.prodLinearTrunc' depends on axioms: [propext]
+'HartsfieldAntimagic.isBoxEquiv_prodLinearTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.lookupCodeSum' does not depend on any axioms
+'HartsfieldAntimagic.allCodesLt' does not depend on any axioms
+'HartsfieldAntimagic.decodeExp16_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.coeff_sparseToMvPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vDiffFactors' does not depend on any axioms
+'HartsfieldAntimagic.hefetzFactors' does not depend on any axioms
+'HartsfieldAntimagic.boxCode' depends on axioms: [propext]
+'HartsfieldAntimagic.boxCode_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.decodeExp16_boxCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.prod_vDiffFactors_eq_vertexDiffPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.prod_hefetzFactors_eq_hefetzPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hefetzBoxCoeff_eq_compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.rawStaircaseCoeff_eq_compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.c3_hefetzBoxCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.c3_isAntimagic_via_CN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.c4_hefetzBoxCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.paw_rawStaircaseCoeff_swap01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.c5_hefetzBoxCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.c5_isAntimagic_via_CN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tadpole32_hefetzBoxCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tadpole32_isAntimagic_via_CN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bull_hefetzBoxCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bull_isAntimagic_via_CN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.cricket_hefetzBoxCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.cricket_isAntimagic_via_CN' depends on axioms: [propext, Classical.choice, Quot.sound]
+@HartsfieldAntimagic.decidableRel_deleteEdges_singleton : {V : Type u_1} →
+  [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (e : Sym2 V) → DecidableRel (G.deleteEdges {e}).Adj
+@HartsfieldAntimagic.antimagicCount_fintype_congr : ∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V)
+  (h1 h2 : Fintype ↑G.edgeSet), HartsfieldAntimagic.antimagicCount G = HartsfieldAntimagic.antimagicCount G
+@HartsfieldAntimagic.deleteEdge_edgeFinset : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (e : Sym2 V), (G.deleteEdges {e}).edgeFinset = G.edgeFinset.erase e
+@HartsfieldAntimagic.deleteEdge_edgeFinset_card : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] (e0 : ↑G.edgeSet),
+  (G.deleteEdges {↑e0}).edgeFinset.card = G.edgeFinset.card - 1
+@HartsfieldAntimagic.mem_edgeSet_deleteEdge : ∀ {V : Type u_1} {G : SimpleGraph V} {e0 x : Sym2 V},
+  x ∈ (G.deleteEdges {e0}).edgeSet ↔ x ∈ G.edgeSet ∧ x ≠ e0
+@HartsfieldAntimagic.vertexSum_deleteEdge_shift_add_degree : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {r : ℕ},
+  G.IsRegularOfDegree r →
+    ∀ (e0 : ↑G.edgeSet) (f : HartsfieldAntimagic.EdgeLabeling G),
+      (∀ (e : ↑G.edgeSet), 1 ≤ f e) →
+        f e0 = 1 →
+          ∀ (g : HartsfieldAntimagic.EdgeLabeling (G.deleteEdges {↑e0})),
+            (∀ (e : ↑(G.deleteEdges {↑e0}).edgeSet), g e = f ⟨↑e, ⋯⟩ - 1) →
+              ∀ (v : V),
+                HartsfieldAntimagic.vertexSum (G.deleteEdges {↑e0}) g v + r = HartsfieldAntimagic.vertexSum G f v
+@HartsfieldAntimagic.regular_zero_shift_equiv : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] →
+      (G : SimpleGraph V) →
+        [inst_2 : DecidableRel G.Adj] →
+          {r : ℕ} →
+            G.IsRegularOfDegree r →
+              1 ≤ G.edgeFinset.card →
+                { f // HartsfieldAntimagic.IsAntimagicLabeling G f } ≃
+                  (e0 : ↑G.edgeSet) × { g // HartsfieldAntimagic.IsAntimagicLabeling (G.deleteEdges {↑e0}) g }
+@HartsfieldAntimagic.regular_zero_shift_deletion : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {r : ℕ},
+  G.IsRegularOfDegree r →
+    1 ≤ G.edgeFinset.card →
+      HartsfieldAntimagic.antimagicCount G = ∑ e, HartsfieldAntimagic.antimagicCount (G.deleteEdges {↑e})
+@HartsfieldAntimagic.regular_zero_shift_deletion_finset : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {r : ℕ},
+  G.IsRegularOfDegree r →
+    1 ≤ G.edgeFinset.card →
+      HartsfieldAntimagic.antimagicCount G = ∑ e ∈ G.edgeFinset, HartsfieldAntimagic.antimagicCount (G.deleteEdges {e})
+@HartsfieldAntimagic.IsEdgeTransitive : {V : Type u_1} → SimpleGraph V → Prop
+@HartsfieldAntimagic.Iso.deleteEdge : {V : Type u_1} →
+  {W : Type u_2} →
+    {G : SimpleGraph V} →
+      {H : SimpleGraph W} → (φ : G ≃g H) → (e : Sym2 V) → G.deleteEdges {e} ≃g H.deleteEdges {Sym2.map (⇑φ) e}
+@HartsfieldAntimagic.regular_edgeTransitive_deletion : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {r : ℕ},
+  G.IsRegularOfDegree r →
+    HartsfieldAntimagic.IsEdgeTransitive G →
+      ∀ (e0 : ↑G.edgeSet),
+        HartsfieldAntimagic.antimagicCount G =
+          G.edgeFinset.card * HartsfieldAntimagic.antimagicCount (G.deleteEdges {↑e0})
+@HartsfieldAntimagic.normalizedAntimagicDensity : {V : Type u_1} →
+  [DecidableEq V] → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → ℚ
+@HartsfieldAntimagic.regular_edgeTransitive_density : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {r : ℕ},
+  G.IsRegularOfDegree r →
+    HartsfieldAntimagic.IsEdgeTransitive G →
+      ∀ (e0 : ↑G.edgeSet),
+        HartsfieldAntimagic.normalizedAntimagicDensity G =
+          HartsfieldAntimagic.normalizedAntimagicDensity (G.deleteEdges {↑e0})
+HartsfieldAntimagic.cycleGraph_isRegularOfDegree : ∀ (n : ℕ),
+  3 ≤ n → (HartsfieldAntimagic.cycleGraph n).IsRegularOfDegree 2
+HartsfieldAntimagic.cycleGraph_isEdgeTransitive : ∀ (n : ℕ),
+  3 ≤ n → HartsfieldAntimagic.IsEdgeTransitive (HartsfieldAntimagic.cycleGraph n)
+HartsfieldAntimagic.cycleGraph_deleteEdge_iso_pathGraph : (n : ℕ) →
+  (hn : 3 ≤ n) →
+    (HartsfieldAntimagic.cycleGraph n).deleteEdges {s(⟨n - 1, ⋯⟩, ⟨0, ⋯⟩)} ≃g HartsfieldAntimagic.pathGraph n
+HartsfieldAntimagic.antimagicCount_cycleGraph : ∀ (n : ℕ),
+  3 ≤ n →
+    HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.cycleGraph n) =
+      n * HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.pathGraph n)
+HartsfieldAntimagic.normalizedAntimagicDensity_cycleGraph : ∀ (n : ℕ),
+  3 ≤ n →
+    HartsfieldAntimagic.normalizedAntimagicDensity (HartsfieldAntimagic.cycleGraph n) =
+      HartsfieldAntimagic.normalizedAntimagicDensity (HartsfieldAntimagic.pathGraph n)
+HartsfieldAntimagic.completeGraph_isRegularOfDegree : ∀ (n : ℕ), ⊤.IsRegularOfDegree (n - 1)
+HartsfieldAntimagic.completeGraph_edgeFinset_card : ∀ (n : ℕ), ⊤.edgeFinset.card = n.choose 2
+HartsfieldAntimagic.completeGraph_isEdgeTransitive : ∀ (n : ℕ), HartsfieldAntimagic.IsEdgeTransitive ⊤
+HartsfieldAntimagic.antimagicCount_completeGraph : ∀ (n : ℕ) (e0 : ↑⊤.edgeSet),
+  HartsfieldAntimagic.antimagicCount ⊤ = n.choose 2 * HartsfieldAntimagic.antimagicCount (⊤.deleteEdges {↑e0})
+HartsfieldAntimagic.normalizedAntimagicDensity_completeGraph : ∀ (n : ℕ) (e0 : ↑⊤.edgeSet),
+  HartsfieldAntimagic.normalizedAntimagicDensity ⊤ =
+    HartsfieldAntimagic.normalizedAntimagicDensity (⊤.deleteEdges {↑e0})
+HartsfieldAntimagic.antimagicCount_starGraph : ∀ (m : ℕ),
+  2 ≤ m → HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.starGraph m) = m.factorial
+HartsfieldAntimagic.normalizedAntimagicDensity_starGraph : ∀ (m : ℕ),
+  2 ≤ m → HartsfieldAntimagic.normalizedAntimagicDensity (HartsfieldAntimagic.starGraph m) = 1
+@HartsfieldAntimagic.insertEverywhere : {α : Type u_1} → α → List α → List (List α)
+@HartsfieldAntimagic.permsOf : {α : Type u_1} → List α → List (List α)
+@HartsfieldAntimagic.mem_insertEverywhere_iff : ∀ {α : Type u_1} (x : α) (ys l : List α),
+  l ∈ HartsfieldAntimagic.insertEverywhere x ys ↔ ∃ l₁ l₂, ys = l₁ ++ l₂ ∧ l = l₁ ++ x :: l₂
+@HartsfieldAntimagic.insertEverywhere_nodup : ∀ {α : Type u_1} (x : α) (ys : List α),
+  x ∉ ys → (HartsfieldAntimagic.insertEverywhere x ys).Nodup
+@HartsfieldAntimagic.insertEverywhere_disjoint : ∀ {α : Type u_1} (x : α) {ys₁ ys₂ : List α},
+  x ∉ ys₁ →
+    x ∉ ys₂ →
+      ys₁ ≠ ys₂ → ∀ l ∈ HartsfieldAntimagic.insertEverywhere x ys₁, l ∉ HartsfieldAntimagic.insertEverywhere x ys₂
+@HartsfieldAntimagic.mem_permsOf_iff : ∀ {α : Type u_1} (xs p : List α), p ∈ HartsfieldAntimagic.permsOf xs ↔ p.Perm xs
+@HartsfieldAntimagic.nodup_permsOf : ∀ {α : Type u_1} (xs : List α), xs.Nodup → (HartsfieldAntimagic.permsOf xs).Nodup
+@HartsfieldAntimagic.vertexSumList : {n m : ℕ} → (Fin m → Fin n × Fin n) → List ℕ → Fin n → ℕ
+HartsfieldAntimagic.listNodupBool : List ℕ → Bool
+HartsfieldAntimagic.listNodupBool_eq_true_iff : ∀ (l : List ℕ), HartsfieldAntimagic.listNodupBool l = true ↔ l.Nodup
+@HartsfieldAntimagic.isAntimagicList : {n m : ℕ} → (Fin m → Fin n × Fin n) → List ℕ → Bool
+@HartsfieldAntimagic.countAntimagicEdges : {n m : ℕ} → (Fin m → Fin n × Fin n) → ℕ
+@HartsfieldAntimagic.antimagicCount_graphOfEdges_eq : ∀ {n m : ℕ} (edges : Fin m → Fin n × Fin n),
+  (∀ (i : Fin m), (edges i).1 < (edges i).2) →
+    Function.Injective edges →
+      HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.graphOfEdges edges) =
+        HartsfieldAntimagic.countAntimagicEdges edges
+HartsfieldAntimagic.pathEdges : (n : ℕ) → Fin (n - 1) → Fin n × Fin n
+HartsfieldAntimagic.k4MinusEEdges : Fin 5 → Fin 4 × Fin 4
+HartsfieldAntimagic.pathGraphIsoGraphOfEdges : (n : ℕ) →
+  1 ≤ n → HartsfieldAntimagic.pathGraph n ≃g HartsfieldAntimagic.graphOfEdges (HartsfieldAntimagic.pathEdges n)
+HartsfieldAntimagic.k4MinusEIsoGraphOfEdges : ⊤.deleteEdges {s(0, 1)} ≃g
+  HartsfieldAntimagic.graphOfEdges HartsfieldAntimagic.k4MinusEEdges
+HartsfieldAntimagic.antimagicCount_pathGraph_3 : HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.pathGraph 3) =
+  2
+HartsfieldAntimagic.antimagicCount_cycleGraph_3 : HartsfieldAntimagic.antimagicCount
+    (HartsfieldAntimagic.cycleGraph 3) =
+  6
+HartsfieldAntimagic.antimagicCount_pathGraph_4 : HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.pathGraph 4) =
+  2
+HartsfieldAntimagic.antimagicCount_cycleGraph_4 : HartsfieldAntimagic.antimagicCount
+    (HartsfieldAntimagic.cycleGraph 4) =
+  8
+HartsfieldAntimagic.antimagicCount_starGraph_3 : HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.starGraph 3) =
+  6
+HartsfieldAntimagic.antimagicCount_pawGraph : HartsfieldAntimagic.antimagicCount HartsfieldAntimagic.pawGraph = 8
+HartsfieldAntimagic.antimagicCount_pathGraph_5 : HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.pathGraph 5) =
+  6
+HartsfieldAntimagic.antimagicCount_cycleGraph_5 : HartsfieldAntimagic.antimagicCount
+    (HartsfieldAntimagic.cycleGraph 5) =
+  30
+HartsfieldAntimagic.antimagicCount_starGraph_4 : HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.starGraph 4) =
+  24
+HartsfieldAntimagic.antimagicCount_tadpole32Graph : HartsfieldAntimagic.antimagicCount
+    HartsfieldAntimagic.tadpole32Graph =
+  30
+HartsfieldAntimagic.antimagicCount_bannerGraph : HartsfieldAntimagic.antimagicCount HartsfieldAntimagic.bannerGraph = 48
+HartsfieldAntimagic.antimagicCount_K4_minus_e : HartsfieldAntimagic.antimagicCount (⊤.deleteEdges {s(0, 1)}) = 40
+HartsfieldAntimagic.antimagicCount_K4 : HartsfieldAntimagic.antimagicCount ⊤ = 240
+HartsfieldAntimagic.antimagicCount_pathGraph_6 : HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.pathGraph 6) =
+  16
+HartsfieldAntimagic.antimagicCount_cycleGraph_6 : HartsfieldAntimagic.antimagicCount
+    (HartsfieldAntimagic.cycleGraph 6) =
+  96
+HartsfieldAntimagic.normalizedDensity_trichotomy_witnesses : HartsfieldAntimagic.normalizedAntimagicDensity
+      (HartsfieldAntimagic.pathGraph 5) <
+    HartsfieldAntimagic.normalizedAntimagicDensity HartsfieldAntimagic.bannerGraph ∧
+  HartsfieldAntimagic.normalizedAntimagicDensity (HartsfieldAntimagic.pathGraph 4) =
+      HartsfieldAntimagic.normalizedAntimagicDensity HartsfieldAntimagic.pawGraph ∧
+    HartsfieldAntimagic.normalizedAntimagicDensity (HartsfieldAntimagic.pathGraph 5) =
+        HartsfieldAntimagic.normalizedAntimagicDensity HartsfieldAntimagic.tadpole32Graph ∧
+      HartsfieldAntimagic.normalizedAntimagicDensity HartsfieldAntimagic.pawGraph <
+          HartsfieldAntimagic.normalizedAntimagicDensity (HartsfieldAntimagic.starGraph 3) ∧
+        HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.pathGraph 3) =
+          HartsfieldAntimagic.antimagicCount (HartsfieldAntimagic.pathGraph 4)
+'HartsfieldAntimagic.decidableRel_deleteEdges_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_fintype_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.deleteEdge_edgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.deleteEdge_edgeFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.mem_edgeSet_deleteEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexSum_deleteEdge_shift_add_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.regular_zero_shift_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.regular_zero_shift_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.regular_zero_shift_deletion_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.IsEdgeTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.Iso.deleteEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.regular_edgeTransitive_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.normalizedAntimagicDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.regular_edgeTransitive_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.cycleGraph_isRegularOfDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.cycleGraph_isEdgeTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.cycleGraph_deleteEdge_iso_pathGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.normalizedAntimagicDensity_cycleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.completeGraph_isRegularOfDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.completeGraph_edgeFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.completeGraph_isEdgeTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_completeGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.normalizedAntimagicDensity_completeGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.antimagicCount_starGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.normalizedAntimagicDensity_starGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.insertEverywhere' does not depend on any axioms
+'HartsfieldAntimagic.permsOf' does not depend on any axioms
+'HartsfieldAntimagic.mem_insertEverywhere_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.insertEverywhere_nodup' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.insertEverywhere_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.mem_permsOf_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.nodup_permsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexSumList' depends on axioms: [propext]
+'HartsfieldAntimagic.listNodupBool' does not depend on any axioms
+'HartsfieldAntimagic.listNodupBool_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.isAntimagicList' depends on axioms: [propext]
+'HartsfieldAntimagic.countAntimagicEdges' depends on axioms: [propext]
+'HartsfieldAntimagic.antimagicCount_graphOfEdges_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pathEdges' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.k4MinusEEdges' depends on axioms: [propext]
+'HartsfieldAntimagic.pathGraphIsoGraphOfEdges' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.k4MinusEIsoGraphOfEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pathGraph_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pathGraph_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_starGraph_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pawGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pathGraph_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_starGraph_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_tadpole32Graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_bannerGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_K4_minus_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_K4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pathGraph_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.normalizedDensity_trichotomy_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.Witnesses.regular_zero_shift_deletion_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.prop_census_extremal_trees_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.bsa_modular_shell_lifting_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.holeJumpStar_isBSALabeling_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.graftedHoleJump_odd_and_even_antimagic_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.graftedHoleJump_both_invariants_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.graftedHoleJump_both_outside_all_classes_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.bsa_grafted_isAntimagic_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.even_order_zero_mod_leaf_extension_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.path_isBSACore_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.Witnesses.subdivStar_isBSACore_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.holeJump_sum_leg0_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.Witnesses.graftedHoleJump_zero_mod_and_ext_antimagic_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.regular_edgeTransitive_deletion_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.antimagicCount_cycleGraph_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.antimagicCount_completeGraph_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.antimagicCount_starGraph_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.hefetzDegreeGap_le_zero_iff_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.no_box_monomial_of_degreeGap_pos_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.hefetzDegreeGap_isTree_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.hefetzBoxCoeff_eq_zero_of_signReversingAut_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.Witnesses.evenCycle_hefetzBoxCoeff_eq_zero_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.prop_census_a_path_unique_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.star_unique_all_antimagic_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.prop_census_extremal_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.prop_small_a_path_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.prop_small_b_connected_le_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.prop_small_paths_and_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_isAntimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJump_invariants_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJump_outside_all_classes_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJump_zero_mod_and_ext_antimagic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJump_both_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJump_both_outside_all_classes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJump_isEvenChildrenGrafting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpVert_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_edgeFinset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.bsaShellLiftLabeling_vertexSum_inl_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJump_zero_mod_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.leafExtendGraph_neighborFinset_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.leafExtendGraph_neighborFinset_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.leafExtendGraph_degree_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.leafExtendGraph_degree_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_adj_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_neighborFinset_leg0_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_neighborFinset_leg0_mid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_neighborFinset_leg0_tip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_neighborFinset_short_mid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_neighborFinset_short_tip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_neighborFinset_graft0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_neighborFinset_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_degree_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_degree_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.card_filter_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.card_filter_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_degree_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_degree_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.isAcyclic_induce' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.eq_of_reachable_isolated' does not depend on any axioms
+'HartsfieldAntimagic.exists_cut_between_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.no_path_containing_three_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpBranch_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpCoord_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.natAbs_sub_le_walk_length' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.natAbs_sub_le_edist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_edist_leg0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_edist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.ClassRootedMinTwoChildren.to_atMostOneDeg2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.twoCopiesJoined_degree_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.twoCopiesJoined_degree_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.iso_degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.not_classMuthukkumarRajendran_of_odd_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_not_classMuthukkumarRajendran' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpTree_outside_all_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.graftedHoleJumpExtTree_outside_all_classes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.forEachSplit_eq' depends on axioms: [propext]
+'HartsfieldAntimagic.splitsAux_map_fst' depends on axioms: [propext]
+'HartsfieldAntimagic.splits_map_fst' depends on axioms: [propext]
+'HartsfieldAntimagic.mem_splitsAux_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.mem_splits_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.splits_perm' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.permsOf_perm_splits_flatMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.permsOf_filter_length_eq_forEachSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.elem_nat_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.elem_nat_eq_false_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.pathDfs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pathSumsAux_length' depends on axioms: [propext]
+'HartsfieldAntimagic.pathSums_length' depends on axioms: [propext]
+'HartsfieldAntimagic.pathSumsAux_getElem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexSumList_pathEdges_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.pathSumsAux_append_singleton' depends on axioms: [propext]
+'HartsfieldAntimagic.pathSums_cons_append_singleton_perm' depends on axioms: [propext]
+'HartsfieldAntimagic.pathSumsAux_ne_nil' depends on axioms: [propext]
+'HartsfieldAntimagic.pathSumsAux_append_singleton_dropLast' depends on axioms: [propext]
+'HartsfieldAntimagic.pathSums_append_singleton' depends on axioms: [propext]
+'HartsfieldAntimagic.pathSums_reverse' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.headD_eq_getLastD_reverse' depends on axioms: [propext]
+'HartsfieldAntimagic.getLastD_eq_headD_reverse' depends on axioms: [propext]
+'HartsfieldAntimagic.headD_ne_getLastD_of_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.mem_orderedPairsFrom_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.nodup_orderedPairsFrom' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.range'_pairwise_lt' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pathGraph_eq_two_mul_pathPairsSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.pathPairsSum_7' depends on axioms: [propext]
+'HartsfieldAntimagic.pathPairsSum_8' depends on axioms: [propext]
+'HartsfieldAntimagic.pathPairsSum_9' depends on axioms: [propext]
+'HartsfieldAntimagic.antimagicCount_pathGraph_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pathGraph_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_pathGraph_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.path10ChunkA_sum' depends on axioms: [propext]
+'HartsfieldAntimagic.path10ChunkB_sum' depends on axioms: [propext]
+'HartsfieldAntimagic.path10ChunkC_sum' depends on axioms: [propext]
+'HartsfieldAntimagic.path10ChunkD_sum' depends on axioms: [propext]
+'HartsfieldAntimagic.orderedPairsFrom_range_9' does not depend on any axioms
+'HartsfieldAntimagic.pathPairsSum_10' depends on axioms: [propext]
+'HartsfieldAntimagic.antimagicCount_pathGraph_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cycleGraph_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_bullGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_cricketGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hasPair_comm' depends on axioms: [Quot.sound]
+'HartsfieldAntimagic.isValidEdgePerm_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.two_le_antimagicCount_of_checkCanonSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.isAntimagic_of_pos_antimagicCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.BTrie.lookup_isSome_of_isComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.BTrie.allCheck_sound' depends on axioms: [propext]
+'HartsfieldAntimagic.mem_reachStep_of_mem' does not depend on any axioms
+'HartsfieldAntimagic.mem_reachStep_of_pair' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.mem_reachIter_mono' does not depend on any axioms
+'HartsfieldAntimagic.mem_reachIter_of_walk' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.isConnectedPairs_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.connected_antimagic_of_trie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.canonConnected3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.canonConnected4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.canonConnected5_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.canonConnected6_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie3_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie4_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie5_d2_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie5_d2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie5_d3_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie5_d3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie5_d4_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie5_d4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d2_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d3_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d4_1_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d4_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d4_2_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d4_2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d4_3_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d4_3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d4_4_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d4_4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_0_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_0_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_1_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_2_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_3_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_4_complete' depends on axioms: [propext]
+'HartsfieldAntimagic.trie6_d5_4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.exists_perm_map_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_perm_map_finset_fixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.iso_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.permGraph_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_maxDeg_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_bridge_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.adj_iff_selectEdges' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.cover_of_forbid' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.connected_fin3_antimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.connected_fin4_antimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagic_ge2_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.connected_fin5_antimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.connected_fin6_antimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.one_le_degree_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tree_no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.iso_starGraph_of_degree_eq_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_two_internal_of_not_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.degree_eq_one_of_max_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_nonadj_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_min_internal_adj_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_bijectiveEdgeLabeling_extending_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.card_incidentEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.vertexSum_eq_sum_incidentEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_non_antimagic_of_leaf_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_non_antimagic_of_adj_equal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_non_antimagic_of_not_star_le_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_lt_factorial_of_non_antimagic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.iso_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.two_le_degree_of_mem_path_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.exists_leaf_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hasPair_eq_false_of_allVertsLt' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.leafExt_step_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tree_fin3_iso_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.leafExtTable3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable5_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable6_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable7_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable8_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable9_chunk0' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable9_chunk1' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable9_chunk2' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable9_chunk3' depends on axioms: [propext]
+'HartsfieldAntimagic.leafExtTable9_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.tree_fin4_iso_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tree_fin5_iso_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tree_fin6_iso_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tree_fin7_iso_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tree_fin8_iso_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tree_fin9_iso_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tree_fin10_iso_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.evalPlan_br_none' depends on axioms: [propext]
+'HartsfieldAntimagic.evalPlan_br_some' depends on axioms: [propext]
+'HartsfieldAntimagic.nat_ne_of_beq_false' depends on axioms: [propext]
+'HartsfieldAntimagic.nat_beq_false_of_ne' does not depend on any axioms
+'HartsfieldAntimagic.nat_beq_eq_true_iff' depends on axioms: [propext]
+'HartsfieldAntimagic.nat_beq_eq_false_iff' depends on axioms: [propext]
+'HartsfieldAntimagic.nat_lt_of_blt_true' does not depend on any axioms
+'HartsfieldAntimagic.nat_add_eq' does not depend on any axioms
+'HartsfieldAntimagic.inList_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.inList_eq_false_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.nodupNat_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.inPairList_eq_true_iff' depends on axioms: [propext]
+'HartsfieldAntimagic.nodupPairs_eq_true_iff' depends on axioms: [propext]
+'HartsfieldAntimagic.sumNatList_eq_sum' depends on axioms: [propext]
+'HartsfieldAntimagic.factNat_eq_factorial' depends on axioms: [propext]
+'HartsfieldAntimagic.getAt_eq_getD' depends on axioms: [propext]
+'HartsfieldAntimagic.addAt_length' depends on axioms: [propext]
+'HartsfieldAntimagic.getAt_addAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.getAt_replicate_zero' does not depend on any axioms
+'HartsfieldAntimagic.removeOne_some_perm' depends on axioms: [propext]
+'HartsfieldAntimagic.allDisjSeen_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.okFresh_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.ok3_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.ok4_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.hasPairRaw_eq_hasPair' does not depend on any axioms
+'HartsfieldAntimagic.isPermRaw_eq_isPermFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.isIsoRaw_eq_isIsoPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.nodup_length_le_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.perm_of_subset_length_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.perm_range_of_nodup_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.permsOf_perm_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.length_permsOf_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.length_permsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sum_map_le_of_subset_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.validTags_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.evalTags_eq_sum_validTags' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.evalTags_le_sum_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.length_filter_head_split' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.length_filter_head_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.length_filter_le_of_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.chooseSplits_mem' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.chooseSplits_pairwise_not_perm' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.edgeListVertexSum_nil' depends on axioms: [propext]
+'HartsfieldAntimagic.edgeListVertexSum_cons' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.edgeListVertexSum_append' depends on axioms: [propext]
+'HartsfieldAntimagic.edgeListVertexSum_eq_zero_of_not_hasVert' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.edgeListVertexSum_cherry_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.edgeListVertexSum_cherry_other' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.edgeListVertexSum_cherry_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.tailFinalSums_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.stepsFinalSums_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.isAntimagicEdgeList_iff_stepsFinalSums_nodup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HartsfieldAntimagic.perm_of_idxList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.perm3Idx_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.perm4Idx_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.perm211Idx_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.chk3Sums_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.chk211Sums_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.chk4Sums_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.length_filter_eq_sum_ite' depends on axioms: [propext]
+'HartsfieldAntimagic.evalCherrySplits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.evalTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.goodPerm_step_iff' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.evalTrie_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.evalChildren_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.evalRootBranch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.sumRootBranches_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_simpleGraphOfPairs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.edgeListVertexSum_eq_finRange' depends on axioms: [propext, Quot.sound]
+'HartsfieldAntimagic.two_mul_lt_le_filter_antimagic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.antimagicCount_ge_of_evalPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.plan_4_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_4_1' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_5_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_5_1' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_5_2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_5_2' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_6_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_6_1' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_6_2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_6_2' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_6_3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_6_3' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_6_4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_6_4' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_6_5_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_6_5' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_1' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_2' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_3' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_4' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_5_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_5' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_6_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_6' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_7_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_7' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_8_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_8' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_9_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_9' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_7_10_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_7_10' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_1' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_2' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_3' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_4' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_5_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_5' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_6_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_6' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_7_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_7' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_8_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_8' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_9_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_9' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_10_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_10' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_11_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_11' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_12_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_12' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_13_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_13' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_14_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_14' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_15_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_15' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_16_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_16' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_17_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_17' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_18_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_18' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_19_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_19' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_20_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_20' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_21_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_21' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_8_22_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_8_22' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_1' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_2' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_3' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_4' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_5_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_5' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_6_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_6' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_7_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_7' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_8_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_8' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_9_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_9' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_10_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_10' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_11_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_11' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_12_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_12' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_13_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_13' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_14_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_14' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_15_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_15' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_16_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_16' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_17_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_17' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_18_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_18' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_19_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_19' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_20_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_20' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_21_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_21' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_22_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_22' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_23_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_23' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_24_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_24' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_25_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_25' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_26_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_26' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_27_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_27' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_28_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_28' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_29_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_29' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_30_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_30' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_31_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_31' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_32_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_32' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_33_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_33' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_34_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_34' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_35_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_35' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_36_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_36' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_37_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_37' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_38_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_38' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_39_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_39_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_39_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_39_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_39_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_39_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_39_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_39_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_39' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_40_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_40' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_41_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_41' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_42_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_42_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_42_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_42_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_42_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_42_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_42_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_42_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_42_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_42' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_43_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_43' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_44_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_44_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_44_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_44_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_44_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_44_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_44_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_44_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_44_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_44' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_45_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_45' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_9_46_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_46_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_46_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_46_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_46_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_46_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_46_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_46_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_9_46_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_9_46' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_6_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_6' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_7_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_7' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_28_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_28' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_31_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_31_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_31_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_31' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_33_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_33' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_42_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_42' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_47_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_47' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_72_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_72' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_92_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_92_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_92' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_25_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_25' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_35_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_35' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_39_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_39' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_46_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_46_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_46_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_46_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_46_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_46_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_46' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_70_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_70' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_93_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_93_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_93_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_93_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_93_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_93_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_93_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_93_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_93_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_93' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_103_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_103_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_103' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_4_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_4' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_8_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_8' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_41_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_41_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_41_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_41_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_41_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_41_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_41' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_68_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_68' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_73_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_73' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_75_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_75' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_80_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_80_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_80' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_100_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_100_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_100' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_10_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_10_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_10_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_10' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_30_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_30' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_45_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_45' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_50_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_50_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_50' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_52_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_52_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_52_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_52_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_52' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_64_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_64' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_69_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_69_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_69' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_88_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_88_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_88' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_105_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_105_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_105' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_12_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_12' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_16_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_16' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_17_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_17' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_40_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_40_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_40' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_49_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_49_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_49_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_49' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_58_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_58_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_58' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_71_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_71_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_71' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_74_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_74' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_77_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_77_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_77_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_77_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_77_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_77_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_77_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_77_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_77_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_77' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_94_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_94_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_94_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_94_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_94_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_94_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_94_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_94_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_94_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_94' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_1_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_1' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_9_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_9' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_13_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_13' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_14_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_14' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_24_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_24' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_34_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_34' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_37_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_37_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_37_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_37_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_37' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_43_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_43_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_43' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_56_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_56_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_56_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_56_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_56_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_56_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_56_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_56_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_56_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_56' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_66_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_66' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_87_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_87_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_87' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_91_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_91_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_91_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_91_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_91_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_91_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_91_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_91_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_91_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_91' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_98_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_98_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_98' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_29_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_29_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_29_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_29' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_38_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_38_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_38_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_38_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_38_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_38_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_38_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_38_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_38_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_38' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_51_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_51' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_54_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_54' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_57_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_57' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_59_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_59_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_59' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_63_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_63' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_83_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_83_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_83' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_97_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_97_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_97' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_99_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_99_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_99_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_99_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_99_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_99_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_99_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_99_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_99_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_99' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_101_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_101_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_101_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_101_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_101_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_101_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_101_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_101_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_101_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_101' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_2_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_2' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_3_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_3' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_11_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_11' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_15_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_15' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_18_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_18_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_18_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_18' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_23_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_23_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_23_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_23_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_23_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_23_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_23_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_23_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_23_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_23' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_26_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_26' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_27_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_27_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_27' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_36_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_36' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_62_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_62_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_62' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_65_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_65_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_65_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_65_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_65_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_65' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_78_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_78_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_78' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_84_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_84_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_84_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_84_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_84_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_84_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_84_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_84_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_84_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_84' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_102_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_102_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_102' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_19_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_19' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_22_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_22_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_22_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_22' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_32_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_32' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_48_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_48' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_53_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_53_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_53_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_53_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_53_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_53_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_53_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_53_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_53_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_53' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_55_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_55_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_55_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_55_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_55_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_55_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_55_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_55_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_55_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_55' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_81_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_81_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_81_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_81_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_81_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_81_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_81_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_81_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_81_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_81' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_86_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_86_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_86' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_89_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_89_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_89' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_90_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_90_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_90_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_90_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_90_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_90_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_90_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_90_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_90_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_90' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_96_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_96_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_96' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_104_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_104' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_5_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_5' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_20_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_20' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_21_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_21' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_44_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_44_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_44' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_60_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_60_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_60' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_61_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_61_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_61' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_67_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_67_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_67_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_67_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_67' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_76_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_76_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_76' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_79_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_79_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_79_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_79_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_79_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_79_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_79_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_79_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_79_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_79' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_82_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_82_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_82' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_85_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r1' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r2' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r3' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r4' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r5' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r6' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r7' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r8' depends on axioms: [propext]
+'HartsfieldAntimagic.br_10_85_r9' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_85' depends on axioms: [propext]
+'HartsfieldAntimagic.plan_10_95_valid' depends on axioms: [propext]
+'HartsfieldAntimagic.bound_10_95' depends on axioms: [propext]
+'HartsfieldAntimagic.canonTrees4_gt_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.canonTrees5_gt_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.canonTrees6_gt_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.canonTrees7_gt_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.canonTrees8_gt_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.canonTrees9_gt_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.canonTrees10_gt_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartsfieldAntimagic.path_unique_min_of_catalog' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,7 +6,7 @@
     }
   ],
   "title": "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2) (Lean 4 Formalization)",
-  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24 numbered paper statements (1,420 axiom-audited public declarations in HartsfieldAntimagic.VerifyDraft2, 25 compared headline theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only). The general Hartsfield-Ringel antimagic conjecture remains open. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24 numbered paper statements in full (31 compared headline theorems proved in Solution.lean; 1,449 declarations explicitly listed in HartsfieldAntimagic/VerifyDraft2.lean axiom-checked with zero sorry, zero native_decide, and standard axioms propext, Classical.choice, and Quot.sound only). The general Hartsfield-Ringel antimagic conjecture remains open. AI systems generated and checked this work. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -33,7 +33,22 @@
       "identifier": "https://doi.org/10.1016/j.aim.2005.07.006",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.23881",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/involve.2025.18.821",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.28924/2291-8639-23-2025-30",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

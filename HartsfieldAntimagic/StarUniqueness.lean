@@ -10,7 +10,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Metric
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
-import HartsfieldAntimagic.SmallGraphCensus
 
 /-!
 # Star Extremality Uniqueness (`Proposition prop:census (b)`) for All Trees of Order `4 ≤ n ≤ 10`

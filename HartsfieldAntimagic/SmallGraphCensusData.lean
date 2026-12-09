@@ -3,7 +3,6 @@ Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Authors: Tyler B. Hughes
 -/
 module
-import HartsfieldAntimagic.FamilyStructure
 
 /-!
 # Small Connected Graph Census Data (`3 ≤ n ≤ 6`, 141 Canonical Graphs)

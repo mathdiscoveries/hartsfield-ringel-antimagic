@@ -4,7 +4,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-import HartsfieldAntimagic
+public import HartsfieldAntimagic
 import HartsfieldAntimagic.FamilyStructure
 import HartsfieldAntimagic.PathCounts
 import HartsfieldAntimagic.SmallGraphCensus
@@ -14,8 +14,10 @@ import HartsfieldAntimagic.TreeMinEval
 import HartsfieldAntimagic.TreeMinCore
 import HartsfieldAntimagic.TreeCensus
 import HartsfieldAntimagic.MaxLeanSummary
+public import HartsfieldAntimagic.Witnesses
 
--- Unified Draft 2 axiom audit covering all 1416 public declarations (Verify.lean + VerifyMaxLean.lean)
+-- Unified version 2 axiom audit of 1449 explicitly listed declarations (Verify.lean + VerifyMaxLean.lean + Witnesses.lean);
+-- mostly public theorems and lemmas plus selected definitions; not every public definition is listed
 #print axioms HartsfieldAntimagic.EdgeLabeling
 #print axioms HartsfieldAntimagic.IsBijectiveEdgeLabeling
 #print axioms HartsfieldAntimagic.vertexSum
@@ -56,6 +58,7 @@ import HartsfieldAntimagic.MaxLeanSummary
 #print axioms HartsfieldAntimagic.IsEvenChildrenGrafting.card_edgeFinset
 #print axioms HartsfieldAntimagic.IsEvenChildrenGrafting.isTree_of_depth
 #print axioms HartsfieldAntimagic.bsaShellLiftLabeling
+#print axioms HartsfieldAntimagic.bsaShellLiftLabeling_apply_edgeEquiv
 #print axioms HartsfieldAntimagic.bsa_modular_shell_lifting
 #print axioms HartsfieldAntimagic.bsa_grafted_isAntimagic
 #print axioms HartsfieldAntimagic.bsa_core_isModAntimagic
@@ -103,6 +106,8 @@ import HartsfieldAntimagic.MaxLeanSummary
 #print axioms HartsfieldAntimagic.holeJumpLeg0Val
 #print axioms HartsfieldAntimagic.holeJumpEdgeVal
 #print axioms HartsfieldAntimagic.holeJumpBSALabeling
+#print axioms HartsfieldAntimagic.holeJumpBSALabeling_apply_edgeEquiv
+#print axioms HartsfieldAntimagic.holeJumpBSALabeling_eq_edgeVal
 #print axioms HartsfieldAntimagic.holeJumpZ_add_succ
 #print axioms HartsfieldAntimagic.holeJump_sum_leg0
 #print axioms HartsfieldAntimagic.holeJump_sum_short
@@ -110,6 +115,7 @@ import HartsfieldAntimagic.MaxLeanSummary
 #print axioms HartsfieldAntimagic.holeJumpStar_isBSACore
 #print axioms HartsfieldAntimagic.holeJumpStar_isAntimagic
 #print axioms HartsfieldAntimagic.graftedHoleJumpParent
+#print axioms HartsfieldAntimagic.graftedHoleJumpParent_loopless
 #print axioms HartsfieldAntimagic.graftedHoleJumpDepth
 #print axioms HartsfieldAntimagic.graftedHoleJumpDepth_lt
 #print axioms HartsfieldAntimagic.graftedHoleJumpTree
@@ -361,7 +367,8 @@ import HartsfieldAntimagic.MaxLeanSummary
 #print axioms HartsfieldAntimagic.twoCopiesJoined_degree_inl
 #print axioms HartsfieldAntimagic.twoCopiesJoined_degree_inr
 #print axioms HartsfieldAntimagic.iso_degree_eq
-#print axioms HartsfieldAntimagic.not_classMuthukkumarRajendran_of_maxDeg3_manyDeg3
+#print axioms HartsfieldAntimagic.not_classMuthukkumarRajendran_of_odd_card
+#print axioms HartsfieldAntimagic.graftedHoleJumpExtTree_not_classMuthukkumarRajendran
 #print axioms HartsfieldAntimagic.graftedHoleJumpTree_outside_all_classes
 #print axioms HartsfieldAntimagic.graftedHoleJumpExtTree_outside_all_classes
 #print axioms HartsfieldAntimagic.forEachSplit_eq
@@ -1436,3 +1443,31 @@ import HartsfieldAntimagic.MaxLeanSummary
 #print axioms HartsfieldAntimagic.graftedHoleJump_zero_mod_and_ext_antimagic
 #print axioms HartsfieldAntimagic.graftedHoleJump_both_invariants
 #print axioms HartsfieldAntimagic.graftedHoleJump_both_outside_all_classes
+
+/-! ## Module `HartsfieldAntimagic.Witnesses` (22 closed witnesses) -/
+#print axioms HartsfieldAntimagic.Witnesses.regular_zero_shift_deletion_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.prop_census_extremal_trees_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.bsa_modular_shell_lifting_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.holeJumpStar_isBSALabeling_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.graftedHoleJump_odd_and_even_antimagic_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.graftedHoleJump_both_invariants_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.graftedHoleJump_both_outside_all_classes_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.bsa_grafted_isAntimagic_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.even_order_zero_mod_leaf_extension_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.path_isBSACore_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.subdivStar_isBSACore_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.holeJump_sum_leg0_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.graftedHoleJump_zero_mod_and_ext_antimagic_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.regular_edgeTransitive_deletion_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.antimagicCount_cycleGraph_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.antimagicCount_completeGraph_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.antimagicCount_starGraph_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.hefetzDegreeGap_le_zero_iff_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.no_box_monomial_of_degreeGap_pos_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.hefetzDegreeGap_isTree_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.hefetzBoxCoeff_eq_zero_of_signReversingAut_nonvacuous
+#print axioms HartsfieldAntimagic.Witnesses.evenCycle_hefetzBoxCoeff_eq_zero_nonvacuous
+
+-- Palomar Challenge.lean theorems (library)
+#print axioms HartsfieldAntimagic.graftedHoleJump_invariants_all
+#print axioms HartsfieldAntimagic.graftedHoleJump_outside_all_classes_all

@@ -3,7 +3,6 @@ Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Authors: Tyler B. Hughes
 -/
 module
-import HartsfieldAntimagic.PathCounts
 
 /-!
 # Canonical Tree Catalog (`3 ≤ n ≤ 10`, OEIS A000055) and Leaf-Extension Certificates

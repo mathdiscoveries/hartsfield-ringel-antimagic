@@ -17,7 +17,6 @@ public import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
-import HartsfieldAntimagic.BSAShellLifting
 
 /-!
 # Hefetz Combinatorial Nullstellensatz Obstructions, Unicyclic Vandermonde Antisymmetrization, and Audit Witnesses
@@ -706,7 +705,7 @@ theorem staircaseMonomial_add_rev (n : ℕ) (σ : Equiv.Perm (Fin n)) :
   have hlt := (σ i).2
   omega
 
-/-- Theorem 2.2 (Unicyclic Vandermonde Antisymmetrization Identity; cf. Alon–Tarsi 1992, Hefetz 2005):
+/-- Theorem 2.2 (Unicyclic Vandermonde Antisymmetrization Identity):
 For every `P ∈ ℤ[x_0, ..., x_{n-1}]` (in particular `P = P_G` for any unicyclic graph `G` with `m = n`),
 `c_box(P) = (-1)^C(n, 2) · ∑_{π ∈ S_n} sgn(π) · c_π(P)`. -/
 theorem vandermonde_antisymmetrization (n : ℕ) (P : MvPolynomial (Fin n) ℤ) :
@@ -746,8 +745,7 @@ theorem vandermonde_antisymmetrization (n : ℕ) (P : MvPolynomial (Fin n) ℤ) 
             ((-1 : ℤ) ^ Nat.choose n 2 * (Equiv.Perm.sign σ : ℤ) *
               rawStaircaseCoeff n P (Fin.revPerm * σ)) := by ring
 
-/-- Genuine Alon Combinatorial Nullstellensatz certification (`Hefetz 2005, Theorem 2.1`;
-`m1-report.md` Theorem 2.3(3)):
+/-- Genuine Alon Combinatorial Nullstellensatz certification (module Theorem 2.3(3)):
 For ANY finite `n`-vertex, `n`-edge graph `G` (`e : Fin n ≃ G.edgeSet`), if
 `hefetzBoxCoeff n (vertexDiffPoly G e) ≠ 0`, then `G` is Hartsfield–Ringel antimagic! -/
 theorem isAntimagic_of_hefetzBoxCoeff_ne_zero {n : ℕ} (G : SimpleGraph (Fin n))

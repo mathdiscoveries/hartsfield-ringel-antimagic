@@ -1,0 +1,39 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "HartsfieldAntimagic/NullstellensatzObstructions.lean",
+      "source_sha256": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
+      "source_lines": 2317,
+      "reader_sha256": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
+      "reader_lines": 2317,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "213fe7a31f8f0c23125b244244d631ecfa6bb3f501bde3559150cbf74a0928b2"
+    },
+    {
+      "path": "HartsfieldAntimagic/fidelity.json",
+      "source_sha256": "3a1f9ecd570bd964fe9b4361da27c00fa3787ae025557c7e0fef770f58072f64",
+      "source_lines": 495,
+      "reader_sha256": "68cd9db4345a19b9d6d82ced1b176bab4b58a8dbd43f037066de522a2ee6fa52",
+      "reader_lines": 443,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "HartsfieldAntimagic/receipt.json",
+      "source_sha256": "49924eff93d426ef7e953a7d3886fbc1f80f347bc624b52bb4ec235e99b9d751",
+      "source_lines": 9647,
+      "reader_sha256": "a78e93b4caa9e13ec2386a2ba34d2621c3d0d0d6d96e0a75bea320bfc855b195",
+      "reader_lines": 9396,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "2913c06ae52f41cbb92220c94ff7761a2a971b3263aaa8d348d51430d499b5c8",
+      "source_lines": 42,
+      "reader_sha256": "6fc9bc35f866a721d4b3a4f667d2c50668e517bcf95d2a1960235ca1950a0fba",
+      "reader_lines": 44,
+      "summary": "reader checksum note added"
+    }
+  ]
+}
