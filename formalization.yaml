@@ -38,8 +38,7 @@ sources:
       Companion Draft 2 preprint. All 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24
       numbered claims are proved unconditionally in pure-kernel Lean 4.35 + Mathlib (1,420 audited
       declarations, 25 headline theorems compared in Challenge.lean / Solution.lean). The general
-      Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI research
-      agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+      Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
   - title: "On edge-graceful and super-edge-graceful graphs"
     authors:
       - "John Mitchem"
@@ -113,6 +112,47 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Cited in RegularDeletion.lean for geometric context on antimagic labeling counts."
+  - title: "Trees of odd order with at most two vertices of degree two are edge-graceful"
+    authors:
+      - "L. Meng"
+    id: "https://arxiv.org/abs/2608.23881"
+    type: paper
+    location: "https://arxiv.org/abs/2608.23881"
+    relationship: background
+    author_endorsement: n/a
+    note: "Meng (2026, arXiv:2608.23881, Theorem 2; cited in HartsfieldAntimagic/FamilyStructure.lean) establishes edge-gracefulness for odd-order trees with at most two degree-2 vertices."
+  - title: "A generalization of the subdivision of antimagic trees with at most one vertex of degree-2"
+    authors:
+      - "K.-N. Kuo"
+      - "W.-T. Li"
+      - "Y.-T. Liu"
+    id: "https://doi.org/10.2140/involve.2025.18.821"
+    type: paper
+    location: "https://doi.org/10.2140/involve.2025.18.821"
+    relationship: background
+    author_endorsement: n/a
+    note: "Kuo, Li, and Liu (2025), Involve 18(5), 821-835 (DOI 10.2140/involve.2025.18.821; cited in HartsfieldAntimagic/FamilyStructure.lean; publisher abstract consulted, full text paywalled)."
+  - title: "Generation of anti-magic graphs"
+    authors:
+      - "S. Muthukkumar"
+      - "K. Rajendran"
+    id: "https://doi.org/10.28924/2291-8639-23-2025-30"
+    type: paper
+    location: "https://doi.org/10.28924/2291-8639-23-2025-30"
+    relationship: background
+    author_endorsement: n/a
+    note: "Muthukkumar and Rajendran (2025), Int. J. Anal. Appl. 23, 30 (DOI 10.28924/2291-8639-23-2025-30; cited in HartsfieldAntimagic/FamilyStructure.lean) study joining copies of antimagic trees at maximum-sum vertices."
+  - title: "Antimagic labelings of forests"
+    authors:
+      - "J. Sierra"
+      - "D. D.-F. Liu"
+      - "J. Toy"
+    id: "https://arxiv.org/abs/2307.16836"
+    type: paper
+    location: "https://arxiv.org/abs/2307.16836"
+    relationship: background
+    author_endorsement: n/a
+    note: "Sierra, Liu, and Toy (2023, arXiv:2307.16836) treat antimagic labelings of forests and trees with at most one vertex of degree 2."
 
 related_formalizations: []
 
@@ -132,15 +172,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 24 numbered paper statements; blind cross-family statement-fidelity audits graded 22 statements exact and 2 strictly stronger (prop:small (b) proves A(G) >= 2 for all 141 connected graphs on 3 <= n <= 6 vertices; cor:outside refutes relaxed predicates implied by all 10 listed prior tree classes). The general Hartsfield-Ringel conjecture stays open."
