@@ -16,10 +16,11 @@ import HartsfieldAntimagic.TreeCensus
 /-!
 # Pure-Kernel Max-Lean Axiom & Signature Verification Audit (`VerifyMaxLean`)
 
-Audits the `1,117` explicitly listed public declarations below from the
-Max-Lean hardening modules of `hartsfield-ringel-antimagic` (additional
-`MaxLeanSummary` declarations such as `prop_small_paths_and_graphs` and
-`graftedHoleJump_both_invariants` are covered by the unified `1,449`-declaration
+Audits the `1,117` explicitly selected theorem and lemma queries below from the
+Max-Lean hardening modules of `hartsfield-ringel-antimagic` (this query list
+omits public definitions and structures such as `canonTrees10` and `TreePlan`;
+additional `MaxLeanSummary` declarations such as `prop_small_paths_and_graphs`
+and `graftedHoleJump_both_invariants` are covered by the unified `1,449`-query
 audits in `HartsfieldAntimagic/Verify.lean` and `HartsfieldAntimagic/VerifyDraft2.lean`).
 
 Every listed declaration must depend solely on standard Lean 4 kernel axioms

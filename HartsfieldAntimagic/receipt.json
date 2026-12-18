@@ -256,7 +256,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "HartsfieldAntimagic/Sanity.lean",
   "source_files": 38,
-  "sources_sha256": "4aceac69181c192e5af9b97f78894b6b56cb152be8899509a46d5ff7cbc8add6",
+  "sources_sha256": "f62bc68b37c671f82b92e041ffeb0eb1312d5a8fda1de789249714b143387e4f",
   "per_file_sha256": {
     "HartsfieldAntimagic.lean": "115e50068361466f4cc1bc921ae90a0b11ddcff7a0d6c36deb599ba12fe7a507",
     "HartsfieldAntimagic/BSAShellLifting.lean": "5172878586c172849d169da763047830fcd9c6f07c219d4d11cd33eb06093114",
@@ -294,7 +294,7 @@
     "HartsfieldAntimagic/TreeMinEval.lean": "4e43f864a7ebc5f415485d2c57fafce0ccbe12fd0e899f544455f32d68f7ddde",
     "HartsfieldAntimagic/Verify.lean": "6eb5ed11c35f5bc1ef08b8a96054b57b8a152e61b4d95b5f8ee42c5d32e1be06",
     "HartsfieldAntimagic/VerifyDraft2.lean": "0584d33bc6e8d5acb11ca498589f0ae04a10d814a6a978395bb203772ae07659",
-    "HartsfieldAntimagic/VerifyMaxLean.lean": "4da824aeb34bce58e81d157ab89821adb834f8e73c732bc8a05901edaf167571",
+    "HartsfieldAntimagic/VerifyMaxLean.lean": "2327bb60ec62303614c6287a0e4d3895097efebc282ac7d704e414ba94ead8ea",
     "HartsfieldAntimagic/Witnesses.lean": "d089956801e1d7d75a086702789bd683b5e7d9e996b93d67e54bcd45e608665c"
   },
   "inputs_sha256": {

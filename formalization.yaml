@@ -376,7 +376,7 @@ sources:
     location: "J. Graph Theory 80 (2015), 28-33 (arXiv:1303.4850)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:1303.4850v1); establishes antimagic existence for odd-degree regular graphs, distinct from the exact labeling-count deletion identity proved here."
+    note: "Read in full (arXiv:1303.4850v1); establishes antimagic existence for regular graphs of odd degree >= 3 (excluding 1-regular graphs), distinct from the exact labeling-count deletion identity proved here."
   - title: "Regular graphs are antimagic"
     authors:
       - "K. Bérczi"
@@ -387,7 +387,7 @@ sources:
     location: "Electron. J. Combin. 22(3) (2015), #P3.34 (arXiv:1504.08146)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Establishes antimagic existence for regular graphs of positive even degree (complementing Cranston-Liang-Zhu 2015 for odd degree; full text unread, attributed via Gallian DS6, distinct from the exact labeling-count deletion identity proved here)."
+    note: "Establishes antimagic existence for regular graphs of positive even degree (complementing Cranston-Liang-Zhu 2015 for odd degree >= 3; full text unread, attributed via Gallian DS6, distinct from the exact labeling-count deletion identity proved here)."
   - title: "Application of the Combinatorial Nullstellensatz to magic-type graph labelings"
     authors:
       - "P. Chalise"
@@ -446,14 +446,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel; Palomar Comparator replays the package after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 24 numbered paper statements (reported as 24/24 exact in the companion preprint and dossier summary, counting every statement as faithfully proved without weakening; more granularly, 22 statements are exact and 2 are strictly stronger: prop:small (b) proves A(G) >= 2 for all 141 connected graphs on 3 <= n <= 6 vertices, and cor:outside refutes relaxed predicates implied by all 10 listed prior tree classes; the 31 compared theorems in Challenge.lean/Solution.lean split multi-part numbered results). The general Hartsfield-Ringel conjecture stays open."
