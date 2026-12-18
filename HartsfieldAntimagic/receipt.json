@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 73,
+      "line": 80,
       "kind": "junk_value_api",
       "declaration": "HartsfieldAntimagic.antimagicCount",
       "api": "Nat.card",
@@ -21,7 +21,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 517,
+      "line": 524,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.boxMonomial",
       "snippet": "Finsupp.equivFunOnFinite.symm (fun _ => n - 1)",
@@ -35,7 +35,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 172,
+      "line": 179,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.bsaShellLiftLabeling",
       "snippet": "Bool.casesOn p.2 (q + (p.1.1 + 1)) (M - q - (p.1.1 + 1))",
@@ -65,7 +65,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 514,
+      "line": 521,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.edgeVandermondePoly",
       "snippet": "∏ i : Fin m, ∏ j ∈ Finset.Ioi i, (X j - X i)",
@@ -76,7 +76,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 523,
+      "line": 530,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.hefetzDegreeGap",
       "snippet": "(Nat.choose n 2 : ℤ) - (Nat.choose m 2 : ℤ)",
@@ -87,7 +87,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 893,
+      "line": 900,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.hefetzDegreeGap_isTree",
       "snippet": "hefetzDegreeGap n T.edgeFinset.card = (n : ℤ) - 1 ∧",
@@ -98,7 +98,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 383,
+      "line": 390,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.holeJumpLeg0Val",
       "snippet": "if j < 3 * k then holeJumpZ k j else -holeJumpZ k (6 * k - 1 - j)",
@@ -112,7 +112,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 379,
+      "line": 386,
       "kind": "division_operator",
       "declaration": "HartsfieldAntimagic.holeJumpZ",
       "snippet": "if j % 2 = 0 then (holeJumpM k (3 * k - j / 2) : ℤ)",
@@ -141,7 +141,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 379,
+      "line": 386,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.holeJumpZ",
       "snippet": "if j % 2 = 0 then (holeJumpM k (3 * k - j / 2) : ℤ)",
@@ -155,7 +155,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 744,
+      "line": 751,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.holeJump_sum_leg0",
       "snippet": "else if v.1 < 2 * k then ((3 * k + 1 - v.1 : ℕ) : ℤ)",
@@ -183,7 +183,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 886,
+      "line": 893,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos",
       "snippet": "(d : Fin m →₀ ℕ) (hd : ∀ i : Fin m, d i ≤ m - 1) :",
@@ -197,7 +197,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 655,
+      "line": 662,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.prop_census_extremal_trees",
       "snippet": "(antimagicCount T ≤ Nat.factorial (Fintype.card V - 1) ∧",
@@ -211,7 +211,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 642,
+      "line": 649,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.star_unique_all_antimagic_le_10",
       "snippet": "antimagicCount T = Nat.factorial (Fintype.card V - 1) ↔",
@@ -225,7 +225,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 511,
+      "line": 518,
       "kind": "nat_truncating_sub",
       "declaration": "HartsfieldAntimagic.vertexDiffPoly",
       "snippet": "∏ u : Fin n, ∏ v ∈ Finset.Ioi u, (vertexSumPoly G e v - vertexSumPoly G e u)",
@@ -256,14 +256,14 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "HartsfieldAntimagic/Sanity.lean",
   "source_files": 38,
-  "sources_sha256": "f5e9b5a4fedabc3f7d04d74bc56bd6e473d635275fa01784de1186e9bf777212",
+  "sources_sha256": "291812e860d1f4c3ad1e1965ee759523c331e42a32e8e2c9d7c55806e5c14d91",
   "per_file_sha256": {
     "HartsfieldAntimagic.lean": "115e50068361466f4cc1bc921ae90a0b11ddcff7a0d6c36deb599ba12fe7a507",
     "HartsfieldAntimagic/BSAShellLifting.lean": "5ff4dfb42c41d78bf58bc0b0a589af8ba6256ac7287bf222fb965f2c9a418f10",
     "HartsfieldAntimagic/Basic.lean": "9195c2094791fd63c42b2ba226ee566d3089f8d0442a91a4e3f2718ea5ad4234",
     "HartsfieldAntimagic/FamilyStructure.lean": "6ffef3dd6b9d4d13ab5d41ac10206b1efc73a1b13c7c3311fea45b6d1f9e6ca2",
     "HartsfieldAntimagic/MaxLeanSummary.lean": "0e9ed5abdb69157173c4a39245dab4a79a2699dd543c8b9cac867b8dd73c80f1",
-    "HartsfieldAntimagic/NullstellensatzObstructions.lean": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
+    "HartsfieldAntimagic/NullstellensatzObstructions.lean": "99d09c4bba98ad5dca01f371bd29072f77982d097cbeb813bebfc1a187e82629",
     "HartsfieldAntimagic/PathCount10A.lean": "8896c01626c84428dbfe639e5e98a74ef5a31e7031f0b9a08a7969f5c78ab7f7",
     "HartsfieldAntimagic/PathCount10B.lean": "a4bc8c464f8bbefacc10257a4610562e00fbe1fbed25563b1bbee64092a984ef",
     "HartsfieldAntimagic/PathCount10C.lean": "dbf7f9b065324f8270f83d6cf1648e6e81ad421c5dbbcebf5a4c525cf954abbf",
@@ -304,7 +304,7 @@
     "HartsfieldAntimagic/Basic.lean": "9195c2094791fd63c42b2ba226ee566d3089f8d0442a91a4e3f2718ea5ad4234",
     "HartsfieldAntimagic/FamilyStructure.lean": "6ffef3dd6b9d4d13ab5d41ac10206b1efc73a1b13c7c3311fea45b6d1f9e6ca2",
     "HartsfieldAntimagic/MaxLeanSummary.lean": "0e9ed5abdb69157173c4a39245dab4a79a2699dd543c8b9cac867b8dd73c80f1",
-    "HartsfieldAntimagic/NullstellensatzObstructions.lean": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
+    "HartsfieldAntimagic/NullstellensatzObstructions.lean": "99d09c4bba98ad5dca01f371bd29072f77982d097cbeb813bebfc1a187e82629",
     "HartsfieldAntimagic/PathCount10A.lean": "8896c01626c84428dbfe639e5e98a74ef5a31e7031f0b9a08a7969f5c78ab7f7",
     "HartsfieldAntimagic/PathCount10B.lean": "a4bc8c464f8bbefacc10257a4610562e00fbe1fbed25563b1bbee64092a984ef",
     "HartsfieldAntimagic/PathCount10C.lean": "dbf7f9b065324f8270f83d6cf1648e6e81ad421c5dbbcebf5a4c525cf954abbf",

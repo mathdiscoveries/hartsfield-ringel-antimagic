@@ -27,13 +27,20 @@ public import Mathlib.GroupTheory.Perm.Sign
 
 Standalone, Mathlib-only specification of 31 headline theorems proved unconditionally in
 pure-kernel Lean 4 + Mathlib in `HartsfieldAntimagic` (`Solution.lean`), covering all 3 of 3
-main results, all 6 of 6 abstract claims, and all 24 of 24 numbered paper statements in full
-(every numbered theorem, proposition, lemma, and corollary in the companion preprint, including
-the explicit modular shell-lifting theorem `thm:lift`, the explicit labeling `ψ_k` of `prop:hole`,
-the long-leg sum formula `lem:leg`, both parts of `prop:zero`, and the sign-reversing
-automorphism vanishing proposition `prop:aut`; auxiliary unnumbered proof internals such as the
-Vandermonde antisymmetrization identity, Example `ex:F`, and the concrete unicyclic table entries
-are additionally proved in the full library).
+main results, all 6 of 6 abstract claims, and all 24 of 24 numbered paper statements across
+the 31 Comparator-selected theorems and audited library (every numbered theorem, proposition,
+lemma, and corollary in the companion preprint, including the explicit modular shell-lifting
+theorem `thm:lift`, the explicit labeling `ψ_k` of `prop:hole`, the long-leg sum formula
+`lem:leg`, both parts of `prop:zero`, and the sign-reversing automorphism vanishing
+proposition `prop:aut`; with two Comparator-scope notes: `cor:leaf`
+(`even_order_zero_mod_leaf_extension`) is compared in its existential `IsAntimagic` form
+with the label-preserving `m + 1` witness constructed inside the proof, and `prop:outside`
+(`graftedHoleJump_invariants_all`) compares the aggregate structural invariants of `T_k` and
+`T_k'` while the pointwise vertex-degree formulas `graftedHoleJumpTree_degree` and
+`graftedHoleJumpExtTree_degree` are proved separately in `HartsfieldAntimagic/FamilyStructure.lean`
+and axiom-checked in `Verify.lean` outside Comparator selection; auxiliary unnumbered proof
+internals such as the Vandermonde antisymmetrization identity, Example `ex:F`, and the concrete
+unicyclic table entries are likewise proved in the full library).
 
 Every definition is a pure expression (zero `by` tactic blocks in any `def`).
 -/

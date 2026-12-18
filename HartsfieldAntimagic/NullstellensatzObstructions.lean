@@ -27,7 +27,7 @@ Pure-kernel Lean 4 formalization of Prong 2 (`m1-report.md` §2):
   `no_box_monomial_of_degreeGap_pos`, `eval_ones_starReducedPoly`,
   `edgeVandermonde_mul_starReducedPoly`, `star_alternating_pigeonhole_vanishing`):**
   Sharp Hefetz degree-gap barrier $\Gamma(G) = \binom{n}{2} - \binom{m}{2} \le 0 \iff m \ge n$
-  ($n \ge 2$), $\Gamma(T) = n - 1 > 0$ on trees, and alternating Pigeonhole vanishing of all
+  ($n \ge 2$), $\Gamma(T) = n - 1 > 0$ on trees with $n \ge 2$ vertices, and alternating Pigeonhole vanishing of all
   box-bounded monomials in $\Delta_E(x) R_{K_{1,m}}(x) = (-1)^m P_{K_{1,m}}(x)$ on stars.
 - **Theorem 2.2 (`vandermonde_antisymmetrization`, `isAntimagic_of_hefetzBoxCoeff_ne_zero`):**
   Unicyclic Vandermonde antisymmetrization identity
