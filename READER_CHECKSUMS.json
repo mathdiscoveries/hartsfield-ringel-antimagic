@@ -12,10 +12,10 @@
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "fef2876e334bf8e538476ef53b34f8b2545d278576a12b3da1ae5b3aee2d3697",
-      "source_lines": 925,
-      "reader_sha256": "fef2876e334bf8e538476ef53b34f8b2545d278576a12b3da1ae5b3aee2d3697",
-      "reader_lines": 925,
+      "source_sha256": "de5a7716669ecf881440c46abf2bbdda547ab94ae69f328e8e42ffb3e69d51a5",
+      "source_lines": 928,
+      "reader_sha256": "de5a7716669ecf881440c46abf2bbdda547ab94ae69f328e8e42ffb3e69d51a5",
+      "reader_lines": 928,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "d4e5ee44182f9a2164263b148a40367b7f6426ebb5eee3d4546e54effee3d646",
       "dossier_code_sha256": "d772b4633b7e61d97713549e12cce40d225f71a210b1eff3af3f784ba0087e24",
@@ -918,10 +918,10 @@
     },
     {
       "path": "HartsfieldAntimagic/NullstellensatzObstructions.lean",
-      "source_sha256": "99d09c4bba98ad5dca01f371bd29072f77982d097cbeb813bebfc1a187e82629",
-      "source_lines": 2317,
-      "reader_sha256": "99d09c4bba98ad5dca01f371bd29072f77982d097cbeb813bebfc1a187e82629",
-      "reader_lines": 2317,
+      "source_sha256": "c7ebc40a573f0666cacc21002668be4abaac9a99de5e18eef9053f53847e055b",
+      "source_lines": 2321,
+      "reader_sha256": "c7ebc40a573f0666cacc21002668be4abaac9a99de5e18eef9053f53847e055b",
+      "reader_lines": 2321,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
       "dossier_code_sha256": "79d15f4db8a50f260d0d00209a9ca79cb87d13d22222e1b760d4ac6561aabb21",
@@ -1599,15 +1599,15 @@
       "path": "HartsfieldAntimagic/fidelity.json",
       "source_sha256": "3a1f9ecd570bd964fe9b4361da27c00fa3787ae025557c7e0fef770f58072f64",
       "source_lines": 495,
-      "reader_sha256": "088891a9537a51424a7827ff6c9df6484a2a5c3da4568cbb24e4e78b6ff1b769",
+      "reader_sha256": "2575c685940d306e932ac5e61f73894f7c79e3977b115e6b9c24ff537c852e24",
       "reader_lines": 443,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "HartsfieldAntimagic/receipt.json",
-      "source_sha256": "afe16ff7e85c37cf096399ab081b1f488a8a4f7ad7b3c04d1e493f2a99913e0b",
-      "source_lines": 9853,
-      "reader_sha256": "9281811cd5ecda4e424159f1730e9e3b37ba274655da7e5e1f4a9a717bbf5f95",
+      "source_sha256": "a6b28287df96d3dc9be67227091b712f5480b93238c04686ae7f874e075a0998",
+      "source_lines": 9854,
+      "reader_sha256": "e4058226f13920f5a69b7b15c1c87cf99d004f7be8ff4e92f04b214c69b2acbe",
       "reader_lines": 9380,
       "summary": "standalone reader metadata export"
     },
@@ -1621,9 +1621,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "fc10ebb7765ad1c15e5eb4a43b62fbfaa8a55ecf62b3e7ae157cd3dd3dcda66a",
+      "source_sha256": "2ea54de58b7c8bc5b0e007856c91f8bca6dd58dd296f6f8ee5a963a628ed9752",
       "source_lines": 634,
-      "reader_sha256": "b446e92285891540a3ddb3dd667aa6ef87d51863d1d8c7ddd74bda336f549787",
+      "reader_sha256": "a65ab5ec2b50f4ce29ac5dfd03df5a6cbc773a2bc7ad63b80d6a6836ac01269a",
       "reader_lines": 634,
       "summary": "standalone reader metadata export"
     }

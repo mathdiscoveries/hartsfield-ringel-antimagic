@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 
 /-!
-# Hefetz Combinatorial Nullstellensatz Obstructions, Unicyclic Vandermonde Antisymmetrization, and Audit Witnesses
+# Hefetz Combinatorial Nullstellensatz Obstructions, Equal-Cardinality Vandermonde Antisymmetrization, and Audit Witnesses
 
 Pure-kernel Lean 4 formalization of Prong 2 (`m1-report.md` §2):
 
@@ -30,10 +30,12 @@ Pure-kernel Lean 4 formalization of Prong 2 (`m1-report.md` §2):
   ($n \ge 2$), $\Gamma(T) = n - 1 > 0$ on trees with $n \ge 2$ vertices, and alternating Pigeonhole vanishing of all
   box-bounded monomials in $\Delta_E(x) R_{K_{1,m}}(x) = (-1)^m P_{K_{1,m}}(x)$ on stars.
 - **Theorem 2.2 (`vandermonde_antisymmetrization`, `isAntimagic_of_hefetzBoxCoeff_ne_zero`):**
-  Unicyclic Vandermonde antisymmetrization identity
+  Vandermonde antisymmetrization identity
   $c_{\mathrm{box}}(G) = (-1)^{\binom{n}{2}} \sum_{\pi \in S_n} \operatorname{sgn}(\pi) c_\pi(G)$
   and genuine Alon Combinatorial Nullstellensatz certification (`c_box ≠ 0 → IsAntimagic G`)
-  via Mathlib's `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero`.
+  for every finite simple graph `G` with equally many vertices and edges (`|V| = |E|`, including
+  disconnected graphs; connected unicyclic graphs are a special case) via Mathlib's
+  `MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero`.
 - **Proposition 2.4 (`seqAvoidCounterexample_*`):** Exact homogeneous degree-3 polynomial
   $F(x_1, x_2, x_3) = (x_1 + x_2 + x_3)^3 - 36 x_1 x_2 x_3$ refuting sequential-avoidance CN
   without $\Delta_E$: every raw staircase coefficient equals $+3 \neq 0$, yet $F$ vanishes on
@@ -612,7 +614,7 @@ theorem star_alternating_pigeonhole_vanishing (m : ℕ) (hm : 1 ≤ m)
 
 end DegreeGapAndStars
 
-/-! ## Section 3: Theorem 2.2 — Unicyclic Vandermonde Antisymmetrization & Alon CN Certification -/
+/-! ## Section 3: Theorem 2.2 — Equal-Cardinality (`|V| = |E|`) Vandermonde Antisymmetrization & Alon CN Certification -/
 
 section VandermondeAntisymmetrization
 
@@ -705,8 +707,10 @@ theorem staircaseMonomial_add_rev (n : ℕ) (σ : Equiv.Perm (Fin n)) :
   have hlt := (σ i).2
   omega
 
-/-- Theorem 2.2 (Unicyclic Vandermonde Antisymmetrization Identity):
-For every `P ∈ ℤ[x_0, ..., x_{n-1}]` (in particular `P = P_G` for any unicyclic graph `G` with `m = n`),
+/-- Theorem 2.2 (Vandermonde Antisymmetrization Identity):
+For every `P ∈ ℤ[x_0, ..., x_{n-1}]` (in particular `P = P_G` for any finite simple graph `G`
+with equally many vertices and edges `m = n`, including disconnected graphs; connected unicyclic
+graphs are a special case),
 `c_box(P) = (-1)^C(n, 2) · ∑_{π ∈ S_n} sgn(π) · c_π(P)`. -/
 theorem vandermonde_antisymmetrization (n : ℕ) (P : MvPolynomial (Fin n) ℤ) :
     hefetzBoxCoeff n P =

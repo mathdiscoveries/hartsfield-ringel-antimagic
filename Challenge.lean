@@ -901,7 +901,10 @@ theorem hefetzDegreeGap_isTree {n : ℕ} (hn : 2 ≤ n) (T : SimpleGraph (Fin n)
       0 < hefetzDegreeGap n T.edgeFinset.card := by
   sorry
 
-/-- Proposition `prop:cn`: nonzero unicyclic box coefficient implies antimagic. -/
+/-- Proposition `prop:cn`: for any finite simple graph `G` with equally many vertices and
+edges (`e : Fin n ≃ G.edgeSet`, including disconnected graphs; connected unicyclic graphs
+are a special case), a nonzero box coefficient `hefetzBoxCoeff n (vertexDiffPoly G e) ≠ 0`
+implies `IsAntimagic G`. -/
 theorem isAntimagic_of_hefetzBoxCoeff_ne_zero {n : ℕ} (G : SimpleGraph (Fin n))
     [Fintype G.edgeSet] (e : Fin n ≃ G.edgeSet)
     (hnonzero : hefetzBoxCoeff n (vertexDiffPoly G e) ≠ 0) :

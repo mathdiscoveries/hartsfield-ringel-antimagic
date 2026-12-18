@@ -615,11 +615,11 @@ alignment:
       module: "Solution"
       status: proved
       note: "Corollary cor:treegap."
-    - source: "Proposition (Nonzero unicyclic box coefficient implies antimagic)"
+    - source: "Proposition (Nonzero box coefficient implies antimagic for any equal-cardinality simple graph |V| = |E|, including disconnected graphs; connected unicyclic graphs are a special case)"
       lean: "HartsfieldAntimagic.isAntimagic_of_hefetzBoxCoeff_ne_zero"
       module: "Solution"
       status: proved
-      note: "Proposition prop:cn."
+      note: "Proposition prop:cn (applies to every finite simple graph with equally many vertices and edges, e : Fin n ≃ G.edgeSet, including disconnected graphs; connected unicyclic graphs are a special case)."
     - source: "Proposition (Sign-reversing automorphism forces vanishing box coefficient)"
       lean: "HartsfieldAntimagic.hefetzBoxCoeff_eq_zero_of_signReversingAut"
       module: "Solution"
