@@ -9,14 +9,14 @@ public import Solution
 import Mathlib.Tactic
 
 /-!
-# Executable Sanity Tests and Non-Vacuity Witnesses for `HartsfieldAntimagic`
+# Executable Sanity Tests and Hypothesis-Satisfiability Witnesses for `HartsfieldAntimagic`
 
 Positive and negative executable checks on the core definitions of `Challenge.lean`
 (including `signedShell`, `signedInterval`, `pathGraph`, `cycleGraph`, `starGraph`,
 `hefetzDegreeGap`, `boxMonomial`, `vertexSum`, `IsAntimagicLabeling`,
 `IsModAntimagicLabeling`, `IsAntimagic`, `IsEdgeTransitive`, `ClassAtMostOneDeg2`),
-plus kernel-verified non-vacuity witnesses for all 29 universally quantified
-compared theorems in `Challenge.lean`.
+plus kernel-verified hypothesis-satisfiability witnesses for all 29 universally
+quantified compared theorems in `Challenge.lean`.
 -/
 
 @[expose] public section
@@ -417,7 +417,7 @@ private theorem sanity_k3_hefetzBoxCoeff_ne_zero :
   rw [hval]
   decide
 
-/-! ## Non-Vacuity Witnesses for All 29 Quantified Compared Theorems -/
+/-! ## Hypothesis-Satisfiability Witnesses for All 29 Quantified Compared Theorems -/
 
 theorem antimagicCount_completeGraph_nonvacuous :
     ∃ (n : ℕ) (_ : ↑(⊤ : SimpleGraph (Fin n)).edgeSet), True :=

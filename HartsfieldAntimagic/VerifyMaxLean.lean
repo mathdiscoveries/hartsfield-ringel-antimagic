@@ -16,13 +16,13 @@ import HartsfieldAntimagic.TreeCensus
 /-!
 # Pure-Kernel Max-Lean Axiom & Signature Verification Audit (`VerifyMaxLean`)
 
-Audits 100% of new public theorems introduced in the Max-Lean hardening of
-`hartsfield-ringel-antimagic` (closing all remaining unformalized claims:
-`prop_zero`, `prop_outside`, `cor_outside`, `prop_small`, `prop_census`,
-and Table `tab:cbox` `Bull`/`Cricket`, advancing coverage to `3/3 = 100%` main,
-`6/6 = 100%` abstract, `24/24 = 100%` all numbered paper claims).
+Audits the `1,117` explicitly listed public declarations below from the
+Max-Lean hardening modules of `hartsfield-ringel-antimagic` (additional
+`MaxLeanSummary` declarations such as `prop_small_paths_and_graphs` and
+`graftedHoleJump_both_invariants` are covered by the unified `1,449`-declaration
+audits in `HartsfieldAntimagic/Verify.lean` and `HartsfieldAntimagic/VerifyDraft2.lean`).
 
-Every theorem must depend solely on standard Lean 4 kernel axioms
+Every listed declaration must depend solely on standard Lean 4 kernel axioms
 `{propext, Classical.choice, Quot.sound}` — zero `sorryAx`, zero custom axioms,
 and zero `Lean.ofReduceBool` / `Lean.trustCompiler` (`native_decide`).
 -/

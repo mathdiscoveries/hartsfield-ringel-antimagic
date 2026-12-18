@@ -7,8 +7,8 @@ project:
     Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, all 6
     of 6 abstract claims, and all 24 of 24 numbered preprint statements in full (31 compared
     theorems; 1,449 declarations explicitly listed in HartsfieldAntimagic/Verify.lean
-    axiom-checked). Proves the regular-graph antimagic deletion identity A(G) = sum A(G - e) and
-    cycle corollary A(C_n) = n A(P_n); proves across all finite trees of order 4 <= n <= 10 that
+    axiom-checked). Proves the regular-graph antimagic deletion identity A(G) = sum A(G - e) for
+    every finite regular graph with |E(G)| >= 1 and cycle corollary A(C_n) = n A(P_n); proves across all finite trees of order 4 <= n <= 10 that
     P_n uniquely minimizes A(T) and K_{1, n-1} uniquely attains (n - 1)!; proves exact path counts
     A(P_4)..A(P_10) and A(G) >= 2 for connected graphs of order 3..6; proves modular shell lifting,
     the explicit labeling psi_k of S(6k, 2, 2), and the grafted-tree infinite families T_k and T_k'
@@ -376,7 +376,18 @@ sources:
     location: "J. Graph Theory 80 (2015), 28-33 (arXiv:1303.4850)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:1303.4850v1); distinct regularity method compared in Section 6."
+    note: "Read in full (arXiv:1303.4850v1); establishes antimagic existence for odd-degree regular graphs, distinct from the exact labeling-count deletion identity proved here."
+  - title: "Regular graphs are antimagic"
+    authors:
+      - "K. Bérczi"
+      - "A. Bernáth"
+      - "M. Vizer"
+    id: "https://doi.org/10.37236/5465"
+    type: paper
+    location: "Electron. J. Combin. 22(3) (2015), #P3.34 (arXiv:1504.08146)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Establishes antimagic existence for regular graphs of positive even degree (complementing Cranston-Liang-Zhu 2015 for odd degree; full text unread, attributed via Gallian DS6, distinct from the exact labeling-count deletion identity proved here)."
   - title: "Application of the Combinatorial Nullstellensatz to magic-type graph labelings"
     authors:
       - "P. Chalise"
@@ -455,7 +466,7 @@ review:
 alignment:
   namespace: "HartsfieldAntimagic"
   statements:
-    - source: "Theorem 1 (Regular-graph deletion identity A(G) = sum_e A(G - e))"
+    - source: "Theorem 1 (Regular-graph deletion identity A(G) = sum_e A(G - e) for |E(G)| >= 1)"
       lean: "HartsfieldAntimagic.regular_zero_shift_deletion"
       module: "Solution"
       status: proved
@@ -580,12 +591,12 @@ alignment:
       module: "Solution"
       status: proved
       note: "Corollary cor:outside (also exposed under wrapper alias graftedHoleJump_both_outside_all_classes in Table 3)."
-    - source: "Proposition (CN degree gap Gamma(n, m) <= 0 iff n <= m)"
+    - source: "Proposition (CN degree gap Gamma(n, m) <= 0 iff n <= m for n >= 2)"
       lean: "HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff"
       module: "Solution"
       status: proved
       note: "Proposition prop:gapiff."
-    - source: "Proposition (No box-bounded monomial when Gamma(n, m) > 0)"
+    - source: "Proposition (No box-bounded monomial of total degree C(n, 2) + C(m, 2) when Gamma(n, m) > 0)"
       lean: "HartsfieldAntimagic.no_box_monomial_of_degreeGap_pos"
       module: "Solution"
       status: proved

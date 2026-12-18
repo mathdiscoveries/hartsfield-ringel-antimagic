@@ -593,7 +593,7 @@ end PriorClassExclusion
 section
 variable {V : Type*}
 
-/-- **Main Result 1 (`thm:deletion`):** Regular-graph deletion identity `A(G) = ∑_e A(G - e)`. -/
+/-- **Main Result 1 (`thm:deletion`):** Regular-graph deletion identity `A(G) = ∑_e A(G - e)` for every finite `r`-regular graph with nonempty edge set `|E(G)| ≥ 1`. -/
 theorem regular_zero_shift_deletion [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     [DecidableRel G.Adj] {r : ℕ} (hreg : G.IsRegularOfDegree r) (hm : 1 ≤ G.edgeFinset.card) :
     antimagicCount G = ∑ e : G.edgeSet, antimagicCount (G.deleteEdges {e.1}) := by
@@ -872,7 +872,7 @@ theorem hefetzDegreeGap_le_zero_iff {n m : ℕ} (hn : 2 ≤ n) :
     hefetzDegreeGap n m ≤ 0 ↔ n ≤ m := by
   sorry
 
-/-- Proposition `prop:nobox`: positive degree gap rules out every box-bounded monomial. -/
+/-- Proposition `prop:nobox`: positive degree gap rules out every box-bounded monomial of total degree `C(n, 2) + C(m, 2)`. -/
 theorem no_box_monomial_of_degreeGap_pos {n m : ℕ} (hgap : 0 < hefetzDegreeGap n m)
     (d : Fin m →₀ ℕ) (hd : ∀ i : Fin m, d i ≤ m - 1) :
     Finsupp.degree d ≠ Nat.choose m 2 + Nat.choose n 2 := by
