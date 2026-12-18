@@ -1,16 +1,7 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
-    {
-      "path": "HartsfieldAntimagic/NullstellensatzObstructions.lean",
-      "source_sha256": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
-      "source_lines": 2317,
-      "reader_sha256": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
-      "reader_lines": 2317,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "213fe7a31f8f0c23125b244244d631ecfa6bb3f501bde3559150cbf74a0928b2"
-    },
     {
       "path": "HartsfieldAntimagic/fidelity.json",
       "source_sha256": "3a1f9ecd570bd964fe9b4361da27c00fa3787ae025557c7e0fef770f58072f64",
@@ -29,11 +20,19 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "2913c06ae52f41cbb92220c94ff7761a2a971b3263aaa8d348d51430d499b5c8",
-      "source_lines": 42,
-      "reader_sha256": "6fc9bc35f866a721d4b3a4f667d2c50668e517bcf95d2a1960235ca1950a0fba",
-      "reader_lines": 44,
+      "source_sha256": "ea98a85e3e8f14bb2a88ee74530ec75ab06696e85c7f5756082a9d845e0439ff",
+      "source_lines": 68,
+      "reader_sha256": "61124747c42ca221a7b7aa89fea315e68a52fd850a2cb22f3723792ebde74075",
+      "reader_lines": 70,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "7fa973a6286b691353ffce87a7a94a46c8e4b7389bd2dcf3442be9e542938ac8",
+      "source_lines": 614,
+      "reader_sha256": "67985aca7295861174e64f3f5539ca7e637ec798565833883ffd1b16470312a9",
+      "reader_lines": 614,
+      "summary": "standalone reader metadata export"
     }
   ]
 }

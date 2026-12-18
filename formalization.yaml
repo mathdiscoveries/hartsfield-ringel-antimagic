@@ -15,7 +15,7 @@ project:
     outside 10 prior tree classes; and proves the Combinatorial Nullstellensatz criteria including
     sign-reversing automorphism vanishing. The general Hartsfield-Ringel conjecture stays open.
     Unrefereed work produced with AI systems. Companion paper and verification archive:
-    https://mathdiscoveries.org/results/hartsfield-ringel-antimagic.
+    https://mathdiscoveries.org/results/hartsfield-ringel-antimagic
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05C78", "05C05", "05A15", "68V20"]
+  msc2020: ["05C78", "05C05", "05A15"]
 
 sources:
   - title: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
@@ -36,11 +36,12 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion version 2 preprint. All 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24
+      Companion preprint. All 3 of 3 main results, 6 of 6 abstract claims, and 24 of 24
       numbered claims are proved unconditionally in pure-kernel Lean 4.35 + Mathlib (31 headline
-      theorems compared; 1,449 declarations explicitly listed in HartsfieldAntimagic/Verify.lean
-      axiom-checked). The general
-      Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+      theorems compared; 1,449 declarations explicitly listed identically in
+      HartsfieldAntimagic/Verify.lean and HartsfieldAntimagic/VerifyDraft2.lean axiom-checked). The
+      general Hartsfield-Ringel antimagic conjecture remains open. Generated and checked by AI
+      systems. No human mathematician has yet refereed the proof.
   - title: "On edge-graceful and super-edge-graceful graphs"
     authors:
       - "John Mitchem"
@@ -81,7 +82,7 @@ sources:
     location: "arXiv:2608.23881 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:2608.23881v1). Theorem 2 proves every odd-order tree with at most two degree-2 vertices is edge-graceful and hence antimagic; ClassMengOddAtMostTwoDeg2 formalizes the broader structural superset without the tree hypothesis."
+    note: "Title page and abstract read (arXiv:2608.23881; full text unread, no theorem number claimed). States that every odd-order tree with at most two vertices of degree two is edge-graceful; ClassMengOddAtMostTwoDeg2 formalizes the broader structural superset without the tree hypothesis."
   - title: "A generalization of the subdivision of antimagic trees with at most one vertex of degree-2"
     authors:
       - "Kuo-Nan Kuo"
@@ -108,23 +109,23 @@ sources:
       - "Gil Kaplan"
       - "Arieh Lev"
       - "Yehuda Roditty"
-    id: "https://mathscinet.ams.org/mathscinet-getitem?mr=2510327"
+    id: "https://doi.org/10.1016/j.disc.2008.04.012"
     type: paper
-    location: "Discrete Mathematics 309 (2009), 2010-2014"
+    location: "Discrete Mathematics 309 (2009), 2010-2014 (MR2510327)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Cited in BSAShellLifting.lean for odd-to-even leaf-extension context on zero-sum partitions."
+    note: "Cited in BSAShellLifting.lean for odd-to-even leaf-extension context on zero-sum partitions (summarized via Gallian DS6 and Lozano-Mora-Seara-Tey 2022; full text unread)."
   - title: "Anti-magic labeling of trees"
     authors:
       - "Yu-Chang Liang"
       - "Tsai-Lien Wong"
       - "Xuding Zhu"
-    id: "https://mathscinet.ams.org/mathscinet-getitem?mr=3229119"
+    id: "https://doi.org/10.1016/j.disc.2014.04.021"
     type: paper
-    location: "Discrete Mathematics 331 (2014), 9-14"
+    location: "Discrete Mathematics 331 (2014), 9-14 (MR3229119)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Cited in BSAShellLifting.lean and excluded as a prior antimagic tree class for T_k and T_k'."
+    note: "Cited in BSAShellLifting.lean and excluded as a prior antimagic tree class for T_k and T_k' (summarized via Gallian DS6 and Lozano-Mora-Seara-Tey 2022; full text unread)."
   - title: "Inside-out polytopes"
     authors:
       - "Matthias Beck"
@@ -134,7 +135,276 @@ sources:
     location: "Advances in Mathematics 205 (2006), 134-162"
     relationship: background
     author_endorsement: not-contacted
-    note: "Cited in RegularDeletion.lean for geometric context on antimagic labeling counts."
+    note: "Cited in RegularDeletion.lean for geometric context on antimagic labeling counts (attributed via Beck-Farahmand 2015; full text unread)."
+  - title: "Pearls in Graph Theory"
+    authors:
+      - "N. Hartsfield"
+      - "G. Ringel"
+    id: "hartsfield-ringel-1990"
+    type: book
+    location: "Academic Press, San Diego, 1990"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Poses the antimagic graph labeling conjecture (attributed via Gallian DS6; full book unread)."
+  - title: "A dynamic survey of graph labeling"
+    authors:
+      - "J. A. Gallian"
+    id: "https://doi.org/10.37236/27"
+    type: paper
+    location: "Electron. J. Combin., Dynamic Survey DS6 (29th ed., Nov. 2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Antimagic, edge-graceful, and super edge-graceful sections read; supplies the prior-class survey and secondary attributions."
+  - title: "Finding antimagic labelings of trees by evolutionary search"
+    authors:
+      - "L. Branson"
+      - "A. Sutton"
+      - "X. Yan"
+    id: "https://doi.org/10.1145/3594805.3607133"
+    type: paper
+    location: "Proceedings of FOGA '23 (2023), 27-37"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Evolutionary search confirmation for trees up to order 25 (summarized via Gallian DS6; full text unread)."
+  - title: "On the edge-graceful trees conjecture"
+    authors:
+      - "S.-M. Lee"
+      - "L. Wang"
+      - "K. Nowak"
+      - "W. Wei"
+    id: "lee-wang-nowak-wei-2005"
+    type: paper
+    location: "J. Combin. Math. Combin. Comput. 54 (2005), 83-98"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full; super edge-graceful odd-order trees through order 17 and spiders Sp(2^k)."
+  - title: "On super edge-graceful trees of diameter four"
+    authors:
+      - "E. Krop"
+      - "F. Mutiso"
+      - "C. Raridan"
+    id: "https://arxiv.org/abs/1106.3063"
+    type: paper
+    location: "Congr. Numer. 210 (2011), 151-167 (arXiv:1106.3063)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1106.3063v1); diameter-4 even-size lobsters containing S(2^{2s+1})."
+  - title: "Super edge-graceful paths"
+    authors:
+      - "S. Cichacz"
+      - "D. Froncek"
+      - "W. Xu"
+    id: "https://arxiv.org/abs/0804.3640"
+    type: paper
+    location: "arXiv:0804.3640 (2008)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read; super edge-graceful paths P_n (n != 2, 4), containing the odd-path case here."
+  - title: "All trees of odd order with three even vertices are super edge-graceful"
+    authors:
+      - "S.-M. Lee"
+      - "Y.-S. Ho"
+    id: "https://zbmath.org/1137.05064"
+    type: paper
+    location: "J. Combin. Math. Combin. Comput. 62 (2007), 53-64 (Zbl 1137.05064)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "zbMATH Open review read; odd-order trees with three even-degree vertices."
+  - title: "On the super edge-graceful spiders of even order"
+    authors:
+      - "P.-T. Chung"
+      - "S.-M. Lee"
+    id: "https://zbmath.org/1180.05097"
+    type: paper
+    location: "J. Combin. Math. Combin. Comput. 64 (2008), 3-17 (Zbl 1180.05097)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "zbMATH Open review and Gallian DS6 entry read; even-order spiders."
+  - title: "The super-edge-gracefulness of two infinite families of trees"
+    authors:
+      - "S.-M. Lee"
+      - "H. Sun"
+      - "W. Wei"
+      - "Y. Wen"
+      - "P. Yiu"
+    id: "https://zbmath.org/1177.05105"
+    type: paper
+    location: "Congr. Numer. 190 (2008), 109-128 (Zbl 1177.05105)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "zbMATH Open review read; paths with pendant length-2 paths."
+  - title: "Infinite families of super edge-graceful trees"
+    authors:
+      - "S. C. Locke"
+      - "W. Wei"
+    id: "https://zbmath.org/1213.05233"
+    type: paper
+    location: "Congr. Numer. 195 (2009), 125-145 (Zbl 1213.05233)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "zbMATH Open review read; further infinite super edge-graceful tree families."
+  - title: "On a family of the super edge-graceful trees"
+    authors:
+      - "S.-M. Lee"
+      - "H.-H. Su"
+      - "W. Wei"
+    id: "https://zbmath.org/1403.05128"
+    type: paper
+    location: "J. Combin. Math. Combin. Comput. 106 (2018), 23-36 (Zbl 1403.05128)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "zbMATH Open review read; super edge-graceful odd-order tree family."
+  - title: "Caterpillars are antimagic"
+    authors:
+      - "A. Lozano"
+      - "M. Mora"
+      - "C. Seara"
+      - "J. Tey"
+    id: "https://arxiv.org/abs/1812.06715"
+    type: paper
+    location: "Mediterr. J. Math. 18 (2021), 39 (arXiv:1812.06715)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read; caterpillars excluded for T_k and T_k'."
+  - title: "Antimagic labelings of forests"
+    authors:
+      - "J. Sierra"
+      - "D. D.-F. Liu"
+      - "J. Toy"
+    id: "https://arxiv.org/abs/2307.16836"
+    type: paper
+    location: "arXiv:2307.16836 (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract and introduction read; trees with at most one degree-2 vertex excluded for T_k and T_k'."
+  - title: "Spiders are antimagic"
+    authors:
+      - "J.-L. Shang"
+    id: "shang-2015"
+    type: paper
+    location: "Ars Combin. 118 (2015), 367-372"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Spiders excluded for T_k and T_k' (summarized via Gallian DS6; full text unread)."
+  - title: "The strongly antimagic labelings of double spiders"
+    authors:
+      - "F.-H. Chang"
+      - "P. Chin"
+      - "W.-T. Li"
+      - "Z. Pan"
+    id: "https://arxiv.org/abs/1712.09477"
+    type: paper
+    location: "arXiv:1712.09477 (2017)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Title page and abstract read; double spiders excluded for T_k and T_k'."
+  - title: "An inductive approach to strongly antimagic labelings of graphs"
+    authors:
+      - "Daphne Der-Fen Liu"
+      - "Vicente Lossada"
+    id: "https://arxiv.org/abs/2209.08408"
+    type: paper
+    location: "arXiv:2209.08408 (2022)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Neighbouring literature-search reference on strongly antimagic spiders and double spiders (abstract reviewed)."
+  - title: "Antimagic and product antimagic graphs with pendant edges"
+    authors:
+      - "M. Mora"
+      - "J. Tey"
+    id: "https://arxiv.org/abs/2405.05375"
+    type: paper
+    location: "arXiv:2405.05375 (2024)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read; connected graphs where every vertex of degree >= 3 has a pendant edge excluded for T_k and T_k'."
+  - title: "Labeling trees of small diameters with consecutive integers"
+    authors:
+      - "W.-T. Li"
+      - "Y.-S. Wang"
+    id: "https://doi.org/10.11650/tjm/221103"
+    type: paper
+    location: "Taiwanese J. Math. (2022)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Trees of diameter 4 or 5 excluded for T_k and T_k' (summarized via Gallian DS6; full text unread)."
+  - title: "Antimagic labeling of complete m-ary trees"
+    authors:
+      - "P. D. Chawathe"
+      - "V. Krishna"
+    id: "https://zbmath.org/1028.05100"
+    type: paper
+    location: "Number Theory and Discrete Mathematics, Trends Math., Birkhauser, 2002, 77-80 (Zbl 1028.05100)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Complete m-ary trees excluded for T_k and T_k' (summarized via Gallian DS6; full text unread)."
+  - title: "Combinatorial Nullstellensatz"
+    authors:
+      - "N. Alon"
+    id: "https://doi.org/10.1017/S0963548398003411"
+    type: paper
+    location: "Combin. Probab. Comput. 8 (1999), 7-29"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduction, statement, and proof read; used via Mathlib in NullstellensatzObstructions.lean."
+  - title: "Anti-magic graphs via the combinatorial Nullstellensatz"
+    authors:
+      - "Dan Hefetz"
+    id: "https://doi.org/10.1002/jgt.20112"
+    type: paper
+    location: "J. Graph Theory 50 (2005), 263-272"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Historical background citation synced for bibliography parity with the companion paper (full text unread and unavailable; summarized via Gallian DS6 with no theorem number claimed; Lean proofs in NullstellensatzObstructions.lean rely solely on Mathlib's Alon Combinatorial Nullstellensatz)."
+  - title: "Partially magic labelings and the Antimagic Graph Conjecture"
+    authors:
+      - "M. Beck"
+      - "M. Farahmand"
+    id: "https://arxiv.org/abs/1511.04154"
+    type: paper
+    location: "arXiv:1511.04154 (2015)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv v1); quasi-polynomial counts of weak/partially magic and antimagic labelings."
+  - title: "Regular graphs of odd degree are antimagic"
+    authors:
+      - "D. W. Cranston"
+      - "Y.-C. Liang"
+      - "X. Zhu"
+    id: "https://doi.org/10.1002/jgt.21836"
+    type: paper
+    location: "J. Graph Theory 80 (2015), 28-33 (arXiv:1303.4850)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:1303.4850v1); distinct regularity method compared in Section 6."
+  - title: "Application of the Combinatorial Nullstellensatz to magic-type graph labelings"
+    authors:
+      - "P. Chalise"
+      - "R. M. Low"
+    id: "https://arxiv.org/abs/2607.20724"
+    type: paper
+    location: "arXiv:2607.20724 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv:2607.20724v1); Nullstellensatz applied to Z_k-antimagic labelings."
+  - title: "antimagica"
+    authors:
+      - "condeDeveloper"
+    id: "https://github.com/condeDeveloper/antimagica"
+    type: other
+    location: "GitHub repository condeDeveloper/antimagica (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "README read; reports measured (not proved) A(C_n) = n A(P_n) for small n."
+  - title: "antimagic-exhaustive"
+    authors:
+      - "Patrick-9936"
+    id: "https://github.com/Patrick-9936/antimagic-exhaustive"
+    type: other
+    location: "GitHub repository Patrick-9936/antimagic-exhaustive (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "README read; exhaustive existence check for small connected graphs without counts."
 
 related_formalizations: []
 
@@ -165,22 +435,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison after submission; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel; Palomar Comparator replays the package after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) performed local mechanical proof checking, and the package is prepared for Palomar Comparator replay after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 24 numbered paper statements; statement-fidelity audits graded 22 statements exact and 2 strictly stronger (prop:small (b) proves A(G) >= 2 for all 141 connected graphs on 3 <= n <= 6 vertices; cor:outside refutes relaxed predicates implied by all 10 listed prior tree classes). The general Hartsfield-Ringel conjecture stays open."
+  divergences: "None on the 24 numbered paper statements (reported as 24/24 exact in the companion preprint and dossier summary, counting every statement as faithfully proved without weakening; more granularly, 22 statements are exact and 2 are strictly stronger: prop:small (b) proves A(G) >= 2 for all 141 connected graphs on 3 <= n <= 6 vertices, and cor:outside refutes relaxed predicates implied by all 10 listed prior tree classes; the 31 compared theorems in Challenge.lean/Solution.lean split multi-part numbered results). The general Hartsfield-Ringel conjecture stays open."
 
 review:
   status: unchecked
   reviewers: []
-  notes: "Locally checked via HartsfieldAntimagic/VerifyDraft2.lean, which checks the 1,449 declarations it explicitly lists (zero sorry, zero native_decide, standard axioms only); the 31 compared theorems are packaged for Palomar Comparator, which checks Solution.lean against Challenge.lean after submission. No separate automated or human review is claimed beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
+  notes: "Locally checked via HartsfieldAntimagic/Verify.lean and HartsfieldAntimagic/VerifyDraft2.lean, which both list the identical 1,449 declarations (zero sorry, zero native_decide, standard axioms only); the 31 compared theorems are packaged for Palomar Comparator, which checks Solution.lean against Challenge.lean after submission. No separate automated or human review is claimed beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "HartsfieldAntimagic"
@@ -294,22 +564,22 @@ alignment:
       lean: "HartsfieldAntimagic.graftedHoleJump_zero_mod_unique"
       module: "Solution"
       status: proved
-      note: "Proposition prop:zero (part 1)."
+      note: "Proposition prop:zero (part 1; paired with part 2 under wrapper alias graftedHoleJump_zero_mod_and_ext_antimagic in Table 3)."
     - source: "Proposition (Explicit leaf extension T_k' at x_{3k} is an antimagic tree of order 6k + 16)"
       lean: "HartsfieldAntimagic.graftedHoleJumpExtTree_isAntimagic"
       module: "Solution"
       status: proved
-      note: "Proposition prop:zero (part 2)."
+      note: "Proposition prop:zero (part 2; paired with part 1 under wrapper alias graftedHoleJump_zero_mod_and_ext_antimagic in Table 3)."
     - source: "Proposition (Structural invariants of T_k and T_k' for all k >= 1)"
       lean: "HartsfieldAntimagic.graftedHoleJump_invariants_all"
       module: "Solution"
       status: proved
-      note: "Proposition prop:outside."
+      note: "Proposition prop:outside (also exposed under wrapper alias graftedHoleJump_both_invariants in Table 3)."
     - source: "Corollary (T_k and T_k' lie outside all 10 listed prior antimagic tree classes)"
       lean: "HartsfieldAntimagic.graftedHoleJump_outside_all_classes_all"
       module: "Solution"
       status: proved
-      note: "Corollary cor:outside."
+      note: "Corollary cor:outside (also exposed under wrapper alias graftedHoleJump_both_outside_all_classes in Table 3)."
     - source: "Proposition (CN degree gap Gamma(n, m) <= 0 iff n <= m)"
       lean: "HartsfieldAntimagic.hefetzDegreeGap_le_zero_iff"
       module: "Solution"
