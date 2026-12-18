@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "HartsfieldAntimagic",
   "spec_module": "Challenge",
-  "sources_sha256": "f62bc68b37c671f82b92e041ffeb0eb1312d5a8fda1de789249714b143387e4f",
+  "sources_sha256": "f5e9b5a4fedabc3f7d04d74bc56bd6e473d635275fa01784de1186e9bf777212",
   "external_hypotheses": [],
   "claims": [
     {

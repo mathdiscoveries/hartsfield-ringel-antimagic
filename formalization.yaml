@@ -5,16 +5,18 @@ project:
   name: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
   description: >-
     Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, all 6
-    of 6 abstract claims, and all 24 of 24 numbered preprint statements in full (31 compared
-    theorems; 1,449 declarations explicitly listed in HartsfieldAntimagic/Verify.lean
-    axiom-checked). Proves the regular-graph antimagic deletion identity A(G) = sum A(G - e) for
-    every finite regular graph with |E(G)| >= 1 and cycle corollary A(C_n) = n A(P_n); proves across all finite trees of order 4 <= n <= 10 that
-    P_n uniquely minimizes A(T) and K_{1, n-1} uniquely attains (n - 1)!; proves exact path counts
-    A(P_4)..A(P_10) and A(G) >= 2 for connected graphs of order 3..6; proves modular shell lifting,
-    the explicit labeling psi_k of S(6k, 2, 2), and the grafted-tree infinite families T_k and T_k'
-    outside 10 prior tree classes; and proves the Combinatorial Nullstellensatz criteria including
-    sign-reversing automorphism vanishing. The general Hartsfield-Ringel conjecture stays open.
-    Unrefereed work produced with AI systems. Companion paper and verification archive:
+    of 6 abstract claims, and all 24 of 24 numbered preprint statements (31 compared theorems;
+    1,449 declarations explicitly listed in HartsfieldAntimagic/Verify.lean axiom-checked;
+    cor:leaf is compared existentially and prop:outside pointwise degree formulas are proved in
+    the audited library). Proves the regular-graph antimagic deletion identity A(G) = sum A(G - e)
+    for every finite regular graph with |E(G)| >= 1 and cycle corollary A(C_n) = n A(P_n); proves
+    across all finite trees of order 4 <= n <= 10 that P_n uniquely minimizes A(T) and K_{1, n-1}
+    uniquely attains (n - 1)!; proves exact path counts A(P_4)..A(P_10) and A(G) >= 2 for
+    connected graphs of order 3..6; proves modular shell lifting, the explicit labeling psi_k of
+    S(6k, 2, 2), and the grafted-tree infinite families T_k and T_k' outside 10 prior tree classes;
+    and proves the Combinatorial Nullstellensatz criteria including sign-reversing automorphism
+    vanishing. The general Hartsfield-Ringel conjecture stays open. Unrefereed work produced with
+    AI systems. Companion paper and verification archive:
     https://mathdiscoveries.org/results/hartsfield-ringel-antimagic
   authors:
     - "Tyler B. Hughes"
@@ -433,9 +435,16 @@ status:
     those placeholders, which Solution.lean proves. Comparator checks Solution.lean against
     Challenge.lean when the package is replayed after submission. All 24 numbered paper
     statements (every theorem, proposition, lemma, and corollary in the companion preprint) are
-    covered in full by the 31 Comparator-selected theorems; auxiliary unnumbered proof internals
-    such as the Vandermonde antisymmetrization identity, Example ex:F, and the concrete unicyclic
-    table entries are proved in the full library. The general Hartsfield-Ringel
+    covered across the 31 Comparator-selected theorems and the audited library, with two explicit
+    Comparator-scope notes: Corollary cor:leaf (even_order_zero_mod_leaf_extension) is compared in
+    its existential IsAntimagic (leafExtendGraph G v0) form (the label-preserving m + 1 witness is
+    constructed inside the proof), and Proposition prop:outside (graftedHoleJump_invariants_all)
+    compares the aggregate structural invariants of T_k and T_k' while the pointwise vertex-degree
+    formulas (graftedHoleJumpTree_degree and graftedHoleJumpExtTree_degree) are proved in
+    HartsfieldAntimagic/FamilyStructure.lean and axiom-checked in Verify.lean outside Comparator
+    selection. Auxiliary unnumbered proof internals such as the Vandermonde antisymmetrization
+    identity, Example ex:F, and the concrete unicyclic table entries are likewise proved in the
+    full library. The general Hartsfield-Ringel
     antimagic conjecture (including for arbitrary trees) remains open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -531,11 +540,11 @@ alignment:
       module: "Solution"
       status: proved
       note: "Corollary cor:grafted."
-    - source: "Corollary (Zero-modulus leaf extension preserves antimagicness)"
+    - source: "Corollary (Zero-modulus leaf extension certifies existence of zero-residue vertex v0 and existential IsAntimagic (leafExtendGraph G v0))"
       lean: "HartsfieldAntimagic.even_order_zero_mod_leaf_extension"
       module: "Solution"
       status: proved
-      note: "Corollary cor:leaf."
+      note: "Corollary cor:leaf (existential IsAntimagic (leafExtendGraph G v0) compared statement; the label-preserving m + 1 leaf-edge witness is constructed inside the proof in BSAShellLifting.lean)."
     - source: "Proposition (Odd paths P_{2t+1} are BSA cores)"
       lean: "HartsfieldAntimagic.path_isBSACore"
       module: "Solution"
@@ -581,11 +590,11 @@ alignment:
       module: "Solution"
       status: proved
       note: "Proposition prop:zero (part 2; paired with part 1 under wrapper alias graftedHoleJump_zero_mod_and_ext_antimagic in Table 3)."
-    - source: "Proposition (Structural invariants of T_k and T_k' for all k >= 1)"
+    - source: "Proposition (Aggregate structural invariants of T_k and T_k' for all k >= 1)"
       lean: "HartsfieldAntimagic.graftedHoleJump_invariants_all"
       module: "Solution"
       status: proved
-      note: "Proposition prop:outside (also exposed under wrapper alias graftedHoleJump_both_invariants in Table 3)."
+      note: "Proposition prop:outside aggregate invariants (degree bounds, degree multiplicities, adjacent degree-2/3 pairs, even-degree induced forest components, branch vertex x_0, no path through all degree-3 vertices, diameter 6k + 5; also exposed under wrapper alias graftedHoleJump_both_invariants in Table 3). Pointwise vertex-degree formulas graftedHoleJumpTree_degree and graftedHoleJumpExtTree_degree are proved separately in HartsfieldAntimagic/FamilyStructure.lean and axiom-checked in Verify.lean outside the 31-theorem Comparator selection."
     - source: "Corollary (T_k and T_k' lie outside all 10 listed prior antimagic tree classes)"
       lean: "HartsfieldAntimagic.graftedHoleJump_outside_all_classes_all"
       module: "Solution"

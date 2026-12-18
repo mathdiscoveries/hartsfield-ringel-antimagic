@@ -880,9 +880,12 @@ omit [Fintype V] in
 Liang–Wong–Zhu 2014).
 
 Given any connected graph `G` with `m ≥ 2` edges and a `ZMod (m + 1)`-antimagic bijection
-`f : E(G) → {1, ..., m}`, attaching a new leaf `none` with edge label `m + 1` to the unique
-vertex `v0` satisfying `s_f(v0) ≡ 0 (mod m + 1)` produces a Hartsfield–Ringel antimagic
-labeling of `leafExtendGraph G v0`. -/
+`f : E(G) → {1, ..., m}`, this theorem certifies the existence of a zero-residue attachment
+vertex `v0` satisfying `s_f(v0) ≡ 0 (mod m + 1)` together with the existential conclusion
+`IsAntimagic (leafExtendGraph G v0)`. In the proof below, this existential conclusion is
+witnessed by the label-preserving extension `φ'` that retains `f` on old edges and assigns
+`m + 1` to the new leaf edge (that witness construction is internal to the proof rather than
+part of the Comparator-checked statement). -/
 theorem even_order_zero_mod_leaf_extension (G : SimpleGraph V) [Fintype G.edgeSet]
     (hconn : G.Connected) (hm : 2 ≤ G.edgeFinset.card)
     {f : EdgeLabeling G} (hf : IsModAntimagicLabeling G f) :

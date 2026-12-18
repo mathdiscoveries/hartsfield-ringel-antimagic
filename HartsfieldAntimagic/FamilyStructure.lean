@@ -24,12 +24,16 @@ families `T_k` (order `6k + 15`) and `T_k'` (order `6k + 16`) for all `k ≥ 1`:
 - **Proposition `prop:zero` (`graftedHoleJump_zero_mod_unique`, `graftedHoleJumpExtTree_isAntimagic`):**
   For every `k ≥ 1`, `x_{3k}` is the unique vertex of `T_k` whose lifted vertex sum is divisible
   by `6k + 15`, and `T_k' = leafExtendGraph T_k x_{3k}` is an antimagic tree of order `6k + 16`.
-- **Proposition `prop:outside` (`graftedHoleJumpTree_invariants`, `graftedHoleJumpExtTree_invariants`):**
-  For every `k ≥ 1`, exact degrees, degree multiplicities (`6k + 1` / `6k` vertices of degree `2`,
-  `6` / `7` of degree `3`, `8` / `9` leaves, maximum degree `3`), adjacent degree-`2` pair,
-  adjacent degree-`3` pair, even-degree induced forest with at least `3` connected components,
-  branch vertex `c = x_0` of degree `3` with no leaf neighbor, no simple path containing all
-  degree-`3` vertices, and exact diameter `6k + 5` for both `T_k` and `T_k'`.
+- **Proposition `prop:outside` (`graftedHoleJump_invariants_all`, `graftedHoleJumpTree_invariants`, `graftedHoleJumpExtTree_invariants`):**
+  For every `k ≥ 1`, the Comparator-selected theorem `graftedHoleJump_invariants_all` proves
+  the aggregate structural invariants for both `T_k` and `T_k'`: degree bounds (`≤ 3`, max
+  degree `3`), degree multiplicities (`6k + 1` / `6k` vertices of degree `2`, `6` / `7` of
+  degree `3`, `8` / `9` leaves), adjacent degree-`2` pair, adjacent degree-`3` pair,
+  even-degree induced forest with at least `3` connected components, branch vertex `c = x_0`
+  of degree `3` with no leaf neighbor, no simple path containing all degree-`3` vertices,
+  and exact diameter `6k + 5`. The pointwise vertex-degree formulas
+  (`graftedHoleJumpTree_degree` and `graftedHoleJumpExtTree_degree`) are proved separately in
+  this module and axiom-checked in `Verify.lean`, outside the 31-theorem Comparator selection.
 - **Corollary `cor:outside` (`graftedHoleJumpTree_outside_all_classes`,
   `graftedHoleJumpExtTree_outside_all_classes`):**
   For every `k ≥ 1`, neither `T_k` nor `T_k'` satisfies the hypotheses of any of the ten

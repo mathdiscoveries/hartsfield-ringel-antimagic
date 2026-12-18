@@ -715,7 +715,10 @@ end
 section
 variable {V : Type*} [DecidableEq V]
 
-/-- Corollary `cor:leaf`: even-order zero-modulus leaf extension. -/
+/-- Corollary `cor:leaf`: even-order zero-modulus leaf extension, certifying existence of a
+zero-residue attachment vertex `v0` and existential `IsAntimagic (leafExtendGraph G v0)`
+(proved in `BSAShellLifting.lean` via the explicit label-preserving `m + 1` leaf-edge
+construction, which is internal to the proof rather than part of this compared signature). -/
 theorem even_order_zero_mod_leaf_extension (G : SimpleGraph V) [Fintype G.edgeSet]
     (hconn : G.Connected) (hm : 2 ≤ G.edgeFinset.card)
     {f : EdgeLabeling G} (hf : IsModAntimagicLabeling G f) :
@@ -795,7 +798,13 @@ theorem graftedHoleJumpExtTree_isAntimagic (k : ℕ) (hk : 1 ≤ k)
       IsAntimagic (graftedHoleJumpExtTree k) := by
   sorry
 
-/-- Proposition `prop:outside` (polymorphic `DecidableRel` form): structural invariants of `T_k` and `T_k'`. -/
+/-- Proposition `prop:outside` (polymorphic `DecidableRel` form): aggregate structural
+invariants of `T_k` and `T_k'` (degree bounds, degree multiplicities, adjacent degree-2/3
+pairs, even-degree induced forest components, branch vertex `x_0`, no path through all
+degree-3 vertices, and diameter `6k + 5`; the pointwise vertex-degree formulas
+`graftedHoleJumpTree_degree` and `graftedHoleJumpExtTree_degree` are proved separately in
+`HartsfieldAntimagic/FamilyStructure.lean` and axiom-checked in `Verify.lean`, outside the
+31-theorem Comparator selection). -/
 theorem graftedHoleJump_invariants_all (k : ℕ) (hk : 1 ≤ k)
     [DecidableRel (graftedHoleJumpTree k).Adj] [DecidableRel (graftedHoleJumpExtTree k).Adj] :
     ((∀ v, (graftedHoleJumpTree k).degree v ≤ 3) ∧
