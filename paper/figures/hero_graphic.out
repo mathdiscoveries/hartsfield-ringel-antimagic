@@ -1,0 +1,27 @@
+hero_graphic.png: 6.30 in x 1.52 in at 300 dpi
+smallest label 8.0 pt; 25 labels
+label: Counting labelings
+label: $A(G)=\sum_{e}A(G-e)$
+label: G regular, $m\geq 1$; / $A(C_n)=n\,A(P_n)$, $n\geq 3$
+label: trees, $4\leq n\leq 10$: / fewest on the path
+label: Labels on S(6,2,2)
+label: 4
+label: −1
+label: 2
+label: −2
+label: 1
+label: −4
+label: −3
+label: 5
+label: 3
+label: −5
+label: sums $-5,\dots,5$ once each
+label: Grafted pairs
+label: $q+i$
+label: $M-q-i$
+label: adds $M$ at / its parent
+label: sums are / distinct / mod $M$
+label: Trees $T_k$
+label: $T_k$ and a one-leaf / extension are / antimagic, $k\geq 1$
+label: orders $6k+15$, $6k+16$
+label: proved in Lean

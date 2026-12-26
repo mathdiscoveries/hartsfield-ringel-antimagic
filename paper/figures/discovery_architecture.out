@@ -1,0 +1,32 @@
+discovery_architecture.png: 6.50 in x 2.35 in at 300 dpi
+smallest label 8.0 pt; 30 labels
+label: (i) What was found
+label: (ii) How it was found
+label: (iii) Basis
+label: A(G) = sum of A(G - e), G regular with an edge
+label: shift every label by one
+label: Lean
+label: fewest labelings: the path, n = 4 to 10
+label: leaf-peeling catalog + witness tries
+label: Lean
+label: $T_k$ and a one-leaf extension are antimagic
+label: grafting, then a leaf at residue zero
+label: Lean
+label: the leaf goes at $x_{3k}$, so $T_k'$ is antimagic
+label: unique zero residue mod 6k + 15
+label: Lean
+label: explicit labeling of S(6k, 2, 2)
+label: alternating labels, one gap
+label: Lean
+label: grafting on a super edge-graceful core
+label: for trees: Mitchem, Simoson
+label: Lean
+label: $T_k$, $T_k'$ outside the listed antimagic classes
+label: degree, forest, path, diameter invariants
+label: Lean
+label: no box monomial for trees ($n\geq 2$); $c_{\mathrm{box}}$ table
+label: degrees; Vandermonde sums
+label: Lean
+label: is every tree of odd order super edge-graceful?
+label: open question (1)
+label: Unsettled

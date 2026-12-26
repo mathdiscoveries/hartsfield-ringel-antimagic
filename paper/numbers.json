@@ -1,0 +1,1507 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "box1_t1_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "path_bsa_1_to_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "star_bsa_1_to_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hole_jump_bsa_1_to_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lift_and_leaf_k25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "invariants_k25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_unicyclic_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_unicyclic_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_unicyclic_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_unicyclic_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_unicyclic_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_unicyclic_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_unicyclic_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_unicyclic_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "example_F_all_three",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n3_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_antimagic_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n4_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n4_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_antimagic_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_extremal_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n5_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n5_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n5_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_antimagic_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_extremal_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n6_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n6_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n6_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n6_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n6_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n6_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_antimagic_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_extremal_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_tree_n7_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_antimagic_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_extremal_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_antimagic_n8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_extremal_n8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_antimagic_n9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_extremal_n9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_antimagic_n10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_extremal_n10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "odd_trees_seg_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "odd_trees_seg_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "odd_trees_seg_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "odd_trees_seg_n9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n3_2_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n3_3_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n4_3_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n4_3_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n4_4_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n4_4_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n4_5_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n4_6_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_4_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_4_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_5_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_4_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_5_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_5_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_6_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_6_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_7_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_5_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_6_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_7_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_6_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_5_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_6_22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_7_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_7_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_8_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_8_26",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_9_27",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n5_10_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_5_29",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_5_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_31",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_5_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_5_33",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_34",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_35",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_37",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_38",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_39",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_41",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_42",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_43",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_44",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_45",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_5_46",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_47",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_48",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_49",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_5_50",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_51",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_52",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_53",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_54",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_55",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_56",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_57",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_58",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_59",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_60",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_61",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_62",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_63",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_64",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_65",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_66",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_67",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_68",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_69",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_70",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_71",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_72",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_73",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_74",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_75",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_76",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_77",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_78",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_79",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_80",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_81",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_82",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_83",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_84",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_85",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_6_86",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_87",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_88",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_89",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_90",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_91",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_92",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_93",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_94",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_95",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_96",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_97",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_98",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_99",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_101",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_102",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_103",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_104",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_12_105",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_106",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_107",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_108",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_109",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_7_110",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_111",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_112",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_113",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_114",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_8_115",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_116",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_117",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_118",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_119",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_120",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_121",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_122",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_123",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_124",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_12_125",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_126",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_127",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_128",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_9_129",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_10_130",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_131",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_132",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_12_133",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_11_134",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_12_135",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_13_136",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_12_137",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_13_138",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_14_139",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "conn_found_n6_15_140",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graphs_min_ge_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "naive_match_k4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "extra_dense_exact_are_k33_and_prism",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deletion_regular_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deletion_regular_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deletion_regular_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deletion_regular_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deletion_regular_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deletion_regular_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deletion_regular_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deletion_regular_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cycle_eq_n_path",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "k_max",
+      "note": "input_param: upper bound k for S(6k,2,2), T_k, T_k' replay",
+      "raw": "25"
+    },
+    {
+      "key": "s_max",
+      "note": "input_param: upper bound s for S(2^{2s+1}) BSA replay",
+      "raw": "25"
+    },
+    {
+      "key": "t_max",
+      "note": "input_param: upper bound t for P_{2t+1} BSA replay",
+      "raw": "40"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "cbox_rows": "    $C_3$ & 3 & 01 02 12 & $-6$ & 6\\\\\n    $C_4$ & 4 & 01 03 12 23 & $0$ & 8\\\\\n    paw & 4 & 01 02 12 23 & $0$ & 8\\\\\n    $C_5$ & 5 & 01 04 12 23 34 & $-980$ & 30\\\\\n    banner & 5 & 01 03 12 23 34 & $0$ & 48\\\\\n    tadpole $(3,2)$ & 5 & 01 02 12 23 34 & $-400$ & 30\\\\\n    bull & 5 & 01 02 12 13 24 & $180$ & 48\\\\\n    cricket & 5 & 01 02 12 23 24 & $40$ & 64\\\\",
+    "census_rows": "    3 & 1 & 2 & -- & 2\\\\\n    4 & 2 & 2 & 6 & 6\\\\\n    5 & 3 & 6 & 12 & 24\\\\\n    6 & 6 & 16 & 30 & 120\\\\\n    7 & 11 & 92 & 142 & 720\\\\\n    8 & 23 & 352 & 596 & 5040\\\\\n    9 & 47 & 1910 & 3226 & 40320\\\\\n    10 & 106 & 10892 & 19464 & 362880\\\\"
+  },
+  "values": {
+    "a_k33": {
+      "auxiliary": false,
+      "key": "a_k33",
+      "note": "Exact A(K_{3,3})",
+      "ratio": null,
+      "raw": "111744",
+      "tex": "111{,}744",
+      "word": "one hundred eleven thousand seven hundred forty-four"
+    },
+    "a_k4": {
+      "auxiliary": false,
+      "key": "a_k4",
+      "note": "Exact A(K_4)",
+      "ratio": null,
+      "raw": "240",
+      "tex": "240",
+      "word": "two hundred forty"
+    },
+    "a_k5": {
+      "auxiliary": false,
+      "key": "a_k5",
+      "note": "Exact A(K_5)",
+      "ratio": null,
+      "raw": "2292480",
+      "tex": "2{,}292{,}480",
+      "word": null
+    },
+    "a_prism": {
+      "auxiliary": false,
+      "key": "a_prism",
+      "note": "Exact A(C_3 x K_2)",
+      "ratio": null,
+      "raw": "108072",
+      "tex": "108{,}072",
+      "word": "one hundred eight thousand seventy-two"
+    },
+    "cycle_counts_3_10": {
+      "auxiliary": false,
+      "key": "cycle_counts_3_10",
+      "note": "Exact A(C_n) for n=3..10",
+      "ratio": null,
+      "raw": "6, 8, 30, 96, 644, 2816, 17190, 108920",
+      "tex": "6, 8, 30, 96, 644, 2816, 17190, 108920",
+      "word": null
+    },
+    "example_f_124": {
+      "auxiliary": false,
+      "key": "example_f_124",
+      "note": "Value F(1,2,4) = 7^3 - 36*8",
+      "ratio": null,
+      "raw": "55",
+      "tex": "55",
+      "word": "fifty-five"
+    },
+    "graphs_dense_6": {
+      "auxiliary": false,
+      "key": "graphs_dense_6",
+      "note": "Denser order-6 connected graphs (m>=9)",
+      "ratio": null,
+      "raw": "52",
+      "tex": "52",
+      "word": "fifty-two"
+    },
+    "graphs_exact_base": {
+      "auxiliary": false,
+      "key": "graphs_exact_base",
+      "note": "Connected graphs with n<=5 or (n=6, m<=8)",
+      "ratio": null,
+      "raw": "89",
+      "tex": "89",
+      "word": "eighty-nine"
+    },
+    "graphs_search_only": {
+      "auxiliary": false,
+      "key": "graphs_search_only",
+      "note": "Order-6 graphs searched without full count",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "graphs_seq_3_6": {
+      "auxiliary": false,
+      "key": "graphs_seq_3_6",
+      "note": "OEIS A001349 for n=3..6",
+      "ratio": null,
+      "raw": "2, 6, 21, 112",
+      "tex": "2, 6, 21, 112",
+      "word": null
+    },
+    "graphs_total": {
+      "auxiliary": false,
+      "key": "graphs_total",
+      "note": "Connected graphs on 3..6 vertices",
+      "ratio": null,
+      "raw": "141",
+      "tex": "141",
+      "word": "one hundred forty-one"
+    },
+    "k_max": {
+      "auxiliary": false,
+      "key": "k_max",
+      "note": "input_param: upper bound k for S(6k,2,2), T_k, T_k' replay",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "regular_checked": {
+      "auxiliary": false,
+      "key": "regular_checked",
+      "note": "Regular graphs checked for deletion identity",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "s_max": {
+      "auxiliary": false,
+      "key": "s_max",
+      "note": "input_param: upper bound s for S(2^{2s+1}) BSA replay",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "seg_odd_trees_2468": {
+      "auxiliary": false,
+      "key": "seg_odd_trees_2468",
+      "note": "Super edge-graceful trees with 2, 4, 6, 8 edges",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "seg_odd_trees_sum": {
+      "auxiliary": false,
+      "key": "seg_odd_trees_sum",
+      "note": "Breakdown 1+3+11+47 of odd-order trees with 2, 4, 6, 8 edges",
+      "ratio": null,
+      "raw": "1+3+11+47",
+      "tex": "1+3+11+47",
+      "word": null
+    },
+    "t_max": {
+      "auxiliary": false,
+      "key": "t_max",
+      "note": "input_param: upper bound t for P_{2t+1} BSA replay",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "trees_nonpath_4_10": {
+      "auxiliary": false,
+      "key": "trees_nonpath_4_10",
+      "note": "Non-path canonical trees on 4..10 vertices",
+      "ratio": null,
+      "raw": "191",
+      "tex": "191",
+      "word": "one hundred ninety-one"
+    },
+    "trees_seq_3_10": {
+      "auxiliary": false,
+      "key": "trees_seq_3_10",
+      "note": "OEIS A000055 for n=3..10",
+      "ratio": null,
+      "raw": "1, 2, 3, 6, 11, 23, 47, 106",
+      "tex": "1, 2, 3, 6, 11, 23, 47, 106",
+      "word": null
+    },
+    "trees_total": {
+      "auxiliary": false,
+      "key": "trees_total",
+      "note": "Total canonical trees on 3..10 vertices",
+      "ratio": null,
+      "raw": "199",
+      "tex": "199",
+      "word": "one hundred ninety-nine"
+    },
+    "unicyclic_decided_ratio": {
+      "auxiliary": false,
+      "key": "unicyclic_decided_ratio",
+      "note": "Unicyclic graphs on 3..5 vertices with nonzero box coefficient",
+      "ratio": "5 of 8",
+      "raw": "5/8",
+      "tex": "5 of 8",
+      "word": null
+    }
+  }
+}
