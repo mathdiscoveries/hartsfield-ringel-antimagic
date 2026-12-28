@@ -418,6 +418,18 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "README read; exhaustive existence check for small connected graphs without counts."
+  - title: "Shifted-antimagic labelings for graphs"
+    authors:
+      - "Fei-Huang Chang"
+      - "Hong-Bin Chen"
+      - "Wei-Tian Li"
+      - "Zhishi Pan"
+    id: "https://arxiv.org/abs/1806.06019"
+    type: paper
+    location: "arXiv:1806.06019 (2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read (arXiv:1806.06019v1, Section 1 and p. 7): shifting an antimagic labeling of an r-regular graph by k adds kr to every vertex sum, the same shift of all labels that the proof of Theorem 1 makes on G - e; cited beside Theorem 1, which neither the paper nor the Lean proof derives from it."
 
 related_formalizations: []
 

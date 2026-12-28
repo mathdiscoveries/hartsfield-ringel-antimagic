@@ -63,6 +63,7 @@ lake env lean HartsfieldAntimagic/VerifyDraft2.lean
 - **P. Chalise and R. M. Low**, *"Application of the Combinatorial Nullstellensatz to magic-type graph labelings"* (`https://arxiv.org/abs/2607.20724`, 2026) — Read in full (arXiv:2607.20724v1); Nullstellensatz for `Z_k`-antimagic labelings.
 - **condeDeveloper**, *`antimagica` repository* (`https://github.com/condeDeveloper/antimagica`, 2026) — README read; reports measured (unproved) $A(C_n) = n A(P_n)$ for small $n$.
 - **Patrick-9936**, *`antimagic-exhaustive` repository* (`https://github.com/Patrick-9936/antimagic-exhaustive`, 2026) — README read; exhaustive existence check for small connected graphs without counts.
+- **Fei-Huang Chang, Hong-Bin Chen, Wei-Tian Li, and Zhishi Pan**, *"Shifted-antimagic labelings for graphs"* (`https://arxiv.org/abs/1806.06019`, 2018) — Read (arXiv:1806.06019v1, Section 1 and p. 7): shifting an antimagic labeling of an r-regular graph by k adds kr to every vertex sum, the same shift of all labels that the proof of Theorem 1 makes on G - e; background.
 
 ## Provenance and Review Status
 
