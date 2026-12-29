@@ -66,10 +66,10 @@ sources:
     note: "Read in full. Establishes edge-gracefulness of odd-order three-legged spiders via super edge-graceful labelings."
   - title: "Trees whose even-degree vertices induce a path are antimagic"
     authors:
-      - "Antolin Lozano"
-      - "Merce Mora"
+      - "Antoni Lozano"
+      - "Mercé Mora"
       - "Carlos Seara"
-      - "Joaquin Tey"
+      - "Joaquín Tey"
     id: "https://arxiv.org/abs/1905.06595"
     type: paper
     location: "Discussiones Mathematicae Graph Theory 42 (2022), 959-966 (arXiv:1905.06595)"
@@ -84,12 +84,12 @@ sources:
     location: "arXiv:2608.23881 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Title page and abstract read (arXiv:2608.23881; full text unread, no theorem number claimed). States that every odd-order tree with at most two vertices of degree two is edge-graceful; ClassMengOddAtMostTwoDeg2 formalizes the broader structural superset without the tree hypothesis."
+    note: "Title page, abstract and the statement of Theorem 2 read (arXiv:2608.23881v1, p. 1); Theorem 2 is the result cited. States that every odd-order tree with at most two vertices of degree two is edge-graceful; ClassMengOddAtMostTwoDeg2 formalizes the broader structural superset without the tree hypothesis."
   - title: "A generalization of the subdivision of antimagic trees with at most one vertex of degree-2"
     authors:
-      - "Kuo-Nan Kuo"
+      - "Kai-Ning Kuo"
       - "Wei-Tian Li"
-      - "Yu-Ting Liu"
+      - "Yi-Tsen Liu"
     id: "https://doi.org/10.2140/involve.2025.18.821"
     type: paper
     location: "Involve 18 (2025), no. 5, 821-828"
@@ -288,6 +288,18 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Spiders excluded for T_k and T_k' (summarized via Gallian DS6; full text unread)."
+  - title: "Shifted-antimagic labelings for graphs"
+    authors:
+      - "Fei-Huang Chang"
+      - "Hong-Bin Chen"
+      - "Wei-Tian Li"
+      - "Zhishi Pan"
+    id: "https://arxiv.org/abs/1806.06019"
+    type: paper
+    location: "arXiv:1806.06019 (2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read (arXiv:1806.06019v1, Section 1 and p. 7): shifting an antimagic labeling of an r-regular graph by k adds kr to every vertex sum, the same shift of all labels that the proof of Theorem 1 makes on G - e; cited beside Theorem 1, which neither the paper nor the Lean proof derives from it."
   - title: "The strongly antimagic labelings of double spiders"
     authors:
       - "F.-H. Chang"
@@ -418,18 +430,6 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "README read; exhaustive existence check for small connected graphs without counts."
-  - title: "Shifted-antimagic labelings for graphs"
-    authors:
-      - "Fei-Huang Chang"
-      - "Hong-Bin Chen"
-      - "Wei-Tian Li"
-      - "Zhishi Pan"
-    id: "https://arxiv.org/abs/1806.06019"
-    type: paper
-    location: "arXiv:1806.06019 (2018)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Read (arXiv:1806.06019v1, Section 1 and p. 7): shifting an antimagic labeling of an r-regular graph by k adds kr to every vertex sum, the same shift of all labels that the proof of Theorem 1 makes on G - e; cited beside Theorem 1, which neither the paper nor the Lean proof derives from it."
 
 related_formalizations: []
 
@@ -467,14 +467,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel; Palomar Comparator replays the package after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "Two Comparator-scope distinctions on the 24 numbered paper statements (31 compared theorems in Challenge.lean/Solution.lean split multi-part numbered results): (1) cor:leaf (even_order_zero_mod_leaf_extension) is compared in its existential IsAntimagic (leafExtendGraph G v0) form while the label-preserving m + 1 leaf-edge witness is constructed inside the proof in BSAShellLifting.lean; (2) prop:outside (graftedHoleJump_invariants_all) compares the aggregate structural invariants of T_k and T_k', whereas the pointwise vertex-degree formulas (graftedHoleJumpTree_degree and graftedHoleJumpExtTree_degree) are proved separately in HartsfieldAntimagic/FamilyStructure.lean and axiom-checked in Verify.lean outside Comparator selection. In addition, two statements are strictly stronger than the preprint summary: prop:small (b) proves A(G) >= 2 for all 141 connected graphs on 3 <= n <= 6 vertices, and cor:outside refutes relaxed predicates implied by all 10 listed prior tree classes. The general Hartsfield-Ringel conjecture stays open."
