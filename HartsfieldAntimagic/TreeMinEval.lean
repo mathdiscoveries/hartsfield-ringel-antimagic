@@ -11,7 +11,7 @@ Zero-Mathlib, zero-typeclass-overhead evaluator (`Nat.add`, `Nat.beq`, `Nat.blt`
 for verifying pruned witness tries certifying `A(T) > A(P_n)` on all 191 non-path canonical trees
 of order `4 ≤ n ≤ 10`.
 
-Soundness connecting `evalRoot` to `antimagicCount (simpleGraphOfPairs n es)` is proved purely
+Soundness connecting `evalPlan` to `antimagicCount (simpleGraphOfPairs n es)` is proved purely
 inside Lean 4's kernel in `HartsfieldAntimagic.TreeMinCore`. Keeping this module free of Mathlib
 imports makes every certificate chunk compile with ~0.1s startup time.
 -/

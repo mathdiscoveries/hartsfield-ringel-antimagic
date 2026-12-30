@@ -749,7 +749,7 @@ theorem vandermonde_antisymmetrization (n : ℕ) (P : MvPolynomial (Fin n) ℤ) 
             ((-1 : ℤ) ^ Nat.choose n 2 * (Equiv.Perm.sign σ : ℤ) *
               rawStaircaseCoeff n P (Fin.revPerm * σ)) := by ring
 
-/-- Genuine Alon Combinatorial Nullstellensatz certification (module Theorem 2.3(3)):
+/-- Genuine Alon Combinatorial Nullstellensatz certification (module Theorem 2.2):
 For ANY finite `n`-vertex, `n`-edge graph `G` (`e : Fin n ≃ G.edgeSet`), if
 `hefetzBoxCoeff n (vertexDiffPoly G e) ≠ 0`, then `G` is Hartsfield–Ringel antimagic! -/
 theorem isAntimagic_of_hefetzBoxCoeff_ne_zero {n : ℕ} (G : SimpleGraph (Fin n))

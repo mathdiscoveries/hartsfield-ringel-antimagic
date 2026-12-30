@@ -1867,8 +1867,8 @@ degree `2` (which includes every rooted tree where every non-leaf has at least t
 def ClassAtMostOneDeg2 (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   (Finset.univ.filter fun v : V => G.degree v = 2).card ≤ 1
 
-/-- Row 1 (rooted form, KLR 2009): rooted tree where the root has degree `≥ 2` and every other
-vertex is a leaf (degree `1`) or has at least two children (degree `≥ 3`). -/
+/-- The Row 1 test (rooted form, KLR 2009) asks for a vertex `root` such that every other
+vertex has degree different from `2`. It imposes no tree or root-degree condition. -/
 def ClassRootedMinTwoChildren (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∃ root : V, ∀ v : V, v ≠ root → G.degree v ≠ 2
 
@@ -1912,13 +1912,13 @@ def ClassKuoLiLiuUniformSubdiv (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :
   (∀ u v : V, G.Adj u v → ¬(3 ≤ G.degree u ∧ 3 ≤ G.degree v)) ∨
   (Finset.univ.filter fun v : V => G.degree v = 2).card ≤ 1
 
-/-- Row 6 (Shang 2015 spiders; Chang–Chin–Li–Pan 2017 double spiders; LMST 2021 caterpillars):
-trees in which all vertices of degree `3` (indeed all branch vertices) lie on a single path. -/
+/-- Row 6 (Shang 2015 spiders, Chang–Chin–Li–Pan 2017 double spiders, LMST 2021 caterpillars).
+The test asks only for a path containing all vertices of degree exactly `3` in the graph. -/
 def ClassBranchOnOnePath (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∃ (u v : V) (p : G.Walk u v), p.IsPath ∧ ∀ w : V, G.degree w = 3 → w ∈ p.support
 
-/-- Row 7 (Mora–Tey 2025): connected graphs with at least `3` edges in which every vertex of
-degree at least `3` has a leaf neighbor. -/
+/-- Row 7 (Mora–Tey 2024). The test keeps only the leaf-neighbor condition at vertices of
+degree at least `3`, with no connectedness or edge-count requirement. -/
 def ClassMoraTeyPendant (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∀ v : V, 3 ≤ G.degree v → ∃ u : V, G.Adj v u ∧ G.degree u = 1
 

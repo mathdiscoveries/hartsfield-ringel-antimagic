@@ -38,9 +38,9 @@ with the label-preserving `m + 1` witness constructed inside the proof, and `pro
 (`graftedHoleJump_invariants_all`) compares the aggregate structural invariants of `T_k` and
 `T_k'` while the pointwise vertex-degree formulas `graftedHoleJumpTree_degree` and
 `graftedHoleJumpExtTree_degree` are proved separately in `HartsfieldAntimagic/FamilyStructure.lean`
-and axiom-checked in `Verify.lean` outside Comparator selection; auxiliary unnumbered proof
-internals such as the Vandermonde antisymmetrization identity, Example `ex:F`, and the concrete
-unicyclic table entries are likewise proved in the full library).
+and axiom-checked in `Verify.lean` outside Comparator selection; additional results and proof
+details outside the 24 tracked statements, including the Vandermonde antisymmetrization
+identity, numbered Example 30 (`ex:F`), and the concrete unicyclic table entries, are likewise proved in the full library).
 
 Every definition is a pure expression (zero `by` tactic blocks in any `def`).
 -/

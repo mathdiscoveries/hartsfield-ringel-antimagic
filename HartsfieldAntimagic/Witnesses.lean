@@ -11,7 +11,7 @@ public import HartsfieldAntimagic.NullstellensatzObstructions
 public import HartsfieldAntimagic.RegularDeletion
 public import HartsfieldAntimagic.TreeCensus
 
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
 
 /-!
 # Closed Instantiation Witnesses for `HartsfieldAntimagic`

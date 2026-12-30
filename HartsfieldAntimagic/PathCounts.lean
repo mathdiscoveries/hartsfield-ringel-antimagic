@@ -40,8 +40,8 @@ theorem antimagicCount_pathGraph_10 : antimagicCount (pathGraph 10) = 10892 := b
 theorem antimagicCount_cycleGraph_10 : antimagicCount (cycleGraph 10) = 108920 := by
   rw [antimagicCount_cycleGraph 10 (by omega), antimagicCount_pathGraph_10]
 
-/-- Proposition `prop:small` (a): exact antimagic counts for all paths `P_4, ..., P_10`
-(and cycles `C_4, ..., C_10` via Theorem `thm:deletion`). -/
+/-- Proposition `prop:small` (a) gives the exact antimagic counts for paths `P_4, ..., P_10`.
+The cycle counts for `C_4, ..., C_10` follow separately from `antimagicCount_cycleGraph`. -/
 theorem prop_small_a_path_counts :
     antimagicCount (pathGraph 4) = 2 ∧
     antimagicCount (pathGraph 5) = 6 ∧

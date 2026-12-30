@@ -9,7 +9,7 @@ project:
     1,449 declarations explicitly listed in HartsfieldAntimagic/Verify.lean axiom-checked;
     cor:leaf is compared existentially and prop:outside pointwise degree formulas are proved in
     the audited library). Proves the regular-graph antimagic deletion identity A(G) = sum A(G - e)
-    for every finite regular graph with |E(G)| >= 1 and cycle corollary A(C_n) = n A(P_n); proves
+    for every finite regular graph with |E(G)| >= 1 and cycle corollary A(C_n) = n A(P_n) for n >= 3; proves
     across all finite trees of order 4 <= n <= 10 that P_n uniquely minimizes A(T) and K_{1, n-1}
     uniquely attains (n - 1)!; proves exact path counts A(P_4)..A(P_10) and A(G) >= 2 for
     connected graphs of order 3..6; proves modular shell lifting, the explicit labeling psi_k of
@@ -53,7 +53,7 @@ sources:
     location: "Ars Combinatoria 37 (1994), 97-111"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "Read in full. Introduces super edge-graceful labelings, pair grafting, and path/regular-spider cores."
+    note: "Read in full. Introduces super edge-graceful labelings, pair grafting, and path/regular-spider cores. The pair grafting construction is adapted in bsa_modular_shell_lifting and bsa_grafted_isAntimagic. The path and regular-spider cases are proved in path_isBSACore for P_{2t+1} with t >= 1 and subdivStar_isBSACore for S(2^{2s+1}) with s >= 1."
   - title: "Balanced strands for asymmetric, edge-graceful spiders"
     authors:
       - "Jonathan Keene"
@@ -61,9 +61,9 @@ sources:
     id: "https://mathscinet.ams.org/mathscinet-getitem?mr=1387886"
     type: paper
     location: "Ars Combinatoria 42 (1996), 49-64"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Read in full. Establishes edge-gracefulness of odd-order three-legged spiders via super edge-graceful labelings."
+    note: "Read in full. Establishes edge-gracefulness of odd-order three-legged spiders via super edge-graceful labelings. For k >= 1, holeJumpStar_isBSACore independently proves the super edge-graceful case S(6k, 2, 2) using the explicit labeling in holeJumpStar_isBSALabeling."
   - title: "Trees whose even-degree vertices induce a path are antimagic"
     authors:
       - "Antoni Lozano"
@@ -73,9 +73,9 @@ sources:
     id: "https://arxiv.org/abs/1905.06595"
     type: paper
     location: "Discussiones Mathematicae Graph Theory 42 (2022), 959-966 (arXiv:1905.06595)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:1905.06595); Discuss. Math. Graph Theory 42 (2022), 959-966. The excluded structural hypothesis is that the even-degree vertices induce a connected subgraph (a path), which fails for T_k and T_k'; the exclusion concerns this hypothesis, not antimagic or modular labelability of these trees."
+    note: "Read in full (arXiv:1905.06595); Discuss. Math. Graph Theory 42 (2022), 959-966. The excluded structural hypothesis is that the even-degree vertices induce a connected subgraph (a path), which fails for T_k and T_k'; the exclusion concerns this hypothesis, not antimagic or modular labelability of these trees. The proof of Theorem 3 pairs sibling labels to sum to m + 2 in Step II. bsa_modular_shell_lifting adapts this pairing with sum m + 1, where m is the number of edges after grafting. path_isBSACore uses an alternating labeling for the signed path core P_{2t+1} with t >= 1."
   - title: "Trees of odd order with at most two vertices of degree two are edge-graceful"
     authors:
       - "Lingsen Meng"
@@ -84,7 +84,7 @@ sources:
     location: "arXiv:2608.23881 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Title page, abstract and the statement of Theorem 2 read (arXiv:2608.23881v1, p. 1); Theorem 2 is the result cited. States that every odd-order tree with at most two vertices of degree two is edge-graceful; ClassMengOddAtMostTwoDeg2 formalizes the broader structural superset without the tree hypothesis."
+    note: "Title page, abstract and the statement of Theorem 2 read (arXiv:2608.23881v1, pp. 1–2, Theorem 2 on p. 2); Theorem 2 is the result cited. States that every odd-order tree with at most two vertices of degree two is edge-graceful; ClassMengOddAtMostTwoDeg2 formalizes the broader structural superset without the tree hypothesis."
   - title: "A generalization of the subdivision of antimagic trees with at most one vertex of degree-2"
     authors:
       - "Kai-Ning Kuo"
@@ -114,9 +114,9 @@ sources:
     id: "https://doi.org/10.1016/j.disc.2008.04.012"
     type: paper
     location: "Discrete Mathematics 309 (2009), 2010-2014 (MR2510327)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Cited in BSAShellLifting.lean for odd-to-even leaf-extension context on zero-sum partitions (summarized via Gallian DS6 and Lozano-Mora-Seara-Tey 2022; full text unread)."
+    note: "Read in full. Definition 2 gives the rooted trees used for the class comparison. bsa_modular_shell_lifting adapts the complementary pairs in the proof of Theorem A and the odd-order argument in the proof of Theorem C. The zero-residue step in even_order_zero_mod_leaf_extension follows the correction by Liang, Wong and Zhu (2014, proof of Theorem 3)."
   - title: "Anti-magic labeling of trees"
     authors:
       - "Yu-Chang Liang"
@@ -125,9 +125,9 @@ sources:
     id: "https://doi.org/10.1016/j.disc.2014.04.021"
     type: paper
     location: "Discrete Mathematics 331 (2014), 9-14 (MR3229119)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Cited in BSAShellLifting.lean and excluded as a prior antimagic tree class for T_k and T_k' (summarized via Gallian DS6 and Lozano-Mora-Seara-Tey 2022; full text unread)."
+    note: "Read in full. even_order_zero_mod_leaf_extension adapts the separation of the two zero residues by integer sums in the proof of Theorem 3. The proof of Theorem 11 supplies the path and sibling labeling methods adapted in path_isBSACore for P_{2t+1} with t >= 1 and in bsa_modular_shell_lifting. The class exclusion for T_k and T_k' with k >= 1 uses ClassLiangWongZhu."
   - title: "Inside-out polytopes"
     authors:
       - "Matthias Beck"
@@ -177,9 +177,9 @@ sources:
     id: "lee-wang-nowak-wei-2005"
     type: paper
     location: "J. Combin. Math. Combin. Comput. 54 (2005), 83-98"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Read in full; super edge-graceful odd-order trees through order 17 and spiders Sp(2^k)."
+    note: "Read in full; super edge-graceful odd-order trees through order 17 and spiders Sp(2^k). For s >= 1, subdivStar_isBSACore independently proves super edge-gracefulness for the odd-leg case S(2^{2s+1}) via subdivStar_isBSALabeling."
   - title: "On super edge-graceful trees of diameter four"
     authors:
       - "E. Krop"
@@ -188,9 +188,9 @@ sources:
     id: "https://arxiv.org/abs/1106.3063"
     type: paper
     location: "Congr. Numer. 210 (2011), 151-167 (arXiv:1106.3063)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Read in full (arXiv:1106.3063v1); diameter-4 even-size lobsters containing S(2^{2s+1})."
+    note: "Read in full (arXiv:1106.3063v1); diameter-4 even-size lobsters containing S(2^{2s+1}). For s >= 1, subdivStar_isBSACore independently proves the S(2^{2s+1}) case of the super edge-gracefulness result for even-size lobsters of diameter four (Theorem 3.5) via subdivStar_isBSALabeling."
   - title: "Super edge-graceful paths"
     authors:
       - "S. Cichacz"
@@ -199,9 +199,9 @@ sources:
     id: "https://arxiv.org/abs/0804.3640"
     type: paper
     location: "arXiv:0804.3640 (2008)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Abstract read; super edge-graceful paths P_n (n != 2, 4), containing the odd-path case here."
+    note: "Abstract read; super edge-graceful paths P_n (n != 2, 4), containing the odd-path case here. For t >= 1, path_isBSACore independently proves super edge-gracefulness of P_{2t+1} using the alternating construction in path_isBSALabeling."
   - title: "All trees of odd order with three even vertices are super edge-graceful"
     authors:
       - "S.-M. Lee"
@@ -297,9 +297,9 @@ sources:
     id: "https://arxiv.org/abs/1806.06019"
     type: paper
     location: "arXiv:1806.06019 (2018)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Read (arXiv:1806.06019v1, Section 1 and p. 7): shifting an antimagic labeling of an r-regular graph by k adds kr to every vertex sum, the same shift of all labels that the proof of Theorem 1 makes on G - e; cited beside Theorem 1, which neither the paper nor the Lean proof derives from it."
+    note: "See arXiv:1806.06019v1, §1 for the definition, the proof of Lemma 2.1 on p. 4 for the calculation, and p. 8 for regular graphs. In particular, translating an antimagic labeling of an r-regular graph by any integer k gives a k-shifted-antimagic labeling, since each vertex sum changes by kr. Theorem 1 also accounts for the deleted edge. The proof of Theorem 1 adapts this calculation: for an r-regular graph and an edge labeling with all labels at least 1, vertexSum_deleteEdge_shift_add_degree proves by its own argument that lowering every label by 1 (the case k = -1) and deleting an edge labeled 1 lowers every vertex sum by r. regular_zero_shift_equiv uses this in both directions, and regular_zero_shift_deletion (Theorem 1, for at least one edge) follows by counting. The bijection with the labelings of the graphs G - e and the count are not taken from this work."
   - title: "The strongly antimagic labelings of double spiders"
     authors:
       - "F.-H. Chang"
@@ -354,13 +354,13 @@ sources:
     note: "Complete m-ary trees excluded for T_k and T_k' (summarized via Gallian DS6; full text unread)."
   - title: "Combinatorial Nullstellensatz"
     authors:
-      - "N. Alon"
+      - "Noga Alon"
     id: "https://doi.org/10.1017/S0963548398003411"
     type: paper
     location: "Combin. Probab. Comput. 8 (1999), 7-29"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Introduction, statement, and proof read; used via Mathlib in NullstellensatzObstructions.lean."
+    note: "Read the author's manuscript in full. In NullstellensatzObstructions.lean, isAntimagic_of_hefetzBoxCoeff_ne_zero applies the Combinatorial Nullstellensatz (Theorem 1.2) via Mathlib's MvPolynomial.combinatorial_nullstellensatz_exists_eval_nonzero."
   - title: "Anti-magic graphs via the combinatorial Nullstellensatz"
     authors:
       - "Dan Hefetz"
@@ -454,9 +454,9 @@ status:
     compares the aggregate structural invariants of T_k and T_k' while the pointwise vertex-degree
     formulas (graftedHoleJumpTree_degree and graftedHoleJumpExtTree_degree) are proved in
     HartsfieldAntimagic/FamilyStructure.lean and axiom-checked in Verify.lean outside Comparator
-    selection. Auxiliary unnumbered proof internals such as the Vandermonde antisymmetrization
-    identity, Example ex:F, and the concrete unicyclic table entries are likewise proved in the
-    full library. The general Hartsfield-Ringel
+    selection. Other results outside the 24 tracked statements, such as the Vandermonde
+    antisymmetrization identity, numbered Example 30 (ex:F), and the concrete unicyclic
+    table entries, are likewise proved in the full library. The general Hartsfield-Ringel
     antimagic conjecture (including for arbitrary trees) remains open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -502,7 +502,7 @@ alignment:
       module: "Solution"
       status: proved
       note: "Corollary cor:cycle."
-    - source: "Corollary (Complete graph identity A(K_n) = C(n, 2) A(K_n - e_0))"
+    - source: "Corollary (Complete graph identity A(K_n) = C(n, 2) A(K_n - e_0) for every edge e_0 of K_n (n >= 2))"
       lean: "HartsfieldAntimagic.antimagicCount_completeGraph"
       module: "Solution"
       status: proved
@@ -587,7 +587,7 @@ alignment:
       module: "Solution"
       status: proved
       note: "Proposition prop:hole (BSA core corollary)."
-    - source: "Main Result 3 (Trees T_k of order 6k + 15 and one-leaf extensions of order 6k + 16 are antimagic)"
+    - source: "Main Result 3 (For k >= 1, T_k is an antimagic tree of order 6k + 15 and admits an antimagic one-leaf tree extension of order 6k + 16)"
       lean: "HartsfieldAntimagic.graftedHoleJump_odd_and_even_antimagic"
       module: "Solution"
       status: proved
@@ -637,7 +637,7 @@ alignment:
       module: "Solution"
       status: proved
       note: "Proposition prop:aut."
-    - source: "Corollary (Even cycles C_{2k} have vanishing box coefficient)"
+    - source: "Corollary (Even cycles C_{2k} for k >= 2 have vanishing box coefficient)"
       lean: "HartsfieldAntimagic.evenCycle_hefetzBoxCoeff_eq_zero"
       module: "Solution"
       status: proved

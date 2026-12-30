@@ -28,17 +28,17 @@ Pure-kernel Lean 4 formalization of Prong 1 (`m1-report.md` §1):
   parent-child edges without requiring acyclicity) is both $\mathbb{Z}_{m+1}$-antimagic
   and Hartsfield–Ringel antimagic (`m = 2q + 2r`); tree/forest structure requires an additional
   depth or acyclicity hypothesis (`IsEvenChildrenGrafting.isTree_of_depth`) and is proved
-  separately for the explicit tree families `{T_k}` and `{T_k'}`.
+  here for `T_k` and in `FamilyStructure.lean` for `T_k'`, for `k ≥ 1`.
 - **Corollary 1.3 (`even_order_zero_mod_leaf_extension`):** Classical even-order
-  $0 \bmod (m + 1)$ leaf extension (KLR 2009 / LWZ 2014).
+  $0 \bmod (m + 1)$ leaf extension (LWZ 2014, proof of Theorem 3, correcting KLR 2009).
 - **Proposition 1.4 (`path_isBSALabeling`, `path_isBSACore`):** Classical alternating
   two-pointer BSA core family $P_{2t+1}$ for all $t \ge 1$ (Rosa 1967 / LWZ 2014 / LMST 2022).
 - **Theorem 1.5 (`subdivStar_isBSALabeling`, `subdivStar_isBSACore`):** Arbitrarily wide
   1-subdivided star BSA core family $S(2^{2s+1})$ for all $s \ge 1$.
-- **Theorem 1.6 (`holeJumpStar_isBSALabeling`, `holeJumpStar_isBSACore`):** Non-uniform
-  Hole-Jump subdivided star BSA core family $S(6k, 2, 2)$ for all $k \ge 1$, together with
-  its 2-level grafted odd-order family $\{T_k\}_{k \ge 1}$ (order $6k + 15$) and even-order
-  leaf-extended family $\{T_k'\}_{k \ge 1}$ (order $6k + 16$).
+- **Theorem 1.6 (`holeJumpStar_isBSALabeling`, `holeJumpStar_isBSACore`):** For $k \ge 1$,
+  $S(6k,2,2)$ is a BSA core. `graftedHoleJump_odd_and_even_antimagic` proves that the grafted
+  tree $T_k$ of order $6k+15$ is antimagic and has an antimagic one-leaf extension of order
+  $6k+16$. `FamilyStructure.lean` proves this for the specific extension $T_k'$ at $x_{3k}$.
 -/
 
 @[expose] public section
@@ -354,8 +354,8 @@ theorem bsaShellLiftLabeling_apply_edgeEquiv {T1 : SimpleGraph V1}
         simp [bsaShellLiftLabeling, IsEvenChildrenGrafting.edgeEquiv, hp]
 
 /-- Theorem 1.2 (BSA Modular Shell Lifting & Classical STEP II Zero-Sum Grafting;
-STEP II forest decomposition and complementary sibling-pair $\bmod(m+1)$ labeling due to
-Kaplan–Lev–Roditty 2009, Liang–Wong–Zhu 2014, and Lozano–Mora–Seara–Tey 2022).
+pairing modulo $m+1$ adapted from Kaplan–Lev–Roditty 2009, Liang–Wong–Zhu 2014, and
+Lozano–Mora–Seara–Tey 2022, whose Step II uses $m+2$).
 
 For ANY BSA core tree `T1` (`2q` edges, `IsBSALabeling T1 q ψ`) and ANY even-children
 grafted forest `T2` (`2r` edges, `r ≥ 0`) attached to `T1`, the explicit shell-lifting map
@@ -876,8 +876,8 @@ theorem leafExtendGraph_isTree (G : SimpleGraph V) [Fintype G.edgeSet] (v0 : V)
       hcard, Fintype.card_option, hG.card_edgeFinset]
 
 omit [Fintype V] in
-/-- Corollary 1.3 (Even-Order `0 mod (m + 1)` Leaf-Extension; Kaplan–Lev–Roditty 2009 /
-Liang–Wong–Zhu 2014).
+/-- Corollary 1.3 (Even-Order `0 mod (m + 1)` Leaf-Extension, adapting the correction
+to Kaplan–Lev–Roditty 2009 in Liang–Wong–Zhu 2014, proof of Theorem 3).
 
 Given any connected graph `G` with `m ≥ 2` edges and a `ZMod (m + 1)`-antimagic bijection
 `f : E(G) → {1, ..., m}`, this theorem certifies the existence of a zero-residue attachment
@@ -2100,7 +2100,7 @@ theorem holeJumpStar_isBSACore (k : ℕ) (hk : 1 ≤ k) :
 theorem holeJumpStar_isAntimagic (k : ℕ) (hk : 1 ≤ k) : IsAntimagic (holeJumpStar k) :=
   bsa_core_isAntimagic (holeJumpStar_isBSACore k hk)
 
-/-! ### Section 5.1: Infinite 2-Level Grafted Family `{T_k}` (Order `6k + 15`) & `{T_k'}` (`6k + 16`) -/
+/-! ### Section 5.1 — For `k ≥ 1`, the grafted tree `T_k` of order `6k + 15` admits an antimagic one-leaf extension of order `6k + 16` -/
 
 /-- Parent assignment for the `r = 5` sibling pairs (`10` grafted edges) attached to `S(6k, 2, 2)`:
 - pair `0`: cherry attached at Leg 0 tip `w_0 = Sum.inl (6k)` (level 1 children `(0, false)`, `(0, true)`),

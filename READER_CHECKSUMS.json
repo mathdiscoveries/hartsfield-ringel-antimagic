@@ -12,9 +12,9 @@
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "de5a7716669ecf881440c46abf2bbdda547ab94ae69f328e8e42ffb3e69d51a5",
+      "source_sha256": "e88560b1e9c141b86ef212bb527fef31a07d12bc2c02f2281174c37482d1288d",
       "source_lines": 928,
-      "reader_sha256": "de5a7716669ecf881440c46abf2bbdda547ab94ae69f328e8e42ffb3e69d51a5",
+      "reader_sha256": "e88560b1e9c141b86ef212bb527fef31a07d12bc2c02f2281174c37482d1288d",
       "reader_lines": 928,
       "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "d4e5ee44182f9a2164263b148a40367b7f6426ebb5eee3d4546e54effee3d646",
@@ -209,12 +209,12 @@
     },
     {
       "path": "HartsfieldAntimagic/BSAShellLifting.lean",
-      "source_sha256": "5ff4dfb42c41d78bf58bc0b0a589af8ba6256ac7287bf222fb965f2c9a418f10",
+      "source_sha256": "39d1b049958b7cc490011407fae2be7a29be9d74b0890ad4b844b70c6190fc2c",
       "source_lines": 2207,
-      "reader_sha256": "5ff4dfb42c41d78bf58bc0b0a589af8ba6256ac7287bf222fb965f2c9a418f10",
+      "reader_sha256": "39d1b049958b7cc490011407fae2be7a29be9d74b0890ad4b844b70c6190fc2c",
       "reader_lines": 2207,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "5172878586c172849d169da763047830fcd9c6f07c219d4d11cd33eb06093114",
+      "dossier_sha256": "5ff4dfb42c41d78bf58bc0b0a589af8ba6256ac7287bf222fb965f2c9a418f10",
       "dossier_code_sha256": "0704b22338c161ccd2b16b14b915b07374417f6b980425a907175b6247cda89a",
       "dossier_doc_slots": [
         [
@@ -582,16 +582,20 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "5ff4dfb42c41d78bf58bc0b0a589af8ba6256ac7287bf222fb965f2c9a418f10",
+        "5172878586c172849d169da763047830fcd9c6f07c219d4d11cd33eb06093114"
       ]
     },
     {
       "path": "HartsfieldAntimagic/FamilyStructure.lean",
-      "source_sha256": "6ffef3dd6b9d4d13ab5d41ac10206b1efc73a1b13c7c3311fea45b6d1f9e6ca2",
+      "source_sha256": "ff7d7853c1adda0c13e80712afb9f6edf60d68fd417b3e5ab6ff54247ea3cda6",
       "source_lines": 2818,
-      "reader_sha256": "6ffef3dd6b9d4d13ab5d41ac10206b1efc73a1b13c7c3311fea45b6d1f9e6ca2",
+      "reader_sha256": "ff7d7853c1adda0c13e80712afb9f6edf60d68fd417b3e5ab6ff54247ea3cda6",
       "reader_lines": 2818,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "a48ada4dbf2c9cd293553b6af1c1820b3daa162f3fd6e59273b715efd7c1fca6",
+      "dossier_sha256": "6ffef3dd6b9d4d13ab5d41ac10206b1efc73a1b13c7c3311fea45b6d1f9e6ca2",
       "dossier_code_sha256": "9964e7deca1b6ea3a04e431c0b68125baa443eb6f176a21e56a6042b4185cc6c",
       "dossier_doc_slots": [
         [
@@ -914,16 +918,20 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "6ffef3dd6b9d4d13ab5d41ac10206b1efc73a1b13c7c3311fea45b6d1f9e6ca2",
+        "a48ada4dbf2c9cd293553b6af1c1820b3daa162f3fd6e59273b715efd7c1fca6"
       ]
     },
     {
       "path": "HartsfieldAntimagic/NullstellensatzObstructions.lean",
-      "source_sha256": "c7ebc40a573f0666cacc21002668be4abaac9a99de5e18eef9053f53847e055b",
+      "source_sha256": "c5a8f4fa3b00192d3e2550e5a630f58efd4083f8c9c2bda893ba50d1b55a9774",
       "source_lines": 2321,
-      "reader_sha256": "c7ebc40a573f0666cacc21002668be4abaac9a99de5e18eef9053f53847e055b",
+      "reader_sha256": "c5a8f4fa3b00192d3e2550e5a630f58efd4083f8c9c2bda893ba50d1b55a9774",
       "reader_lines": 2321,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
+      "dossier_sha256": "c7ebc40a573f0666cacc21002668be4abaac9a99de5e18eef9053f53847e055b",
       "dossier_code_sha256": "79d15f4db8a50f260d0d00209a9ca79cb87d13d22222e1b760d4ac6561aabb21",
       "dossier_doc_slots": [
         [
@@ -1481,50 +1489,81 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "c7ebc40a573f0666cacc21002668be4abaac9a99de5e18eef9053f53847e055b",
+        "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc"
       ]
     },
     {
-      "path": "HartsfieldAntimagic/Sanity.lean",
-      "source_sha256": "7ed47286a17d4815ea7f3a92a514a0063bc9ecfee44052e61fee40b2964c2204",
-      "source_lines": 1208,
-      "reader_sha256": "7ed47286a17d4815ea7f3a92a514a0063bc9ecfee44052e61fee40b2964c2204",
-      "reader_lines": 1208,
+      "path": "HartsfieldAntimagic/PathCounts.lean",
+      "source_sha256": "4b5417a57c0720d3d98c1a0a39775cefd334585e42dcda1a0fe909661e53b1e0",
+      "source_lines": 57,
+      "reader_sha256": "4b5417a57c0720d3d98c1a0a39775cefd334585e42dcda1a0fe909661e53b1e0",
+      "reader_lines": 57,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "d06063373b50a77028bc8173642662a4fcc713c67fbf298d0f7d69682c4561e4",
-      "dossier_code_sha256": "be21e6582f011f79ec09018da3003122f1468ae63fe9c23ae0cd3cf5a91576ac",
+      "dossier_sha256": "5b4e4e2507f7a21e83b977ee051b1451d87bda778164c73c1fcb9b8d0af14c21",
+      "dossier_code_sha256": "66b4c9bd581074b8ea3c17be5517d80443497414fe5738bba391b2ba66fb6b67",
       "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "HartsfieldAntimagic/TreeMinEval.lean",
+      "source_sha256": "8a27821b641afef33fb18a8d9034884acdc41041971399a33c5d971f96d306c2",
+      "source_lines": 627,
+      "reader_sha256": "8a27821b641afef33fb18a8d9034884acdc41041971399a33c5d971f96d306c2",
+      "reader_lines": 627,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4e43f864a7ebc5f415485d2c57fafce0ccbe12fd0e899f544455f32d68f7ddde",
+      "dossier_code_sha256": "58d3349b2c52e5af765af18376b5a8a496ce2835062f4a860a438dc344fa551e",
+      "dossier_doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
         [
           3,
           false,
-          "mod_doc"
+          "decl_doc"
         ],
         [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
+          9,
           false,
           "decl_doc"
         ],
         [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
+          13,
           false,
           "decl_doc"
         ],
         [
           19,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
           false,
           "decl_doc"
         ],
@@ -1539,57 +1578,202 @@
           "decl_doc"
         ],
         [
-          42,
+          43,
           false,
           "decl_doc"
         ],
         [
-          54,
+          45,
           false,
           "decl_doc"
         ],
         [
-          91,
+          49,
           false,
           "decl_doc"
         ],
         [
-          105,
+          53,
           false,
           "decl_doc"
         ],
         [
-          119,
-          false,
-          "mod_doc"
-        ],
-        [
-          199,
-          false,
-          "mod_doc"
-        ],
-        [
-          235,
-          false,
-          "mod_doc"
-        ],
-        [
-          341,
-          false,
-          "mod_doc"
-        ],
-        [
-          510,
-          false,
-          "mod_doc"
-        ],
-        [
-          510,
+          59,
           false,
           "decl_doc"
         ],
         [
-          539,
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          416,
+          false,
+          "mod_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          426,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ],
+        [
+          446,
+          false,
+          "decl_doc"
+        ],
+        [
+          461,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          473,
+          false,
+          "decl_doc"
+        ],
+        [
+          482,
           false,
           "decl_doc"
         ]
@@ -1597,33 +1781,33 @@
     },
     {
       "path": "HartsfieldAntimagic/fidelity.json",
-      "source_sha256": "3a1f9ecd570bd964fe9b4361da27c00fa3787ae025557c7e0fef770f58072f64",
-      "source_lines": 495,
-      "reader_sha256": "2575c685940d306e932ac5e61f73894f7c79e3977b115e6b9c24ff537c852e24",
-      "reader_lines": 443,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "bd54ddf77960397a96576bd31e12b76cdece60f32b0fd340fc87ee7087fa089d",
+      "source_lines": 519,
+      "reader_sha256": "57339fbe4108878729b402cded9da23319cd76797f188cf7ac31384ccc0655c8",
+      "reader_lines": 501,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "HartsfieldAntimagic/receipt.json",
-      "source_sha256": "a6b28287df96d3dc9be67227091b712f5480b93238c04686ae7f874e075a0998",
-      "source_lines": 9854,
-      "reader_sha256": "e4058226f13920f5a69b7b15c1c87cf99d004f7be8ff4e92f04b214c69b2acbe",
-      "reader_lines": 9380,
+      "source_sha256": "60b16259b8a26efb07b445bf6fb89137a233474fc1f462bd691088b0d6307e9b",
+      "source_lines": 10067,
+      "reader_sha256": "17e1887e3460781b416eaaa5f44034d214985e75aab0cd31b53b4a877650695c",
+      "reader_lines": 9507,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "455b60873ab4e0c3839fbb83aec64d9bd95a6774b0cfee4ab3fe526777c23e2b",
+      "source_sha256": "5c17a698ea3913bd189edf3ede6ede905a96c9f05a4bffd357ae6fd6c8c7beca",
       "source_lines": 70,
-      "reader_sha256": "8dc3e2c0b39f2398e0a5c0b5e9cc1cd60c2fbff3e407314e2a4558636ec8465f",
+      "reader_sha256": "6d6ef24bc9724fb2135c9d8705aa94c9a6230976355027fb81fb494125e42134",
       "reader_lines": 72,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "fb4c4bc21b7a90ded490c127f542e89952a6ab07d0afbfbd33af52d054fe32fe",
+      "source_sha256": "7f74c8d7aad0063d2df935eab60a15cefd45731d21d3e0d75d8340515df07771",
       "source_lines": 646,
-      "reader_sha256": "dcc4fa39ab2cce32d974705d63848e9d5ed2e6b683ad6c186a0c19e4842126b3",
+      "reader_sha256": "cb7d696f80c45b177deda500ccfcbec7cc5f5ea6062432784fabae872b04090b",
       "reader_lines": 646,
       "summary": "standalone reader metadata export"
     }

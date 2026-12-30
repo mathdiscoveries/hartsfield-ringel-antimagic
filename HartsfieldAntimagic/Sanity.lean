@@ -6,7 +6,10 @@ Authors: Tyler B. Hughes
 module
 
 public import Solution
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Executable Sanity Tests and Hypothesis-Satisfiability Witnesses for `HartsfieldAntimagic`
@@ -325,18 +328,23 @@ private theorem sanity_k3_vertexSumPoly_2 :
   rw [Fin.sum_univ_three]
   simp [sanityK3EdgeEquiv, sanityK3Edge]
 
-private theorem sanity_k3_hefetzBoxCoeff_ne_zero :
-    hefetzBoxCoeff 3 (vertexDiffPoly (⊤ : SimpleGraph (Fin 3)) sanityK3EdgeEquiv) ≠ 0 := by
+theorem sanity_pos_vertexDiffPoly :
+    vertexDiffPoly (⊤ : SimpleGraph (Fin 3)) sanityK3EdgeEquiv =
+      ((X 0 + X 1) - (X 0 + X 2)) * ((X 1 + X 2) - (X 0 + X 2)) *
+        ((X 1 + X 2) - (X 0 + X 1)) := by
   have hioi0 : Finset.Ioi (0 : Fin 3) = {1, 2} := by decide
   have hioi1 : Finset.Ioi (1 : Fin 3) = {2} := by decide
   have hioi2 : Finset.Ioi (2 : Fin 3) = ∅ := by decide
-  have hv : vertexDiffPoly (⊤ : SimpleGraph (Fin 3)) sanityK3EdgeEquiv =
-      ((X 0 + X 1) - (X 0 + X 2)) * ((X 1 + X 2) - (X 0 + X 2)) *
-        ((X 1 + X 2) - (X 0 + X 1)) := by
-    unfold vertexDiffPoly
-    rw [Fin.prod_univ_three, hioi0, hioi1, hioi2]
-    simp [Finset.prod_singleton,
-      sanity_k3_vertexSumPoly_0, sanity_k3_vertexSumPoly_1, sanity_k3_vertexSumPoly_2, mul_assoc]
+  unfold vertexDiffPoly
+  rw [Fin.prod_univ_three, hioi0, hioi1, hioi2]
+  simp [Finset.prod_singleton,
+    sanity_k3_vertexSumPoly_0, sanity_k3_vertexSumPoly_1, sanity_k3_vertexSumPoly_2, mul_assoc]
+
+theorem sanity_pos_hefetzBoxCoeff :
+    hefetzBoxCoeff 3 (vertexDiffPoly (⊤ : SimpleGraph (Fin 3)) sanityK3EdgeEquiv) = 6 := by
+  have hioi0 : Finset.Ioi (0 : Fin 3) = {1, 2} := by decide
+  have hioi1 : Finset.Ioi (1 : Fin 3) = {2} := by decide
+  have hioi2 : Finset.Ioi (2 : Fin 3) = ∅ := by decide
   have he : edgeVandermondePoly 3 =
       ((X 1 : MvPolynomial (Fin 3) ℤ) - X 0) * (X 2 - X 0) * (X 2 - X 1) := by
     unfold edgeVandermondePoly
@@ -353,7 +361,7 @@ private theorem sanity_k3_hefetzBoxCoeff_ne_zero :
        + C 2 * (X 0 ^ 3 * X 2 ^ 3) - C 2 * (X 0 ^ 2 * X 1 * X 2 ^ 3)
        - C 2 * (X 0 * X 1 ^ 2 * X 2 ^ 3) + C 2 * (X 1 ^ 3 * X 2 ^ 3)
        - (X 0 ^ 2 * X 2 ^ 4) + C 2 * (X 0 * X 1 * X 2 ^ 4) - (X 1 ^ 2 * X 2 ^ 4)) := by
-    rw [he, hv]
+    rw [he, sanity_pos_vertexDiffPoly]
     simp only [map_ofNat]
     ring
   have hterm : ∀ (a b c : ℕ), (a ≠ 2 ∨ b ≠ 2 ∨ c ≠ 2) →
@@ -385,36 +393,38 @@ private theorem sanity_k3_hefetzBoxCoeff_ne_zero :
       simp [X_pow_eq_monomial, monomial_mul_monomial]
     rw [hpow, coeff_monomial]
     simp
-  have hval : hefetzBoxCoeff 3 (vertexDiffPoly (⊤ : SimpleGraph (Fin 3)) sanityK3EdgeEquiv) = 6 := by
-    unfold hefetzBoxCoeff
-    rw [hprod]
-    have hadd : ∀ (p q : MvPolynomial (Fin 3) ℤ) (d : Fin 3 →₀ ℕ),
-        (p + q).coeff d = p.coeff d + q.coeff d := fun p q d => (lcoeff ℤ d).map_add p q
-    simp only [hadd, coeff_sub, coeff_neg, coeff_C_mul]
-    have h1 := hterm 4 2 0 (by decide)
-    have h2 := hterm 3 3 0 (by decide)
-    have h3 := hterm 2 4 0 (by decide)
-    have h4 := hterm 4 1 1 (by decide)
-    have h5 := hterm 3 2 1 (by decide)
-    have h6 := hterm 2 3 1 (by decide)
-    have h7 := hterm 1 4 1 (by decide)
-    have h8 := hterm 4 0 2 (by decide)
-    have h9 := hterm 3 1 2 (by decide)
-    have h10 := hterm 1 3 2 (by decide)
-    have h11 := hterm 0 4 2 (by decide)
-    have h12 := hterm 3 0 3 (by decide)
-    have h13 := hterm 2 1 3 (by decide)
-    have h14 := hterm 1 2 3 (by decide)
-    have h15 := hterm 0 3 3 (by decide)
-    have h16 := hterm 2 0 4 (by decide)
-    have h17 := hterm 1 1 4 (by decide)
-    have h18 := hterm 0 2 4 (by decide)
-    simp only [pow_zero, mul_one] at h1 h2 h3
-    simp only [pow_one] at h4 h5 h6 h7 h9 h10 h13 h14 h17
-    simp only [pow_zero, one_mul, mul_one] at h8 h11 h12 h15 h16 h18
-    rw [hmain, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18]
-    norm_num
-  rw [hval]
+  unfold hefetzBoxCoeff
+  rw [hprod]
+  have hadd : ∀ (p q : MvPolynomial (Fin 3) ℤ) (d : Fin 3 →₀ ℕ),
+      (p + q).coeff d = p.coeff d + q.coeff d := fun p q d => (lcoeff ℤ d).map_add p q
+  simp only [hadd, coeff_sub, coeff_neg, coeff_C_mul]
+  have h1 := hterm 4 2 0 (by decide)
+  have h2 := hterm 3 3 0 (by decide)
+  have h3 := hterm 2 4 0 (by decide)
+  have h4 := hterm 4 1 1 (by decide)
+  have h5 := hterm 3 2 1 (by decide)
+  have h6 := hterm 2 3 1 (by decide)
+  have h7 := hterm 1 4 1 (by decide)
+  have h8 := hterm 4 0 2 (by decide)
+  have h9 := hterm 3 1 2 (by decide)
+  have h10 := hterm 1 3 2 (by decide)
+  have h11 := hterm 0 4 2 (by decide)
+  have h12 := hterm 3 0 3 (by decide)
+  have h13 := hterm 2 1 3 (by decide)
+  have h14 := hterm 1 2 3 (by decide)
+  have h15 := hterm 0 3 3 (by decide)
+  have h16 := hterm 2 0 4 (by decide)
+  have h17 := hterm 1 1 4 (by decide)
+  have h18 := hterm 0 2 4 (by decide)
+  simp only [pow_zero, mul_one] at h1 h2 h3
+  simp only [pow_one] at h4 h5 h6 h7 h9 h10 h13 h14 h17
+  simp only [pow_zero, one_mul, mul_one] at h8 h11 h12 h15 h16 h18
+  rw [hmain, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18]
+  norm_num
+
+private theorem sanity_k3_hefetzBoxCoeff_ne_zero :
+    hefetzBoxCoeff 3 (vertexDiffPoly (⊤ : SimpleGraph (Fin 3)) sanityK3EdgeEquiv) ≠ 0 := by
+  rw [sanity_pos_hefetzBoxCoeff]
   decide
 
 /-! ## Hypothesis-Satisfiability Witnesses for All 29 Quantified Compared Theorems -/
@@ -787,6 +797,10 @@ theorem sanity_neg_isBSALabeling_q0 (ψ : SignedEdgeLabeling (pathGraph 3)) :
     ¬IsBSALabeling (pathGraph 3) 0 ψ :=
   fun h => absurd h.pos_q (by decide)
 
+theorem sanity_pos_isBSACore :
+    IsBSACore (pathGraph 3) 1 :=
+  path_isBSACore 1 le_rfl
+
 theorem sanity_neg_isBSACore_q0 :
     ¬IsBSACore (pathGraph 3) 0 :=
   fun ⟨_, h⟩ => absurd h.pos_q (by decide)
@@ -816,6 +830,14 @@ theorem sanity_neg_path4_not_edgeTransitive :
       have := φ.symm.map_rel_iff.mpr (show (pathGraph 4).Adj 2 3 by decide)
       simpa [← h2] using this
     exact absurd (φ.symm.injective ((h0_only _ ha).trans (h0_only _ hb).symm)) (by decide)
+
+theorem sanity_pos_isEvenChildrenGrafting :
+    IsEvenChildrenGrafting (⊥ : SimpleGraph Unit)
+      (graftedGraph (⊥ : SimpleGraph Unit)
+        (fun (_ : Fin 1) => (Sum.inl () : Unit ⊕ (Fin 1 × Bool))) (Equiv.refl _)
+        (fun _ _ h => nomatch h))
+      1 (fun _ => Sum.inl ()) (Equiv.refl _) :=
+  ⟨fun _ _ h => (nomatch h), fun _ _ h => (nomatch h.1), fun _ _ => Iff.rfl⟩
 
 theorem sanity_neg_isEvenChildrenGrafting :
     ¬IsEvenChildrenGrafting (⊥ : SimpleGraph Unit) (⊥ : SimpleGraph (Unit ⊕ (Fin 1 × Bool)))
