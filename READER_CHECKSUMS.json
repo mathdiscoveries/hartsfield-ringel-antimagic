@@ -4,10 +4,10 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "8b149d1c0ebfa14ec166b9dc256a49d4bcf11db3bf05f89c082ed251f6ad9dc6",
-      "source_lines": 94,
-      "reader_sha256": "a7e3083dff1b8afaaaed49d00c3de5d9ebfc3498e4d3e8d2ad0b12c895207a5a",
-      "reader_lines": 99,
+      "source_sha256": "cf30b6c4141465d866e66bbd61767efc4e24c5adaca08ddcba36d64b402f68c0",
+      "source_lines": 99,
+      "reader_sha256": "48782437ebc361dea7371632227a31288cb512c547492309b450e5accb4ca57a",
+      "reader_lines": 199,
       "summary": "standalone reader metadata export"
     },
     {
@@ -214,7 +214,7 @@
       "reader_sha256": "39d1b049958b7cc490011407fae2be7a29be9d74b0890ad4b844b70c6190fc2c",
       "reader_lines": 2207,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "5ff4dfb42c41d78bf58bc0b0a589af8ba6256ac7287bf222fb965f2c9a418f10",
+      "dossier_sha256": "5172878586c172849d169da763047830fcd9c6f07c219d4d11cd33eb06093114",
       "dossier_code_sha256": "0704b22338c161ccd2b16b14b915b07374417f6b980425a907175b6247cda89a",
       "dossier_doc_slots": [
         [
@@ -582,10 +582,6 @@
           false,
           "decl_doc"
         ]
-      ],
-      "dossier_sha256s": [
-        "5ff4dfb42c41d78bf58bc0b0a589af8ba6256ac7287bf222fb965f2c9a418f10",
-        "5172878586c172849d169da763047830fcd9c6f07c219d4d11cd33eb06093114"
       ]
     },
     {
@@ -595,7 +591,7 @@
       "reader_sha256": "ff7d7853c1adda0c13e80712afb9f6edf60d68fd417b3e5ab6ff54247ea3cda6",
       "reader_lines": 2818,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "6ffef3dd6b9d4d13ab5d41ac10206b1efc73a1b13c7c3311fea45b6d1f9e6ca2",
+      "dossier_sha256": "a48ada4dbf2c9cd293553b6af1c1820b3daa162f3fd6e59273b715efd7c1fca6",
       "dossier_code_sha256": "9964e7deca1b6ea3a04e431c0b68125baa443eb6f176a21e56a6042b4185cc6c",
       "dossier_doc_slots": [
         [
@@ -918,10 +914,6 @@
           false,
           "decl_doc"
         ]
-      ],
-      "dossier_sha256s": [
-        "6ffef3dd6b9d4d13ab5d41ac10206b1efc73a1b13c7c3311fea45b6d1f9e6ca2",
-        "a48ada4dbf2c9cd293553b6af1c1820b3daa162f3fd6e59273b715efd7c1fca6"
       ]
     },
     {
@@ -931,7 +923,7 @@
       "reader_sha256": "c5a8f4fa3b00192d3e2550e5a630f58efd4083f8c9c2bda893ba50d1b55a9774",
       "reader_lines": 2321,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "c7ebc40a573f0666cacc21002668be4abaac9a99de5e18eef9053f53847e055b",
+      "dossier_sha256": "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc",
       "dossier_code_sha256": "79d15f4db8a50f260d0d00209a9ca79cb87d13d22222e1b760d4ac6561aabb21",
       "dossier_doc_slots": [
         [
@@ -1489,10 +1481,6 @@
           false,
           "decl_doc"
         ]
-      ],
-      "dossier_sha256s": [
-        "c7ebc40a573f0666cacc21002668be4abaac9a99de5e18eef9053f53847e055b",
-        "838d309c91ff65327f88473db9cbf246f1b87640e2facf388943b31c6cb1bafc"
       ]
     },
     {
@@ -1797,17 +1785,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "5c17a698ea3913bd189edf3ede6ede905a96c9f05a4bffd357ae6fd6c8c7beca",
+      "source_sha256": "7db626944dac912e757261becc79b82abee9ece0ef1fc72cf02abb4d4dad6e89",
       "source_lines": 70,
-      "reader_sha256": "6d6ef24bc9724fb2135c9d8705aa94c9a6230976355027fb81fb494125e42134",
+      "reader_sha256": "9063f024c6fe55b0270879ec66aedc35f792aad5242a5119c7c0c3753cae21f6",
       "reader_lines": 72,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "7f74c8d7aad0063d2df935eab60a15cefd45731d21d3e0d75d8340515df07771",
+      "source_sha256": "f784bdacae7b1c737f4d9a754a479641f82003ba64a0565f84ee378b6bf818ab",
       "source_lines": 646,
-      "reader_sha256": "cb7d696f80c45b177deda500ccfcbec7cc5f5ea6062432784fabae872b04090b",
+      "reader_sha256": "1832807915fbf58ce6c654e2388efa6167c3299b26c3431b474b63d3b10ebdd2",
       "reader_lines": 646,
       "summary": "standalone reader metadata export"
     }

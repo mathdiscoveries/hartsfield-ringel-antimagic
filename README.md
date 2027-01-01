@@ -1,4 +1,4 @@
-# A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)
+# Regular-Graph Antimagic Deletion Identity, Small-Tree Counts, and Grafted S(6k, 2, 2) Trees
 
 Complete pure-kernel Lean 4 (`v4.35.0` + Mathlib) formalization packaged for the Palomar Registry.
 

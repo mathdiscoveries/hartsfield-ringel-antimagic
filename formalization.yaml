@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
+  name: "Regular-Graph Antimagic Deletion Identity, Small-Tree Counts, and Grafted S(6k, 2, 2) Trees"
   description: >-
     Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 3 of 3 main results, all 6
     of 6 abstract claims, and all 24 of 24 numbered preprint statements (31 compared theorems;
@@ -29,7 +29,7 @@ classification:
   msc2020: ["05C78", "05C05", "05A15"]
 
 sources:
-  - title: "A Deletion Identity for Antimagic Labelings of Regular Graphs, Counts for Small Trees, and a Lean Check of Trees Grafted on S(6k, 2, 2)"
+  - title: "Regular-Graph Antimagic Deletion Identity, Small-Tree Counts, and Grafted S(6k, 2, 2) Trees"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/hartsfield-ringel-antimagic"
